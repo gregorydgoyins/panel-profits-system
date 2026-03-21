@@ -1,0 +1,29 @@
+{
+  "AssetLayer": {
+    "L0": "PRIMARY_EQUITY",
+    "L1": "EQUITY_SUBTYPE",
+    "L2": "COMPOSITE_EXPOSURE",
+    "L3": "FUND_BASKET",
+    "L4": "INDEX",
+    "L5": "DEBT",
+    "L6": "DERIVATIVE",
+    "L7": "SWAP_STRUCTURED"
+  },
+  "LayerOrder": [
+    "L0_PRIMARY_EQUITY",
+    "L1_EQUITY_SUBTYPE",
+    "L2_COMPOSITE",
+    "L3_FUND",
+    "L4_INDEX",
+    "L5_DEBT",
+    "L6_DERIVATIVE",
+    "L7_SWAP"
+  ],
+  "Rules": {
+    "value_flow": "DOWNWARD_ONLY",
+    "no_lateral_reference": true,
+    "no_upward_reference": true,
+    "anchor_source": "L0_PRIMARY_EQUITY_ONLY",
+    "execution_costs_stage": "POST_EQUITY_PRE_WAV"
+  }
+}

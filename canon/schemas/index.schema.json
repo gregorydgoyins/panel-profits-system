@@ -1,0 +1,23 @@
+{
+  "Index": {
+    "asset_id": "UUID",
+    "index_type": {
+      "enum": [
+        "CENSUS_POPULATION",
+        "SPECULATION_HEAT",
+        "MOVIE_IMPACT",
+        "AUCTION_TRENDS",
+        "GRADING_VOLUME",
+        "CONVENTION_SALES",
+        "VOLATILITY"
+      ]
+    },
+    "rules": {
+      "cannot_be_traded_directly": true,
+      "unless_wrapped_in_fund": true,
+      "cannot_modify_value": true,
+      "cannot_create_exposure": true,
+      "measures_only_never_holds": true
+    }
+  }
+}

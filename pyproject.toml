@@ -1,0 +1,14 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "curl-cffi>=0.14.0",
+    "kaggle>=1.7.4.5",
+    "kagglehub>=0.3.13",
+    "lxml>=6.0.2",
+    "mokkari>=3.13.1",
+    "requests>=2.32.5",
+]

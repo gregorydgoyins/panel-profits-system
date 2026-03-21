@@ -1,0 +1,62 @@
+[
+  {
+    "series_title": "O Homem-Aranha",
+    "issue_number": "1",
+    "publication_year": 1969,
+    "publisher": "EBAL",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "ebal",
+    "series_slug": "o_homem_aranha",
+    "foreign_canonical_key": "ebal_o_homem_aranha_1_BR_1969"
+  },
+  {
+    "series_title": "Capitao America",
+    "issue_number": "1",
+    "publication_year": 1979,
+    "publisher": "Editora Abril",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": "Captain America",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editora_abril",
+    "series_slug": "capitao_america",
+    "foreign_canonical_key": "editora_abril_capitao_america_1_BR_1979"
+  },
+  {
+    "series_title": "Superaventuras Marvel",
+    "issue_number": "1",
+    "publication_year": 1982,
+    "publisher": "Editora Abril",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": null,
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editora_abril",
+    "series_slug": "superaventuras_marvel",
+    "foreign_canonical_key": "editora_abril_superaventuras_marvel_1_BR_1982"
+  },
+  {
+    "series_title": "O Homem-Aranha",
+    "issue_number": "1",
+    "publication_year": 1983,
+    "publisher": "Editora Abril",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editora_abril",
+    "series_slug": "o_homem_aranha",
+    "foreign_canonical_key": "editora_abril_o_homem_aranha_1_BR_1983"
+  }
+]

@@ -1,0 +1,16 @@
+comic_bond_events
+comic_bond_prices
+comic_bonds
+
+comic_price_history
+comic_pricing_cache
+comic_valuations
+
+financial_issue_metrics
+financial_issue_share_pricing
+hammer_issue_pricing
+
+pricecharting_comics
+
+publisher_valuation_runs
+publisher_valuation_snapshots

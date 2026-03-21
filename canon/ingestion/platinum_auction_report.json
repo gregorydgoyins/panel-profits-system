@@ -1,0 +1,76 @@
+{
+  "run_at": "2026-03-03T02:51:31.092Z",
+  "experiment_id": "platinum_auction_authoritative_v1",
+  "hypothesis": "Platinum exhibits structurally distinct auction-driven behavior vs Golden.",
+  "methodology_note": "Graded price observations from PriceCharting market data (pf_grade_prices). Grade 8.0 = PriceCharting graded price consensus (proxy for realized graded sale price). Only grade 4.0+ observations accepted. Source: pricecharting-api and pricecharting-archive-a.",
+  "data_source": "PriceCharting (via pf_grade_prices DB)",
+  "platinum_auction_authoritative": {
+    "label": "Platinum_Auction_Authoritative",
+    "cohort_tag": "platinum_auction_authoritative_v1",
+    "observation_count": 157,
+    "unique_titles": 64,
+    "multi_sale_title_count": 0,
+    "metrics": {
+      "median_inter_sale_interval_days": null,
+      "volatility_memory_pct": null,
+      "auction_dominance_ratio": 1,
+      "grade_compression_index": 1.9298,
+      "liquidity_attenuation_factor": 0,
+      "confidence_score": 0.4463
+    },
+    "grade_summary": {
+      "mean": 5.89,
+      "median": 6
+    },
+    "price_summary": {
+      "median_usd": 508,
+      "mean_usd": 1696.75,
+      "max_usd": 32934.09,
+      "min_usd": 16.26
+    }
+  },
+  "golden_auction_authoritative": {
+    "label": "Golden_Auction_Authoritative",
+    "cohort_tag": "golden_auction_authoritative_v1",
+    "observation_count": 166,
+    "unique_titles": 100,
+    "multi_sale_title_count": 0,
+    "metrics": {
+      "median_inter_sale_interval_days": null,
+      "volatility_memory_pct": null,
+      "auction_dominance_ratio": 1,
+      "grade_compression_index": 1.4192,
+      "liquidity_attenuation_factor": 0,
+      "confidence_score": 0.4575
+    },
+    "grade_summary": {
+      "mean": 5.29,
+      "median": 6
+    },
+    "price_summary": {
+      "median_usd": 2868,
+      "mean_usd": 9400.23,
+      "max_usd": 264000,
+      "min_usd": 14
+    }
+  },
+  "promotion_gate": {
+    "eligible": false,
+    "fired_count": 0,
+    "total_signals": 1,
+    "sample_size_ok": false,
+    "confidence_ok": false,
+    "verdict": "GATE_BLOCKED — SAMPLE_SIZE",
+    "recommendation": "Need ≥200 authoritative observations. Currently 157. Expand scraping scope or add secondary sources (Hakes, ComicConnect).",
+    "signals": [
+      {
+        "metric": "grade_compression_index",
+        "platinum": 1.9298,
+        "golden": 1.4192,
+        "ratio": 1.36,
+        "fires": false,
+        "direction": "narrower_grade_range_signals_collector_tier_compression"
+      }
+    ]
+  }
+}

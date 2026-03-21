@@ -1,0 +1,46 @@
+:root {
+  /* --- Motion timing --- */
+  --motion-fast: 120ms;
+  --motion-medium: 240ms;
+  --motion-slow: 420ms;
+
+  /* --- Easing (broadcast safe) --- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-soft: cubic-bezier(0.55, 0, 0.1, 1);
+}
+
+/* --- Entry presence --- */
+.motion-enter {
+  opacity: 0;
+  transform: translateY(4px);
+  animation: motion-enter var(--motion-medium) var(--ease-out-soft) forwards;
+}
+
+@keyframes motion-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Hover intention (NOT animation) --- */
+.motion-hover {
+  transition:
+    transform var(--motion-fast) var(--ease-out-soft),
+    box-shadow var(--motion-fast) var(--ease-out-soft);
+}
+
+.motion-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* --- Ticker flow --- */
+.motion-drift {
+  animation: drift-left 18s linear infinite;
+}
+
+@keyframes drift-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}

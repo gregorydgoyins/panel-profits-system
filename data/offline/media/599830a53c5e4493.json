@@ -1,0 +1,261 @@
+{
+  "source": "video",
+  "file_hash": "599830a53c5e4493",
+  "duration_seconds": 225,
+  "segments": [
+    {
+      "t_start": 0,
+      "t_end": 15,
+      "text": "Host: Welcome to Market Watch",
+      "confidence": 0.807899053441933,
+      "speaker": "Host",
+      "speaker_confidence": 0.7,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 15,
+      "t_end": 30,
+      "text": "Guest: Thanks for having me, Jim",
+      "confidence": 0.8894714001421002,
+      "speaker": "Guest",
+      "speaker_confidence": 0.7,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 30,
+      "t_end": 60,
+      "text": "Let's talk about the market trends",
+      "confidence": 0.7791485902690736,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 60,
+      "t_end": 90,
+      "text": "The industry is seeing major growth",
+      "confidence": 0.8998976580476479,
+      "sentiment_raw": 0.1
+    },
+    {
+      "t_start": 90,
+      "t_end": 95,
+      "text": "[CUT TO: Market Floor]",
+      "confidence": 0.7396270962855367,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 95,
+      "t_end": 120,
+      "text": "Reporter: Trading is bullish today",
+      "confidence": 0.8424358624495865,
+      "speaker": "Reporter",
+      "speaker_confidence": 0.7,
+      "sentiment_raw": 0.1
+    },
+    {
+      "t_start": 120,
+      "t_end": 150,
+      "text": "$SPY rose 1.5% in morning trading",
+      "confidence": 0.9043472053549312,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 150,
+      "t_end": 180,
+      "text": "Analysts expect continued success",
+      "confidence": 0.7154566559109221,
+      "sentiment_raw": 0.1
+    },
+    {
+      "t_start": 180,
+      "t_end": 195,
+      "text": "Host: What does this mean for investors?",
+      "confidence": 0.8566230802500747,
+      "speaker": "Host",
+      "speaker_confidence": 0.7,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 195,
+      "t_end": 225,
+      "text": "Guest: We're seeing a strong rally",
+      "confidence": 0.8115987261240045,
+      "speaker": "Guest",
+      "speaker_confidence": 0.7,
+      "sentiment_raw": 0.2
+    }
+  ],
+  "scene_changes": [
+    {
+      "timestamp": 60,
+      "change_type": "topic_shift",
+      "confidence": 0.8
+    },
+    {
+      "timestamp": 90,
+      "change_type": "hard_cut",
+      "confidence": 0.8,
+      "before_context": "Market Floor"
+    }
+  ],
+  "lower_thirds": [
+    {
+      "timestamp": 15,
+      "text": "Sarah Chen, Chief Market Analyst",
+      "type": "name_title",
+      "confidence": 0.85,
+      "duration_hint": 5
+    },
+    {
+      "timestamp": 30,
+      "text": "$AAPL @ $185.50 +2.3%",
+      "type": "ticker",
+      "confidence": 0.85,
+      "duration_hint": 5
+    },
+    {
+      "timestamp": 60,
+      "text": "Q3 Revenue Up 15%",
+      "type": "stat",
+      "confidence": 0.85,
+      "duration_hint": 5
+    },
+    {
+      "timestamp": 95,
+      "text": "NYSE Trading Floor",
+      "type": "location",
+      "confidence": 0.85,
+      "duration_hint": 5
+    },
+    {
+      "timestamp": 150,
+      "text": "Breaking: Fed Holds Rates",
+      "type": "name_title",
+      "confidence": 0.85,
+      "duration_hint": 5
+    },
+    {
+      "timestamp": 195,
+      "text": "YTD Returns +18%",
+      "type": "stat",
+      "confidence": 0.85,
+      "duration_hint": 5
+    }
+  ],
+  "ticker_data": [
+    {
+      "timestamp": 30,
+      "symbol": "AAPL",
+      "value": "185.50",
+      "change": "+2.3%",
+      "direction": "up",
+      "raw_text": "$AAPL @ $185.50 +2.3%",
+      "confidence": 0.9
+    },
+    {
+      "timestamp": 30,
+      "raw_text": "[TICKER: $AAPL @ $185.50 +2.3%]",
+      "confidence": 0.7
+    },
+    {
+      "timestamp": 60,
+      "change": "15%",
+      "direction": "up",
+      "raw_text": "Up 15%",
+      "confidence": 0.7
+    },
+    {
+      "timestamp": 120,
+      "change": "1.5%",
+      "direction": "up",
+      "raw_text": "rose 1.5%",
+      "confidence": 0.7
+    }
+  ],
+  "speaker_profiles": [
+    {
+      "id": "adb831a7",
+      "name": "Guest",
+      "segment_count": 2,
+      "total_duration": 45,
+      "avg_confidence": 0.7,
+      "first_appearance": 15,
+      "last_appearance": 195
+    },
+    {
+      "id": "c2ca16d0",
+      "name": "Host",
+      "segment_count": 2,
+      "total_duration": 30,
+      "avg_confidence": 0.7,
+      "first_appearance": 0,
+      "last_appearance": 180
+    },
+    {
+      "id": "bd1dc11f",
+      "name": "Reporter",
+      "segment_count": 1,
+      "total_duration": 25,
+      "avg_confidence": 0.7,
+      "first_appearance": 95,
+      "last_appearance": 95
+    }
+  ],
+  "confidence_calibration": {
+    "overall_avg": 0.8246505328275809,
+    "overall_min": 0.7154566559109221,
+    "decay_rate": -0.0021511388090010297,
+    "low_confidence_regions": [],
+    "confidence_by_quarter": [
+      0.8255063479510355,
+      0.827320205594257,
+      0.8099019306329267,
+      0.8341109031870396
+    ]
+  },
+  "overlay_correlations": [
+    {
+      "overlay_id": "LT-1",
+      "overlay_type": "name_title",
+      "speaker_id": "adb831a7",
+      "overlap_ms": 5000,
+      "correlation_confidence": 0.95
+    },
+    {
+      "overlay_id": "LT-2",
+      "overlay_type": "ticker",
+      "speaker_id": null,
+      "overlap_ms": 0,
+      "correlation_confidence": 0.5
+    },
+    {
+      "overlay_id": "LT-3",
+      "overlay_type": "stat",
+      "speaker_id": null,
+      "overlap_ms": 0,
+      "correlation_confidence": 0.5
+    },
+    {
+      "overlay_id": "LT-4",
+      "overlay_type": "location",
+      "speaker_id": "bd1dc11f",
+      "overlap_ms": 5000,
+      "correlation_confidence": 0.85
+    },
+    {
+      "overlay_id": "LT-5",
+      "overlay_type": "name_title",
+      "speaker_id": null,
+      "overlap_ms": 0,
+      "correlation_confidence": 0.5
+    },
+    {
+      "overlay_id": "LT-6",
+      "overlay_type": "stat",
+      "speaker_id": "adb831a7",
+      "overlap_ms": 5000,
+      "correlation_confidence": 0.85
+    }
+  ],
+  "extracted_at": "2026-01-15T22:15:29.985Z",
+  "schema_version": "2.1.0"
+}

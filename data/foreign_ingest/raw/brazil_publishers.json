@@ -1,0 +1,42 @@
+[
+  {
+    "series_title": "O Homem-Aranha",
+    "issue_number": "1",
+    "publication_year": 1969,
+    "publisher": "EBAL",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  },
+  {
+    "series_title": "Capitao America",
+    "issue_number": "1",
+    "publication_year": 1979,
+    "publisher": "Editora Abril",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": "Captain America"
+  },
+  {
+    "series_title": "Superaventuras Marvel",
+    "issue_number": "1",
+    "publication_year": 1982,
+    "publisher": "Editora Abril",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": null
+  },
+  {
+    "series_title": "O Homem-Aranha",
+    "issue_number": "1",
+    "publication_year": 1983,
+    "publisher": "Editora Abril",
+    "country": "BR",
+    "language": "Portuguese",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  }
+]

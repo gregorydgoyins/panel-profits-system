@@ -1,0 +1,1 @@
+exports.getTierBenefits = function(tier){const t={free:{tickers:'basic',news:'limited',truth:'none'},standard:{tickers:'all',news:'full',truth:'fractured'},premium:{tickers:'all',news:'full',truth:'enhanced'},elite:{tickers:'all',news:'full',truth:'true'}};return t[tier]||t.free;};

@@ -1,0 +1,22 @@
+// DISABLED: {
+// DISABLED:   "name": "panel-profits-frontend",
+// DISABLED:   "version": "1.0.0",
+// DISABLED:   "private": true,
+// DISABLED:   "type": "module",
+// DISABLED:   "scripts": {
+// DISABLED:     "dev": "vite --host 0.0.0.0 --port 3000",
+// DISABLED:     "build": "vite build",
+// DISABLED:     "preview": "vite preview"
+// DISABLED:   },
+// DISABLED:   "dependencies": {
+// DISABLED:     "react": "^18.3.0",
+// DISABLED:     "react-dom": "^18.3.0",
+// DISABLED:     "react-router-dom": "^6.23.0"
+// DISABLED:   },
+// DISABLED:   "devDependencies": {
+// DISABLED:     "@types/react": "^18.2.21",
+// DISABLED:     "@types/react-dom": "^18.2.7",
+// DISABLED:     "typescript": "^5.3.3",
+// DISABLED:     "vite": "^5.0.0"
+// DISABLED:   }
+// DISABLED: }

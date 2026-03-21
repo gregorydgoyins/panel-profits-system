@@ -1,0 +1,432 @@
+.tickerWrapper {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+  min-height: 32px;
+}
+
+.legendLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.liveText {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: #22c55e;
+  letter-spacing: 0.05em;
+}
+
+.assetCount {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: #06b6d4;
+}
+
+.legendCenter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendLabel {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 300;
+  color: #94a3b8;
+  margin-right: 4px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.legendHighlighted {
+  transform: scale(1.1);
+  box-shadow: 0 0 4px currentColor;
+  z-index: 10;
+}
+
+.legendIcon {
+  width: 12px;
+  height: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.legendText {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.legendMythic {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.5), rgba(234, 179, 8, 0.4));
+}
+
+.legendLegendary {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.5), rgba(139, 92, 246, 0.4));
+}
+
+.legendEpic {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(6, 182, 212, 0.4));
+}
+
+.legendRare {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.5), rgba(16, 185, 129, 0.4));
+}
+
+.legendUncommon {
+  background: linear-gradient(135deg, rgba(168, 162, 158, 0.5), rgba(192, 192, 192, 0.4));
+}
+
+.legendCommon {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.5), rgba(71, 85, 105, 0.4));
+}
+
+.legendRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendTrendUp {
+  width: 14px;
+  height: 14px;
+  color: #22c55e;
+}
+
+.legendGainText {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 300;
+  color: #22c55e;
+  margin-right: 8px;
+}
+
+.legendTrendDown {
+  width: 14px;
+  height: 14px;
+  color: #ef4444;
+}
+
+.legendLossText {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 300;
+  color: #ef4444;
+  margin-right: 8px;
+}
+
+.legendFlatDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #eab308;
+}
+
+.legendFlatText {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 300;
+  color: #eab308;
+}
+
+.ticker {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--category-markets);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.track {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.content {
+  display: flex;
+  gap: var(--spacing-md);
+  will-change: transform;
+  padding: var(--spacing-sm) 0;
+}
+
+.loading {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  padding: 0 var(--spacing-md);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  min-width: 220px;
+  min-height: 100px;
+  flex-shrink: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+
+.block:hover {
+  transform: scale(1.03);
+}
+
+/* Rim Glow Effects by Scarcity Tier - Tight, precise glow */
+.glowMythic {
+  box-shadow: 0 0 3px rgba(245, 158, 11, 0.5);
+}
+.glowMythic:hover {
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.7), 0 0 2px rgba(245, 158, 11, 0.9);
+  border-color: rgba(245, 158, 11, 0.85);
+}
+
+.glowLegendary {
+  box-shadow: 0 0 3px rgba(147, 51, 234, 0.5);
+}
+.glowLegendary:hover {
+  box-shadow: 0 0 6px rgba(147, 51, 234, 0.7), 0 0 2px rgba(147, 51, 234, 0.9);
+  border-color: rgba(147, 51, 234, 0.85);
+}
+
+.glowEpic {
+  box-shadow: 0 0 3px rgba(59, 130, 246, 0.5);
+}
+.glowEpic:hover {
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.7), 0 0 2px rgba(59, 130, 246, 0.9);
+  border-color: rgba(59, 130, 246, 0.85);
+}
+
+.glowRare {
+  box-shadow: 0 0 3px rgba(34, 197, 94, 0.5);
+}
+.glowRare:hover {
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.7), 0 0 2px rgba(34, 197, 94, 0.9);
+  border-color: rgba(34, 197, 94, 0.85);
+}
+
+.glowUncommon {
+  box-shadow: 0 0 3px rgba(168, 162, 158, 0.5);
+}
+.glowUncommon:hover {
+  box-shadow: 0 0 6px rgba(168, 162, 158, 0.7), 0 0 2px rgba(168, 162, 158, 0.9);
+  border-color: rgba(168, 162, 158, 0.85);
+}
+
+.glowCommon {
+  box-shadow: 0 0 2px rgba(100, 116, 139, 0.4);
+}
+.glowCommon:hover {
+  box-shadow: 0 0 4px rgba(100, 116, 139, 0.6);
+  border-color: rgba(100, 116, 139, 0.7);
+}
+
+.mythic {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.4), rgba(234, 179, 8, 0.3));
+  border-color: rgba(245, 158, 11, 0.6);
+}
+
+.legendary {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.4), rgba(139, 92, 246, 0.3));
+  border-color: rgba(147, 51, 234, 0.6);
+}
+
+.epic {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(6, 182, 212, 0.3));
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+.rare {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.4), rgba(16, 185, 129, 0.3));
+  border-color: rgba(34, 197, 94, 0.6);
+}
+
+.uncommon {
+  background: linear-gradient(135deg, rgba(168, 162, 158, 0.4), rgba(192, 192, 192, 0.3));
+  border-color: rgba(168, 162, 158, 0.6);
+}
+
+.common {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.4), rgba(71, 85, 105, 0.3));
+  border-color: rgba(100, 116, 139, 0.6);
+}
+
+.blockHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.scarcityIcon {
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.symbol {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.change {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.up {
+  color: #22c55e;
+}
+
+.down {
+  color: #ef4444;
+}
+
+.flat {
+  color: #eab308;
+}
+
+.trendIcon {
+  width: 12px;
+  height: 12px;
+}
+
+.displayName {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: white;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
+}
+
+.price {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+/* New Asset Type Label */
+.typeLabel {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+/* Price Row with Last Trade */
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.priceLabel {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.priceValue {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: white;
+}
+
+.priceChange {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 300;
+  margin-left: auto;
+}
+
+.trendArrow {
+  width: 14px;
+  height: 14px;
+}
+
+/* Block Footer with Scarcity Icon and Symbol */
+.blockFooter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}

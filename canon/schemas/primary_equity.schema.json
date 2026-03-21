@@ -1,0 +1,23 @@
+{
+  "PrimaryEquity": {
+    "asset_id": "UUID",
+    "issue_id": "string",
+    "anchor_price": {
+      "type": "number",
+      "definition": "CGC_9_8_UNIVERSAL_FMV",
+      "immutable": true,
+      "constraints": [
+        "Must be positive",
+        "Derived from CGC 9.8 Universal FMV only",
+        "Raw prices are never anchors",
+        "If 9.8 does not exist, extrapolate upward",
+        "P0 is whole-comic FMV",
+        "Share count forbidden at this layer"
+      ]
+    },
+    "grade_anchor": "CGC_9_8",
+    "modifiers_allowed": false,
+    "execution_costs_allowed": false,
+    "share_count_allowed": false
+  }
+}

@@ -1,0 +1,8 @@
+issue_narrative_links
+publisher_calibration_reviews
+publisher_tier_decision_history
+publisher_tier_decisions
+publisher_tier_evidence_snapshots
+publisher_valuation_ai_outputs
+publisher_valuation_sections
+publisher_valuation_sources

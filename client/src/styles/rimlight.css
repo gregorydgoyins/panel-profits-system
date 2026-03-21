@@ -1,0 +1,587 @@
+/* client/src/styles/rimlight.css */
+/* THREE-TIER RIMLIGHT SYSTEM:
+   - PRIMARY (widget containers): Outer glow - category identity
+   - SECONDARY (interior container): Inner container glow
+   - TERTIARY (individual items): Item-level glow - unique per category
+   
+   IMPORTANT: Each category has completely unique colors - NO REPEATS
+*/
+
+:root { 
+  /* ALPHA VALUES */
+  --rim-alpha: .45; 
+  --glow-alpha: .50; 
+  --secondary-rim-alpha: .85;
+  --secondary-glow-alpha: .90;
+  --secondary-glow-spread: 16px;
+  --active-rim-alpha: .95;
+  --active-glow-alpha: 1;
+
+  /* ========================================
+     DASHBOARD CATEGORY - Hot Magenta / Hot Teal / Orange
+     The flagship category - bold and striking
+     ======================================== */
+  --hot-magenta: 255, 0, 200;
+  --hot-magenta-rgb: rgb(255, 0, 200);
+  --hot-teal: 0, 210, 210;
+  --hot-teal-rgb: rgb(0, 210, 210);
+  --dashboard-tertiary: 249, 115, 22; /* Orange - EXCLUSIVE to Dashboard */
+
+  /* ========================================
+     NEWS CATEGORY - Emerald / Cyan / Lime
+     Fresh and informative
+     ======================================== */
+  --news-primary: 34, 197, 94;      /* Emerald */
+  --news-secondary: 6, 182, 212;    /* Cyan */
+  --news-tertiary: 132, 204, 22;    /* Lime - unique to News */
+
+  /* ========================================
+     RESEARCH CATEGORY - Fuchsia / Aqua / Violet
+     Analytical and investigative
+     ======================================== */
+  --research-primary: 217, 70, 239;   /* Fuchsia */
+  --research-secondary: 45, 212, 191; /* Aqua */
+  --research-tertiary: 167, 139, 250; /* Violet - unique to Research */
+
+  /* ========================================
+     TRADING CATEGORY - Indigo / Amber / Sky
+     Professional and active
+     ======================================== */
+  --trading-primary: 99, 102, 241;    /* Indigo */
+  --trading-secondary: 245, 158, 11;  /* Amber */
+  --trading-tertiary: 56, 189, 248;   /* Sky Blue - unique to Trading */
+
+  /* ========================================
+     PORTFOLIO CATEGORY - Rose / Slate / Gold
+     Personal and valuable
+     ======================================== */
+  --portfolio-primary: 244, 63, 94;   /* Rose */
+  --portfolio-secondary: 148, 163, 184; /* Slate */
+  --portfolio-tertiary: 234, 179, 8;  /* Gold - unique to Portfolio */
+
+  /* ========================================
+     MARKETS CATEGORY - Blue / Mint / Coral
+     Global and dynamic
+     ======================================== */
+  --markets-primary: 59, 130, 246;    /* Blue */
+  --markets-secondary: 16, 185, 129;  /* Mint/Emerald */
+  --markets-tertiary: 251, 113, 133;  /* Coral - unique to Markets */
+
+  /* ========================================
+     ANALYTICS CATEGORY - Purple / Pink / Lavender
+     Data-driven and insightful
+     ======================================== */
+  --analytics-primary: 139, 92, 246;  /* Purple */
+  --analytics-secondary: 236, 72, 153; /* Pink */
+  --analytics-tertiary: 196, 181, 253; /* Lavender - unique to Analytics */
+
+  /* ========================================
+     LEARN CATEGORY - Teal / Yellow / Peach
+     Educational and warm
+     ======================================== */
+  --learn-primary: 20, 184, 166;      /* Teal (different from Hot Teal) */
+  --learn-secondary: 250, 204, 21;    /* Yellow */
+  --learn-tertiary: 253, 186, 116;    /* Peach - unique to Learn */
+}
+
+/* ========================================
+   DASHBOARD RIMLIGHT CLASSES
+   ======================================== */
+.magenta-rimlight-hover,
+.dashboard-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 3px !important;
+  border-color: rgba(var(--hot-magenta), 0.5) !important; 
+}
+.magenta-rimlight-hover:hover,
+.dashboard-rimlight-hover:hover { 
+  box-shadow: 0 0 0 3px rgba(var(--hot-magenta), 1); 
+  border-color: rgba(var(--hot-magenta), 1) !important; 
+}
+
+.secondary-teal,
+.secondary-dashboard { 
+  border: 2px solid rgba(var(--hot-teal), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-teal:hover,
+.secondary-dashboard:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--hot-teal), 1); 
+  border-color: rgba(var(--hot-teal), 1);
+}
+
+.tertiary-dashboard,
+.tertiary-orange,
+.cta-orange-rim {
+  border: 2px solid rgba(var(--dashboard-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-dashboard:hover,
+.tertiary-orange:hover,
+.cta-orange-rim:hover {
+  border-color: rgba(var(--dashboard-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--dashboard-tertiary), 1);
+}
+
+/* ========================================
+   NEWS RIMLIGHT CLASSES
+   ======================================== */
+.news-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 3px !important;
+  border-color: rgba(var(--news-primary), 0.5) !important; 
+}
+.news-rimlight-hover:hover { 
+  box-shadow: 0 0 0 3px rgba(var(--news-primary), 1); 
+  border-color: rgba(var(--news-primary), 1) !important; 
+}
+
+.secondary-news { 
+  border: 2px solid rgba(var(--news-secondary), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-news:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--news-secondary), 1); 
+  border-color: rgba(var(--news-secondary), 1);
+}
+
+.tertiary-news {
+  border: 2px solid rgba(var(--news-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-news:hover {
+  border-color: rgba(var(--news-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--news-tertiary), 1);
+}
+
+/* ========================================
+   RESEARCH RIMLIGHT CLASSES
+   ======================================== */
+.research-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 2px !important;
+  border-color: rgba(var(--research-primary), 0.5) !important; 
+}
+.research-rimlight-hover:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--research-primary), 1); 
+  border-color: rgba(var(--research-primary), 1) !important; 
+}
+
+.secondary-research { 
+  border: 2px solid rgba(var(--research-secondary), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-research:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--research-secondary), 1); 
+  border-color: rgba(var(--research-secondary), 1);
+}
+
+.tertiary-research {
+  border: 2px solid rgba(var(--research-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-research:hover {
+  border-color: rgba(var(--research-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--research-tertiary), 1);
+}
+
+/* ========================================
+   TRADING RIMLIGHT CLASSES
+   ======================================== */
+.trading-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 3px !important;
+  border-color: rgba(var(--trading-primary), 0.5) !important; 
+}
+.trading-rimlight-hover:hover { 
+  box-shadow: 0 0 0 3px rgba(var(--trading-primary), 1); 
+  border-color: rgba(var(--trading-primary), 1) !important; 
+}
+
+.secondary-trading { 
+  border: 2px solid rgba(var(--trading-secondary), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-trading:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--trading-secondary), 1); 
+  border-color: rgba(var(--trading-secondary), 1);
+}
+
+.tertiary-trading {
+  border: 2px solid rgba(var(--trading-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-trading:hover {
+  border-color: rgba(var(--trading-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--trading-tertiary), 1);
+}
+
+/* ========================================
+   PORTFOLIO RIMLIGHT CLASSES
+   ======================================== */
+.portfolio-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 2px !important;
+  border-color: rgba(var(--portfolio-primary), 0.5) !important; 
+}
+.portfolio-rimlight-hover:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--portfolio-primary), 1); 
+  border-color: rgba(var(--portfolio-primary), 1) !important; 
+}
+
+.secondary-portfolio { 
+  border: 2px solid rgba(var(--portfolio-secondary), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-portfolio:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--portfolio-secondary), 1); 
+  border-color: rgba(var(--portfolio-secondary), 1);
+}
+
+.tertiary-portfolio {
+  border: 2px solid rgba(var(--portfolio-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-portfolio:hover {
+  border-color: rgba(var(--portfolio-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--portfolio-tertiary), 1);
+}
+
+/* ========================================
+   MARKETS RIMLIGHT CLASSES
+   ======================================== */
+.markets-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 2px !important;
+  border-color: rgba(var(--markets-primary), 0.5) !important; 
+}
+.markets-rimlight-hover:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--markets-primary), 1); 
+  border-color: rgba(var(--markets-primary), 1) !important; 
+}
+
+.secondary-markets { 
+  border: 2px solid rgba(var(--markets-secondary), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-markets:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--markets-secondary), 1); 
+  border-color: rgba(var(--markets-secondary), 1);
+}
+
+.tertiary-markets {
+  border: 2px solid rgba(var(--markets-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-markets:hover {
+  border-color: rgba(var(--markets-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--markets-tertiary), 1);
+}
+
+/* ========================================
+   ANALYTICS RIMLIGHT CLASSES (White foundation per design spec)
+   ======================================== */
+.analytics-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 2px !important;
+  border-color: rgba(255, 255, 255, 0.5) !important; 
+}
+.analytics-rimlight-hover:hover { 
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 1); 
+  border-color: rgba(255, 255, 255, 1) !important; 
+}
+
+.secondary-analytics { 
+  border: 2px solid rgba(var(--analytics-secondary), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-analytics:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--analytics-secondary), 1); 
+  border-color: rgba(var(--analytics-secondary), 1);
+}
+
+.tertiary-analytics {
+  border: 2px solid rgba(var(--analytics-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-analytics:hover {
+  border-color: rgba(var(--analytics-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--analytics-tertiary), 1);
+}
+
+/* ========================================
+   LEARN RIMLIGHT CLASSES
+   ======================================== */
+.learn-rimlight-hover { 
+  transition: box-shadow .15s, border-color .15s; 
+  border-style: solid !important;
+  border-width: 2px !important;
+  border-color: rgba(var(--learn-primary), 0.5) !important; 
+}
+.learn-rimlight-hover:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--learn-primary), 1); 
+  border-color: rgba(var(--learn-primary), 1) !important; 
+}
+
+.secondary-learn { 
+  border: 2px solid rgba(var(--learn-secondary), 0.4);
+  transition: box-shadow .15s, border-color .15s;
+}
+.secondary-learn:hover { 
+  box-shadow: 0 0 0 2px rgba(var(--learn-secondary), 1); 
+  border-color: rgba(var(--learn-secondary), 1);
+}
+
+.tertiary-learn {
+  border: 2px solid rgba(var(--learn-tertiary), 0.4);
+  transition: border-color .15s, box-shadow .15s;
+}
+.tertiary-learn:hover {
+  border-color: rgba(var(--learn-tertiary), 1);
+  box-shadow: 0 0 0 2px rgba(var(--learn-tertiary), 1);
+}
+
+/* ========================================
+   ACTIVE/SELECTED STATES
+   ======================================== */
+.secondary-teal.is-active,
+.secondary-teal[data-active="true"],
+.secondary-dashboard.is-active,
+.secondary-dashboard[data-active="true"] { 
+  box-shadow: 0 0 0 2px rgba(var(--hot-teal), 1); 
+  border-color: rgba(var(--hot-teal), 1);
+}
+
+/* ========================================
+   LEGACY COLOR CLASSES (backwards compatibility)
+   ======================================== */
+.white-rimlight-hover       { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(255,255,255,0.3); }
+.yellow-rimlight-hover      { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(250,204,21,0.3); }
+.blue-rimlight-hover        { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(59,130,246,0.3); }
+.green-rimlight-hover       { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(34,197,94,0.3); }
+.orange-rimlight-hover      { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(249,115,22,0.3); }
+.pink-rimlight-hover        { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(236,72,153,0.3); }
+.purple-rimlight-hover      { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(167,139,250,0.3); }
+.cyan-rimlight-hover        { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(6,182,212,0.3); }
+.gold-rimlight-hover        { transition: box-shadow .15s, border-color .15s; border: 1px solid rgba(211,166,37,0.3); }
+
+.white-rimlight-hover:hover  { box-shadow: 0 0 0 2px rgba(255,255,255,1); border-color: rgba(255,255,255,1); }
+.yellow-rimlight-hover:hover { box-shadow: 0 0 0 2px rgba(250,204,21,1); border-color: rgba(250,204,21,1); }
+.blue-rimlight-hover:hover   { box-shadow: 0 0 0 2px rgba(59,130,246,1); border-color: rgba(59,130,246,1); }
+.green-rimlight-hover:hover  { box-shadow: 0 0 0 2px rgba(34,197,94,1); border-color: rgba(34,197,94,1); }
+.orange-rimlight-hover:hover { box-shadow: 0 0 0 2px rgba(249,115,22,1); border-color: rgba(249,115,22,1); }
+.pink-rimlight-hover:hover   { box-shadow: 0 0 0 2px rgba(236,72,153,1); border-color: rgba(236,72,153,1); }
+.purple-rimlight-hover:hover { box-shadow: 0 0 0 2px rgba(167,139,250,1); border-color: rgba(167,139,250,1); }
+.cyan-rimlight-hover:hover   { box-shadow: 0 0 0 2px rgba(6,182,212,1); border-color: rgba(6,182,212,1); }
+.gold-rimlight-hover:hover   { box-shadow: 0 0 0 2px rgba(211,166,37,1); border-color: rgba(211,166,37,1); }
+
+/* Legacy secondary colors */
+.secondary-blue { border: 1px solid rgba(59,130,246,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-blue:hover { box-shadow: 0 0 0 2px rgba(59,130,246,1); border-color: rgba(59,130,246,1); }
+
+.secondary-orange { border: 1px solid rgba(249,115,22,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-orange:hover { box-shadow: 0 0 0 2px rgba(249,115,22,1); border-color: rgba(249,115,22,1); }
+
+.secondary-pink { border: 1px solid rgba(236,72,153,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-pink:hover { box-shadow: 0 0 0 2px rgba(236,72,153,1); border-color: rgba(236,72,153,1); }
+
+.secondary-green { border: 1px solid rgba(34,197,94,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-green:hover { box-shadow: 0 0 0 2px rgba(34,197,94,1); border-color: rgba(34,197,94,1); }
+
+.secondary-cyan { border: 1px solid rgba(6,182,212,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-cyan:hover { box-shadow: 0 0 0 2px rgba(6,182,212,1); border-color: rgba(6,182,212,1); }
+
+.secondary-purple { border: 1px solid rgba(167,139,250,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-purple:hover { box-shadow: 0 0 0 2px rgba(167,139,250,1); border-color: rgba(167,139,250,1); }
+
+.secondary-yellow { border: 1px solid rgba(250,204,21,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-yellow:hover { box-shadow: 0 0 0 2px rgba(250,204,21,1); border-color: rgba(250,204,21,1); }
+
+.secondary-red { border: 1px solid rgba(239,68,68,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-red:hover { box-shadow: 0 0 0 2px rgba(239,68,68,1); border-color: rgba(239,68,68,1); }
+
+.secondary-white { border: 1px solid rgba(255,255,255,0.3); transition: box-shadow .15s, border-color .15s; }
+.secondary-white:hover { box-shadow: 0 0 0 2px rgba(255,255,255,1); border-color: rgba(255,255,255,1); }
+
+/* ========================================
+   WIDGET CONTAINMENT - Prevent border/shadow bleed
+   ======================================== */
+.widget-container,
+[class*="-rimlight-hover"] {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Ensure box-shadow stays within visual bounds using inset */
+.magenta-rimlight-hover:hover,
+.dashboard-rimlight-hover:hover,
+.news-rimlight-hover:hover,
+.trading-rimlight-hover:hover {
+  box-shadow: inset 0 0 0 3px rgba(var(--hot-magenta), 0.6);
+}
+
+.news-rimlight-hover:hover {
+  box-shadow: inset 0 0 0 3px rgba(var(--news-primary), 0.6);
+}
+
+.trading-rimlight-hover:hover {
+  box-shadow: inset 0 0 0 3px rgba(var(--trading-primary), 0.6);
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.hover-elevate { transition: transform .15s ease; }
+.hover-elevate:hover { transform: translateY(-1px); }
+
+.secondary-rimlight {
+  cursor: pointer;
+  transition: box-shadow .15s, border-color .15s;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.item-glow {
+  cursor: pointer;
+  transition: box-shadow .15s, border-color .15s;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+}
+.item-glow:hover { box-shadow: 0 0 0 2px rgba(255,255,255,1); border-color: rgba(255,255,255,1); }
+
+/* ========================================
+   DETAIL PAGE COMPONENTS
+   Calm, restrained spectral hover effects
+   ======================================== */
+
+/* Intelligence Strip - sticky header on detail pages */
+.intelligence-strip {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 14, 20, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 1.5rem;
+  transition: border-color 0.15s ease;
+}
+
+.intelligence-strip:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Section Card - calm spectral hover */
+.section-card {
+  background: rgba(13, 17, 23, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.section-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(13, 17, 23, 0.95);
+}
+
+/* Wormhole Link - contextual navigation */
+.wormhole-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.wormhole-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Category-specific wormhole links */
+.wormhole-link[data-category="news"] { border-color: rgba(var(--news-primary), 0.2); }
+.wormhole-link[data-category="news"]:hover { border-color: rgba(var(--news-primary), 0.5); }
+
+.wormhole-link[data-category="markets"] { border-color: rgba(var(--markets-primary), 0.2); }
+.wormhole-link[data-category="markets"]:hover { border-color: rgba(var(--markets-primary), 0.5); }
+
+.wormhole-link[data-category="trading"] { border-color: rgba(var(--trading-primary), 0.2); }
+.wormhole-link[data-category="trading"]:hover { border-color: rgba(var(--trading-primary), 0.5); }
+
+.wormhole-link[data-category="research"] { border-color: rgba(var(--research-primary), 0.2); }
+.wormhole-link[data-category="research"]:hover { border-color: rgba(var(--research-primary), 0.5); }
+
+/* Impact Card - for affected assets display */
+.impact-card {
+  background: rgba(13, 17, 23, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.75rem;
+  transition: all 0.15s ease;
+}
+
+.impact-card:hover {
+  background: rgba(13, 17, 23, 0.8);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.impact-card[data-direction="up"] { border-left: 2px solid rgb(34, 197, 94); }
+.impact-card[data-direction="down"] { border-left: 2px solid rgb(239, 68, 68); }
+.impact-card[data-direction="uncertain"] { border-left: 2px solid rgb(250, 204, 21); }
+
+/* Metric Row - for market mechanics display */
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.metric-row:last-child {
+  border-bottom: none;
+}
+
+.metric-label {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-value {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.875rem;
+}
+
+/* Narrative Bullet - for context ribbons */
+.narrative-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.narrative-bullet::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin-top: 0.5rem;
+  background: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.narrative-bullet-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

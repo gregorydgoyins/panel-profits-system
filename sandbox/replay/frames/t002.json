@@ -1,0 +1,71 @@
+{
+  "timestep": 2,
+  "timestamp": "2026-01-16T10:10:00Z",
+  "oracle_interpretations": [
+    {
+      "id": "int-002",
+      "canonical_ref_id": "ASM-300",
+      "canonical_type": "asset",
+      "interpretation_class": "breakout_confirmation",
+      "summary": "Price has breached previous resistance with sustained volume. Order flow shows aggressive buying with thin sell-side liquidity.",
+      "confidence_score": 0.78,
+      "supporting_factors": ["resistance_breach", "volume_confirmation", "depth_imbalance"],
+      "tier_visibility": ["9.99", "12", "15", "20"],
+      "oracle_version": "ORACLE_v1.0.0_demo",
+      "created_at": "2026-01-16T10:10:00Z"
+    }
+  ],
+  "oracle_narratives": [
+    {
+      "id": "nar-002",
+      "interpretation_id": "int-002",
+      "narrative_style": "trader",
+      "headline": "Breakout Confirmed — Sellers Retreating",
+      "body": "The ask stack has thinned dramatically as sellers withdraw inventory. Bid depth has nearly tripled, suggesting strong conviction from buyers. This is a textbook breakout pattern.",
+      "narrative_tone": "bullish",
+      "abstraction_level": 3,
+      "tier_visibility": ["12", "15", "20"],
+      "oracle_version": "ORACLE_v1.0.0_demo",
+      "created_at": "2026-01-16T10:10:00Z"
+    }
+  ],
+  "oracle_signals": [
+    {
+      "id": "sig-001",
+      "canonical_ref_id": "ASM-300",
+      "canonical_type": "asset",
+      "signal_class": "anomaly",
+      "signal_strength": 67,
+      "signal_state": "confirmed",
+      "trigger_conditions": { "volume_delta": 6.75, "price_movement": 0.11 },
+      "decay_rules": { "half_life_hours": 4, "min_strength": 10 },
+      "tier_visibility": ["9.99", "12", "15", "20"],
+      "oracle_version": "ORACLE_v1.0.0_demo",
+      "created_at": "2026-01-16T09:45:00Z",
+      "last_evaluated_at": "2026-01-16T10:10:00Z"
+    }
+  ],
+  "tickers": [
+    { "symbol": "ASM300", "price": 138.20, "change": 13.70, "volume": 810 },
+    { "symbol": "HULK181", "price": 890.00, "change": -2.00, "volume": 38 },
+    { "symbol": "XMEN94", "price": 55.25, "change": 1.50, "volume": 275 }
+  ],
+  "depth": {
+    "bids": [
+      { "price": 136.00, "size": 12 },
+      { "price": 135.50, "size": 18 },
+      { "price": 135.00, "size": 24 }
+    ],
+    "asks": [
+      { "price": 140.00, "size": 4 }
+    ]
+  },
+  "covers": [
+    {
+      "issue_id": "ASM-300",
+      "image_path": "/sandbox/assets/covers/placeholder/asm300.svg",
+      "confidence": 0.92
+    }
+  ],
+  "annotations": ["Signal CONFIRMED — breakout with depth imbalance"]
+}

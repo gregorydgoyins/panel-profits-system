@@ -1,0 +1,528 @@
+{
+  "generatedAt": "2026-03-05T19:14:56.567Z",
+  "totalRejections": 58,
+  "rejections": [
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 0,
+      "foreign_canonical_key": "kobunsha_tetsuwan_atom_album_JP_null",
+      "series_title": "Tetsuwan Atom",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 1,
+      "foreign_canonical_key": "akita_shoten_cyborg_009_album_JP_null",
+      "series_title": "Cyborg 009",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 2,
+      "foreign_canonical_key": "kodansha_devilman_album_JP_null",
+      "series_title": "Devilman",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 3,
+      "foreign_canonical_key": "shueisha_mazinger_z_album_JP_null",
+      "series_title": "Mazinger Z",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 4,
+      "foreign_canonical_key": "kodansha_tiger_mask_album_JP_null",
+      "series_title": "Tiger Mask",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 5,
+      "foreign_canonical_key": "kodansha_bishoujo_senshi_sailor_moon_album_JP_null",
+      "series_title": "Bishoujo Senshi Sailor Moon",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 6,
+      "foreign_canonical_key": "shueisha_saint_seiya_album_JP_null",
+      "series_title": "Saint Seiya",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 7,
+      "foreign_canonical_key": "hero_s_inc_ultraman_album_JP_null",
+      "series_title": "Ultraman",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 8,
+      "foreign_canonical_key": "shueisha_my_hero_academia_album_JP_null",
+      "series_title": "My Hero Academia",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 9,
+      "foreign_canonical_key": "shueisha_one_punch_man_album_JP_null",
+      "series_title": "One Punch Man",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 10,
+      "foreign_canonical_key": "sunrise_tiger_bunny_album_JP_null",
+      "series_title": "Tiger & Bunny",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 11,
+      "foreign_canonical_key": "kodansha_codename_sailor_v_album_JP_null",
+      "series_title": "Codename: Sailor V",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 12,
+      "foreign_canonical_key": "shueisha_my_hero_academia_vigilantes_album_JP_null",
+      "series_title": "My Hero Academia: Vigilantes",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 13,
+      "foreign_canonical_key": "astorina_diabolik_album_IT_null",
+      "series_title": "Diabolik",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 14,
+      "foreign_canonical_key": "sergio_bonelli_editore_dylan_dog_album_IT_null",
+      "series_title": "Dylan Dog",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 15,
+      "foreign_canonical_key": "sergio_bonelli_editore_zagor_album_IT_null",
+      "series_title": "Zagor",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 16,
+      "foreign_canonical_key": "sergio_bonelli_editore_nathan_never_album_IT_null",
+      "series_title": "Nathan Never",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 17,
+      "foreign_canonical_key": "l_miller_and_son_ltd_marvelman_album_GB_null",
+      "series_title": "Marvelman",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 18,
+      "foreign_canonical_key": "ipc_magazines_2000_ad_album_GB_null",
+      "series_title": "2000 AD",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 19,
+      "foreign_canonical_key": "hulton_press_eagle_album_GB_null",
+      "series_title": "Eagle",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 20,
+      "foreign_canonical_key": "quality_communications_warrior_album_GB_null",
+      "series_title": "Warrior",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 21,
+      "foreign_canonical_key": "ipc_magazines_zenith_album_GB_null",
+      "series_title": "Zenith",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 22,
+      "foreign_canonical_key": "editorial_bruguera_el_capitan_trueno_album_ES_null",
+      "series_title": "El Capitan Trueno",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 23,
+      "foreign_canonical_key": "editorial_bruguera_el_jabato_album_ES_null",
+      "series_title": "El Jabato",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 24,
+      "foreign_canonical_key": "promotora_k_kaliman_album_MX_null",
+      "series_title": "Kaliman",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 25,
+      "foreign_canonical_key": "raj_comics_nagraj_album_IN_null",
+      "series_title": "Nagraj",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 26,
+      "foreign_canonical_key": "raj_comics_super_commando_dhruva_album_IN_null",
+      "series_title": "Super Commando Dhruva",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 27,
+      "foreign_canonical_key": "raj_comics_doga_album_IN_null",
+      "series_title": "Doga",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 28,
+      "foreign_canonical_key": "raj_comics_parmanu_album_IN_null",
+      "series_title": "Parmanu",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 29,
+      "foreign_canonical_key": "ace_publications_darna_album_PH_null",
+      "series_title": "Darna",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 30,
+      "foreign_canonical_key": "pinoy_komiks_captain_barbell_album_PH_null",
+      "series_title": "Captain Barbell",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 31,
+      "foreign_canonical_key": "ace_publications_lastikman_album_PH_null",
+      "series_title": "Lastikman",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 32,
+      "foreign_canonical_key": "comely_comix_captain_canuck_album_CA_null",
+      "series_title": "Captain Canuck",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 33,
+      "foreign_canonical_key": "bulaklak_magazine_varga_album_PH_null",
+      "series_title": "Varga",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 34,
+      "foreign_canonical_key": "hillborough_studio_nelvana_of_the_northern_lights_album_CA_null",
+      "series_title": "Nelvana of the Northern Lights",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 35,
+      "foreign_canonical_key": "commercial_signs_of_canada_johnny_canuck_album_CA_null",
+      "series_title": "Johnny Canuck",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 36,
+      "foreign_canonical_key": "news_group_newspapers_axa_album_GB_null",
+      "series_title": "Axa",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 37,
+      "foreign_canonical_key": "mirror_group_newspapers_garth_album_GB_null",
+      "series_title": "Garth",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 38,
+      "foreign_canonical_key": "editions_lug_nocturne_album_FR_null",
+      "series_title": "Nocturne",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 39,
+      "foreign_canonical_key": "editions_lug_mikros_album_FR_null",
+      "series_title": "Mikros",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 40,
+      "foreign_canonical_key": "ivrea_kabur_album_AR_null",
+      "series_title": "Kabur",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 41,
+      "foreign_canonical_key": "editorial_frontera_el_eternauta_album_AR_null",
+      "series_title": "El Eternauta",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 42,
+      "foreign_canonical_key": "saebyeok_munhwasa_dong_wuk_album_KR_null",
+      "series_title": "Dong Wuk",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 43,
+      "foreign_canonical_key": "maekyung_publishing_ite_album_KR_null",
+      "series_title": "Ite",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 44,
+      "foreign_canonical_key": "editorial_toray_diablo_album_ES_null",
+      "series_title": "Diablo",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 45,
+      "foreign_canonical_key": "sergio_bonelli_editore_martin_mystere_album_IT_null",
+      "series_title": "Martin Mystere",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 46,
+      "foreign_canonical_key": "sergio_bonelli_editore_tex_album_IT_null",
+      "series_title": "Tex",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 47,
+      "foreign_canonical_key": "editoriale_corno_kriminal_album_IT_null",
+      "series_title": "Kriminal",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 48,
+      "foreign_canonical_key": "editoriale_corno_satanik_album_IT_null",
+      "series_title": "Satanik",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 49,
+      "foreign_canonical_key": "editorial_columba_el_gaucho_album_AR_null",
+      "series_title": "El Gaucho",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 50,
+      "foreign_canonical_key": "raj_comics_super_tanka_album_IN_null",
+      "series_title": "Super Tanka",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 51,
+      "foreign_canonical_key": "raj_comics_bhokal_album_IN_null",
+      "series_title": "Bhokal",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 52,
+      "foreign_canonical_key": "raj_comics_shakti_album_IN_null",
+      "series_title": "Shakti",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 53,
+      "foreign_canonical_key": "atlas_publishing_ang_panday_album_PH_null",
+      "series_title": "Ang Panday",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 54,
+      "foreign_canonical_key": "kepzelet_kiado_zsolt_a_viking_album_HU_null",
+      "series_title": "Zsolt, a viking",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 55,
+      "foreign_canonical_key": "sergio_bonelli_editore_mister_no_album_IT_null",
+      "series_title": "Mister No",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 56,
+      "foreign_canonical_key": "sergio_bonelli_editore_ken_parker_album_IT_null",
+      "series_title": "Ken Parker",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    },
+    {
+      "source_file": "global_superhero_discovery_translated.json",
+      "record_index": 57,
+      "foreign_canonical_key": "dardo_capitan_miki_album_IT_null",
+      "series_title": "Capitan Miki",
+      "errors": [
+        "missing required field: publication_year"
+      ]
+    }
+  ]
+}

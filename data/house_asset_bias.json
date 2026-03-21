@@ -1,0 +1,127 @@
+{
+  "biasMatrix": {
+    "H1": {
+      "A1": { "competency": "secondary", "currentBias": 0.15 },
+      "A3": { "competency": "primary", "currentBias": 0.42 },
+      "A7": { "competency": "primary", "currentBias": 0.38 },
+      "A8": { "competency": "primary", "currentBias": 0.28 },
+      "A10": { "competency": "weak", "currentBias": -0.12 },
+      "A12": { "competency": "secondary", "currentBias": 0.18 },
+      "A15": { "competency": "weak", "currentBias": -0.25 },
+      "A16": { "competency": "weak", "currentBias": -0.30 },
+      "A19": { "competency": "primary", "currentBias": 0.35 }
+    },
+    "H2": {
+      "A3": { "competency": "weak", "currentBias": -0.18 },
+      "A5": { "competency": "weak", "currentBias": -0.15 },
+      "A9": { "competency": "secondary", "currentBias": 0.22 },
+      "A12": { "competency": "primary", "currentBias": 0.45 },
+      "A13": { "competency": "primary", "currentBias": 0.52 },
+      "A14": { "competency": "secondary", "currentBias": 0.28 },
+      "A18": { "competency": "primary", "currentBias": 0.38 },
+      "A19": { "competency": "secondary", "currentBias": 0.15 }
+    },
+    "H3": {
+      "A1": { "competency": "secondary", "currentBias": 0.12 },
+      "A3": { "competency": "primary", "currentBias": 0.48 },
+      "A5": { "competency": "primary", "currentBias": 0.35 },
+      "A7": { "competency": "primary", "currentBias": 0.42 },
+      "A8": { "competency": "secondary", "currentBias": 0.18 },
+      "A13": { "competency": "weak", "currentBias": -0.22 },
+      "A16": { "competency": "weak", "currentBias": -0.28 }
+    },
+    "H4": {
+      "A1": { "competency": "secondary", "currentBias": 0.18 },
+      "A2": { "competency": "primary", "currentBias": 0.55 },
+      "A4": { "competency": "weak", "currentBias": -0.15 },
+      "A7": { "competency": "primary", "currentBias": 0.38 },
+      "A10": { "competency": "secondary", "currentBias": 0.25 },
+      "A12": { "competency": "primary", "currentBias": 0.42 },
+      "A14": { "competency": "secondary", "currentBias": 0.22 },
+      "A16": { "competency": "weak", "currentBias": -0.20 }
+    },
+    "H5": {
+      "A1": { "competency": "primary", "currentBias": 0.35 },
+      "A5": { "competency": "primary", "currentBias": 0.48 },
+      "A6": { "competency": "primary", "currentBias": 0.52 },
+      "A7": { "competency": "secondary", "currentBias": 0.18 },
+      "A8": { "competency": "secondary", "currentBias": 0.15 },
+      "A16": { "competency": "weak", "currentBias": -0.25 },
+      "A18": { "competency": "weak", "currentBias": -0.18 }
+    },
+    "H6": {
+      "A1": { "competency": "primary", "currentBias": 0.42 },
+      "A3": { "competency": "secondary", "currentBias": 0.15 },
+      "A4": { "competency": "weak", "currentBias": -0.12 },
+      "A7": { "competency": "secondary", "currentBias": 0.18 },
+      "A8": { "competency": "primary", "currentBias": 0.38 },
+      "A15": { "competency": "weak", "currentBias": -0.22 },
+      "A19": { "competency": "primary", "currentBias": 0.45 }
+    },
+    "H7": {
+      "A3": { "competency": "weak", "currentBias": -0.25 },
+      "A4": { "competency": "primary", "currentBias": 0.58 },
+      "A5": { "competency": "secondary", "currentBias": 0.22 },
+      "A6": { "competency": "secondary", "currentBias": 0.18 },
+      "A12": { "competency": "weak", "currentBias": -0.15 },
+      "A15": { "competency": "primary", "currentBias": 0.62 },
+      "A20": { "competency": "primary", "currentBias": 0.55 }
+    },
+    "H8": {
+      "A1": { "competency": "secondary", "currentBias": 0.15 },
+      "A3": { "competency": "weak", "currentBias": -0.22 },
+      "A4": { "competency": "primary", "currentBias": 0.48 },
+      "A6": { "competency": "primary", "currentBias": 0.52 },
+      "A7": { "competency": "weak", "currentBias": -0.18 },
+      "A15": { "competency": "secondary", "currentBias": 0.28 },
+      "A18": { "competency": "primary", "currentBias": 0.42 }
+    },
+    "H9": {
+      "A2": { "competency": "secondary", "currentBias": 0.22 },
+      "A3": { "competency": "secondary", "currentBias": 0.18 },
+      "A5": { "competency": "primary", "currentBias": 0.55 },
+      "A7": { "competency": "primary", "currentBias": 0.48 },
+      "A8": { "competency": "primary", "currentBias": 0.42 },
+      "A10": { "competency": "weak", "currentBias": -0.15 },
+      "A16": { "competency": "weak", "currentBias": -0.28 }
+    },
+    "H10": {
+      "A4": { "competency": "weak", "currentBias": -0.18 },
+      "A9": { "competency": "secondary", "currentBias": 0.25 },
+      "A11": { "competency": "secondary", "currentBias": 0.32 },
+      "A12": { "competency": "primary", "currentBias": 0.45 },
+      "A15": { "competency": "weak", "currentBias": -0.22 },
+      "A17": { "competency": "primary", "currentBias": 0.58 },
+      "A18": { "competency": "primary", "currentBias": 0.48 }
+    }
+  },
+  "disruptorBias": {
+    "H11": {
+      "A2": { "competency": "secondary", "currentBias": 0.35 },
+      "A3": { "competency": "weak", "currentBias": -0.32 },
+      "A4": { "competency": "primary", "currentBias": 0.65 },
+      "A7": { "competency": "weak", "currentBias": -0.28 },
+      "A15": { "competency": "primary", "currentBias": 0.72 },
+      "A18": { "competency": "secondary", "currentBias": 0.38 },
+      "A20": { "competency": "primary", "currentBias": 0.68 }
+    },
+    "H12": {
+      "A4": { "competency": "primary", "currentBias": 0.58 },
+      "A6": { "competency": "primary", "currentBias": 0.65 },
+      "A8": { "competency": "secondary", "currentBias": 0.28 },
+      "A12": { "competency": "weak", "currentBias": -0.25 },
+      "A14": { "competency": "weak", "currentBias": -0.22 },
+      "A15": { "competency": "secondary", "currentBias": 0.35 },
+      "A19": { "competency": "primary", "currentBias": 0.55 }
+    },
+    "H13": {
+      "A3": { "competency": "primary", "currentBias": 0.52 },
+      "A5": { "competency": "secondary", "currentBias": 0.28 },
+      "A7": { "competency": "primary", "currentBias": 0.58 },
+      "A8": { "competency": "secondary", "currentBias": 0.32 },
+      "A9": { "competency": "weak", "currentBias": -0.18 },
+      "A10": { "competency": "weak", "currentBias": -0.22 },
+      "A19": { "competency": "primary", "currentBias": 0.62 }
+    }
+  }
+}

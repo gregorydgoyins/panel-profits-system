@@ -1,0 +1,82 @@
+[
+  {
+    "series_title": "L'Uomo Ragno",
+    "issue_number": "1",
+    "publication_year": 1970,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  },
+  {
+    "series_title": "L'Incredibile Devil",
+    "issue_number": "1",
+    "publication_year": 1970,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Daredevil"
+  },
+  {
+    "series_title": "I Fantastici Quattro",
+    "issue_number": "1",
+    "publication_year": 1971,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Fantastic Four"
+  },
+  {
+    "series_title": "Il Mitico Thor",
+    "issue_number": "1",
+    "publication_year": 1971,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Thor"
+  },
+  {
+    "series_title": "Capitan America",
+    "issue_number": "1",
+    "publication_year": 1973,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Captain America"
+  },
+  {
+    "series_title": "Hulk e i Difensori",
+    "issue_number": "1",
+    "publication_year": 1975,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Defenders"
+  },
+  {
+    "series_title": "Gli Eterni",
+    "issue_number": "1",
+    "publication_year": 1978,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Eternals"
+  },
+  {
+    "series_title": "L'Uomo Ragno Gigante",
+    "issue_number": "1",
+    "publication_year": 1976,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  }
+]

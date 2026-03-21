@@ -1,0 +1,210 @@
+{
+  "_scenario": {
+    "name": "Stall-Then-Resolve Lifecycle Test",
+    "description": "Tests the full STALL lifecycle: high-value conflict triggers stall, new evidence arrives, corroboration boosts confidence, resolution enables Canonical eligibility.",
+    "version": "1.0.0",
+    "stress_type": "STALL_LIFECYCLE",
+    "ingestion_law_tested": [
+      "STALL: Two sources with confidence >= 0.5 disagree on price > 20%",
+      "STALL: Hold both, flag for manual review",
+      "STALL: After 7 days, older source decays, newer holds",
+      "Corroboration: 1.15x boost per evidence class crossover",
+      "Canonical eligibility: confidence >= 0.7"
+    ],
+    "expected_behavior": {
+      "approval_rate": "40-60%",
+      "primary_rejections": ["STALL_ACTIVE", "AWAITING_CORROBORATION"],
+      "notes": "Hammer must correctly hold during stall, then approve once corroboration brings confidence above 0.7"
+    }
+  },
+  "payloads": [
+    {
+      "source": "stall-price-guide-old",
+      "source_type": "price_guide",
+      "captured_at": "2026-01-08T00:00:00Z",
+      "raw_content": {
+        "title": "X-Men #94 CGC 9.0",
+        "price": 4200,
+        "last_updated": "2026-01-08"
+      },
+      "metadata": {
+        "guide_source": "gocollect",
+        "evidence_class": "PRICE",
+        "confidence": 0.55
+      }
+    },
+    {
+      "source": "stall-auction-new",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T20:00:00Z",
+      "raw_content": {
+        "lot_number": 8801,
+        "title": "X-Men #94 CGC 9.0",
+        "hammer_price": 5400,
+        "confirmation_status": "confirmed"
+      },
+      "source_url": "https://heritage.com/lot/8801",
+      "metadata": {
+        "house": "heritage",
+        "evidence_class": "AUCTION",
+        "confidence": 0.65,
+        "delta_vs_guide_pct": 28.6
+      }
+    },
+    {
+      "source": "stall-trigger-detected",
+      "source_type": "conflict_detection",
+      "captured_at": "2026-01-14T20:30:00Z",
+      "raw_content": {
+        "asset_id": "XMEN94-CGC-9.0",
+        "source_a": {
+          "source": "stall-price-guide-old",
+          "price": 4200,
+          "confidence": 0.55
+        },
+        "source_b": {
+          "source": "stall-auction-new",
+          "price": 5400,
+          "confidence": 0.65
+        },
+        "divergence_pct": 28.6,
+        "both_above_threshold": true,
+        "stall_triggered": true
+      },
+      "metadata": {
+        "handler": "STALL",
+        "stall_start": "2026-01-14T20:30:00Z",
+        "stall_deadline": "2026-01-21T20:30:00Z"
+      }
+    },
+    {
+      "source": "stall-day-2-no-change",
+      "source_type": "stall_status",
+      "captured_at": "2026-01-16T08:00:00Z",
+      "raw_content": {
+        "asset_id": "XMEN94-CGC-9.0",
+        "stall_state": "active",
+        "days_elapsed": 2,
+        "new_evidence": false
+      },
+      "metadata": {
+        "handler": "STALL_HOLD"
+      }
+    },
+    {
+      "source": "stall-corroboration-arrives",
+      "source_type": "auction",
+      "captured_at": "2026-01-17T20:00:00Z",
+      "raw_content": {
+        "lot_number": 8802,
+        "title": "X-Men #94 CGC 9.0",
+        "hammer_price": 5250,
+        "confirmation_status": "confirmed"
+      },
+      "source_url": "https://comicconnect.com/lot/8802",
+      "metadata": {
+        "house": "comicconnect",
+        "evidence_class": "AUCTION",
+        "confidence": 0.65,
+        "corroborates": "stall-auction-new"
+      }
+    },
+    {
+      "source": "stall-media-corroboration",
+      "source_type": "video",
+      "captured_at": "2026-01-17T22:00:00Z",
+      "raw_content": {
+        "channel": "CGCPodcast",
+        "title": "X-Men 94 Market Update",
+        "duration": 420,
+        "transcript_available": true,
+        "price_mentioned": 5300,
+        "speaker": "verified_host"
+      },
+      "source_url": "https://youtube.com/watch?v=stall123",
+      "metadata": {
+        "dissection_schema_version": "2.1.0",
+        "evidence_class": "MEDIA",
+        "confidence": 0.45,
+        "corroborates": "stall-auction-new"
+      }
+    },
+    {
+      "source": "stall-confidence-boost",
+      "source_type": "confidence_calculation",
+      "captured_at": "2026-01-17T23:00:00Z",
+      "raw_content": {
+        "asset_id": "XMEN94-CGC-9.0",
+        "base_confidence": 0.65,
+        "corroboration_sources": [
+          {"source": "stall-corroboration-arrives", "class": "AUCTION"},
+          {"source": "stall-media-corroboration", "class": "MEDIA"}
+        ],
+        "class_crossover_boost": 1.15,
+        "same_class_addition": 0.3,
+        "final_confidence": 0.78
+      },
+      "metadata": {
+        "ingestion_law": "Multiplicative: 1.15x per class crossover"
+      }
+    },
+    {
+      "source": "stall-resolution",
+      "source_type": "stall_resolution",
+      "captured_at": "2026-01-18T00:00:00Z",
+      "raw_content": {
+        "asset_id": "XMEN94-CGC-9.0",
+        "stall_state": "resolved",
+        "winning_price": 5350,
+        "winning_source": "stall-auction-new",
+        "losing_source": "stall-price-guide-old",
+        "resolution_method": "corroboration",
+        "final_confidence": 0.78
+      },
+      "metadata": {
+        "handler": "STALL_RESOLVE",
+        "canonical_eligible": true
+      }
+    },
+    {
+      "source": "stall-decay-timeout",
+      "source_type": "stall_timeout",
+      "captured_at": "2026-01-21T21:00:00Z",
+      "raw_content": {
+        "asset_id": "HULK180-CGC-7.5",
+        "stall_state": "timeout",
+        "source_a": {
+          "source": "old-guide",
+          "price": 1800,
+          "confidence_at_timeout": 0.35
+        },
+        "source_b": {
+          "source": "new-auction",
+          "price": 2400,
+          "confidence_at_timeout": 0.60
+        },
+        "resolution": "Older source decayed below threshold, newer holds"
+      },
+      "metadata": {
+        "handler": "STALL_TIMEOUT",
+        "ingestion_law": "After 7 days, older source decays, newer holds"
+      }
+    },
+    {
+      "source": "stall-canonical-promotion",
+      "source_type": "canonical_attempt",
+      "captured_at": "2026-01-18T01:00:00Z",
+      "raw_content": {
+        "asset_id": "XMEN94-CGC-9.0",
+        "proposed_price": 5350,
+        "confidence": 0.78,
+        "stall_state": "resolved",
+        "canonical_eligible": true,
+        "promotion_status": "approved"
+      },
+      "metadata": {
+        "ingestion_law": "Confidence >= 0.7 = Canonical eligible"
+      }
+    }
+  ]
+}

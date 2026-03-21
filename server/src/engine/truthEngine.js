@@ -1,0 +1,1 @@
+exports.truthScore = function(facts){let s=0;for(const f of facts){const r=f.sourceReputation==='high'?0.6:f.sourceReputation==='medium'?0.3:0.1;const c=f.crossReferences>=3?0.5:f.crossReferences===2?0.25:0;s+=r+c;}return Math.min(1,s);};

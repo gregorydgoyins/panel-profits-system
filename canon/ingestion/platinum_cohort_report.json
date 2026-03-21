@@ -1,0 +1,94 @@
+{
+  "run_at": "2026-03-03T03:24:13.200Z",
+  "platinum_cohort_size": 196,
+  "golden_cohort_size": 967,
+  "platinum_metrics": {
+    "label": "PLATINUM",
+    "cohortSize": 196,
+    "dbInstruments": 59,
+    "salesCadence": {
+      "medianSalesVolume": 1,
+      "meanSalesVolume": 2,
+      "deadMarketPct": 30
+    },
+    "gradeSpread": {
+      "medianSpread": 3.1,
+      "meanSpread": 39.5
+    },
+    "liquidityDepth": {
+      "pctWith4PlusGrades": 12,
+      "totalInstruments": 59,
+      "liquidInstruments": 7
+    },
+    "censusDensity": {
+      "meanGradesPerInstrument": 2.56
+    },
+    "priceLevel": {
+      "medianGraded8Cents": 180000,
+      "medianGraded8USD": "1800.00"
+    }
+  },
+  "golden_metrics": {
+    "label": "GOLDEN",
+    "cohortSize": 967,
+    "dbInstruments": 906,
+    "salesCadence": {
+      "medianSalesVolume": 3,
+      "meanSalesVolume": 3,
+      "deadMarketPct": 2
+    },
+    "gradeSpread": {
+      "medianSpread": 7.06,
+      "meanSpread": 912.14
+    },
+    "liquidityDepth": {
+      "pctWith4PlusGrades": 41,
+      "totalInstruments": 906,
+      "liquidInstruments": 374
+    },
+    "censusDensity": {
+      "meanGradesPerInstrument": 3.33
+    },
+    "priceLevel": {
+      "medianGraded8Cents": 170000,
+      "medianGraded8USD": "1700.00"
+    }
+  },
+  "comparative": {
+    "separation_signals": 4,
+    "signals": [
+      {
+        "metric": "sales_cadence",
+        "direction": "PLATINUM_WORSE",
+        "ratio": "0.333"
+      },
+      {
+        "metric": "dead_market_pct",
+        "direction": "PLATINUM_WORSE",
+        "delta": "+28%"
+      },
+      {
+        "metric": "grade_spread",
+        "direction": "PLATINUM_DIFFERENT",
+        "ratio": "0.439"
+      },
+      {
+        "metric": "liquidity_depth",
+        "direction": "PLATINUM_WORSE",
+        "delta": "-29%"
+      },
+      {
+        "metric": "census_density",
+        "direction": "COMPARABLE",
+        "ratio": "0.769"
+      },
+      {
+        "metric": "price_level",
+        "direction": "COMPARABLE",
+        "ratio": "1.059"
+      }
+    ],
+    "verdict": "STRUCTURAL SEPARATION JUSTIFIED",
+    "recommendation": "Platinum earns its own structural regime table. Proceed with recalibration."
+  }
+}

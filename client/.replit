@@ -1,0 +1,7 @@
+port = "5173"
+
+run = "bash start.sh"
+entrypoint = "start.sh"
+
+[env]
+NODE_ENV = "development"

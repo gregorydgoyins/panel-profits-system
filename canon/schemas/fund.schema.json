@@ -1,0 +1,23 @@
+{
+  "Fund": {
+    "asset_id": "UUID",
+    "fund_name": "string",
+    "fund_types": ["FUND", "ETF", "BASKET"],
+    "holdings": {
+      "type": "array",
+      "items": {
+        "asset_id": "UUID",
+        "weight": "number (positive)"
+      }
+    },
+    "rules": {
+      "does_not_define_eligibility": true,
+      "does_not_define_value": true,
+      "does_not_define_narrative": true,
+      "holds_only": true,
+      "nav_domain": "TRADING_PRICE_ONLY",
+      "fees_declared_constants_never_inferred": true,
+      "rebalancing_tick_based_and_gated": true
+    }
+  }
+}

@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Panel Profits Developer Guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Panel Profits Developer Guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#panel-profits-developer-guide"
+id="toc-panel-profits-developer-guide">Panel Profits Developer Guide</a>
+<ul>
+<li><a href="#complete-technical-reference-for-development-production"
+id="toc-complete-technical-reference-for-development-production">Complete
+Technical Reference for Development &amp; Production</a></li>
+<li><a href="#table-of-contents" id="toc-table-of-contents">Table of
+Contents</a></li>
+<li><a href="#executive-summary" id="toc-executive-summary">1. Executive
+Summary</a>
+<ul>
+<li><a href="#what-is-panel-profits" id="toc-what-is-panel-profits">What
+is Panel Profits?</a></li>
+<li><a href="#critical-mandate-no-fake-data"
+id="toc-critical-mandate-no-fake-data">Critical Mandate: NO FAKE
+DATA</a></li>
+<li><a href="#development-vs-production"
+id="toc-development-vs-production">Development vs Production</a></li>
+</ul></li>
+<li><a href="#system-architecture" id="toc-system-architecture">2.
+System Architecture</a>
+<ul>
+<li><a href="#technology-stack" id="toc-technology-stack">Technology
+Stack</a></li>
+<li><a href="#file-structure" id="toc-file-structure">File
+Structure</a></li>
+</ul></li>
+<li><a href="#database-architecture" id="toc-database-architecture">3.
+Database Architecture</a>
+<ul>
+<li><a href="#two-database-system"
+id="toc-two-database-system">Two-Database System</a></li>
+<li><a href="#era-table-schema" id="toc-era-table-schema">Era Table
+Schema</a></li>
+</ul></li>
+<li><a href="#era-tables-expansion-pipeline"
+id="toc-era-tables-expansion-pipeline">4. Era Tables &amp; Expansion
+Pipeline</a>
+<ul>
+<li><a href="#manifest-first-expansion-system"
+id="toc-manifest-first-expansion-system">Manifest-First Expansion
+System</a></li>
+<li><a href="#stage-1-ai-manifest-discovery"
+id="toc-stage-1-ai-manifest-discovery">Stage 1: AI Manifest
+Discovery</a></li>
+<li><a href="#stage-2-variant-expansion"
+id="toc-stage-2-variant-expansion">Stage 2: Variant Expansion</a></li>
+<li><a href="#variant-types-by-era"
+id="toc-variant-types-by-era">Variant Types by Era</a></li>
+<li><a href="#stage-3-cover-bot-verification"
+id="toc-stage-3-cover-bot-verification">Stage 3: Cover Bot
+Verification</a></li>
+</ul></li>
+<li><a href="#api-routes-reference" id="toc-api-routes-reference">5. API
+Routes Reference</a>
+<ul>
+<li><a href="#era-routes-pattern" id="toc-era-routes-pattern">Era Routes
+Pattern</a></li>
+<li><a href="#route-files" id="toc-route-files">Route Files</a></li>
+<li><a href="#common-api-endpoints" id="toc-common-api-endpoints">Common
+API Endpoints</a></li>
+</ul></li>
+<li><a href="#services-workers" id="toc-services-workers">6. Services
+&amp; Workers</a>
+<ul>
+<li><a href="#service-route-trigger-mapping"
+id="toc-service-route-trigger-mapping">Service → Route → Trigger
+Mapping</a></li>
+<li><a href="#background-workers" id="toc-background-workers">Background
+Workers</a></li>
+</ul></li>
+<li><a href="#frontend-architecture" id="toc-frontend-architecture">7.
+Frontend Architecture</a>
+<ul>
+<li><a href="#widget-system" id="toc-widget-system">Widget
+System</a></li>
+<li><a href="#widget-styling-rules" id="toc-widget-styling-rules">Widget
+Styling Rules</a></li>
+<li><a href="#key-frontend-files" id="toc-key-frontend-files">Key
+Frontend Files</a></li>
+</ul></li>
+<li><a href="#pricing-kernel" id="toc-pricing-kernel">8. Pricing
+Kernel</a>
+<ul>
+<li><a href="#location-clientsrclibpricing"
+id="toc-location-clientsrclibpricing">Location:
+<code>client/src/lib/pricing/</code></a></li>
+<li><a href="#asset-types" id="toc-asset-types">Asset Types</a></li>
+<li><a href="#stock-pricing-factors"
+id="toc-stock-pricing-factors">Stock Pricing Factors</a></li>
+<li><a href="#market-tier-classification"
+id="toc-market-tier-classification">Market Tier Classification</a></li>
+</ul></li>
+<li><a href="#ai-integrations" id="toc-ai-integrations">9. AI
+Integrations</a>
+<ul>
+<li><a href="#openrouter-configuration"
+id="toc-openrouter-configuration">OpenRouter Configuration</a></li>
+<li><a href="#ai-powered-features"
+id="toc-ai-powered-features">AI-Powered Features</a></li>
+</ul></li>
+<li><a href="#operational-runbooks" id="toc-operational-runbooks">10.
+Operational Runbooks</a>
+<ul>
+<li><a href="#start-all-era-expansion"
+id="toc-start-all-era-expansion">Start All Era Expansion</a></li>
+<li><a href="#check-status" id="toc-check-status">Check Status</a></li>
+<li><a href="#stop-all-workers" id="toc-stop-all-workers">Stop All
+Workers</a></li>
+<li><a href="#restart-workflow" id="toc-restart-workflow">Restart
+Workflow</a></li>
+</ul></li>
+<li><a href="#troubleshooting" id="toc-troubleshooting">11.
+Troubleshooting</a>
+<ul>
+<li><a href="#manifest-returns-0-series"
+id="toc-manifest-returns-0-series">Manifest Returns 0 Series</a></li>
+<li><a href="#expansion-stuck" id="toc-expansion-stuck">Expansion
+Stuck</a></li>
+<li><a href="#cover-bot-not-finding-covers"
+id="toc-cover-bot-not-finding-covers">Cover Bot Not Finding
+Covers</a></li>
+<li><a href="#database-connection-error"
+id="toc-database-connection-error">Database Connection Error</a></li>
+</ul></li>
+<li><a href="#appendix-key-files" id="toc-appendix-key-files">12.
+Appendix: Key Files</a>
+<ul>
+<li><a href="#server-services" id="toc-server-services">Server
+Services</a></li>
+<li><a href="#server-routes" id="toc-server-routes">Server
+Routes</a></li>
+<li><a href="#client-components" id="toc-client-components">Client
+Components</a></li>
+<li><a href="#configuration"
+id="toc-configuration">Configuration</a></li>
+</ul></li>
+<li><a href="#quick-reference-card" id="toc-quick-reference-card">Quick
+Reference Card</a>
+<ul>
+<li><a href="#essential-commands" id="toc-essential-commands">Essential
+Commands</a></li>
+<li><a href="#environment-variables"
+id="toc-environment-variables">Environment Variables</a></li>
+<li><a href="#port-configuration" id="toc-port-configuration">Port
+Configuration</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="panel-profits-developer-guide">Panel Profits Developer
+Guide</h1>
+<h2
+id="complete-technical-reference-for-development-production">Complete
+Technical Reference for Development &amp; Production</h2>
+<p><strong>Version:</strong> 1.0 | <strong>Last Updated:</strong>
+December 2024 | <strong>Total Comics:</strong> 935,000+</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-executive-summary">Executive Summary</a></li>
+<li><a href="#2-system-architecture">System Architecture</a></li>
+<li><a href="#3-database-architecture">Database Architecture</a></li>
+<li><a href="#4-era-tables--expansion-pipeline">Era Tables &amp;
+Expansion Pipeline</a></li>
+<li><a href="#5-api-routes-reference">API Routes Reference</a></li>
+<li><a href="#6-services--workers">Services &amp; Workers</a></li>
+<li><a href="#7-frontend-architecture">Frontend Architecture</a></li>
+<li><a href="#8-pricing-kernel">Pricing Kernel</a></li>
+<li><a href="#9-ai-integrations">AI Integrations</a></li>
+<li><a href="#10-operational-runbooks">Operational Runbooks</a></li>
+<li><a href="#11-troubleshooting">Troubleshooting</a></li>
+<li><a href="#12-appendix-key-files">Appendix: Key Files</a></li>
+</ol>
+<hr />
+<h2 id="executive-summary">1. Executive Summary</h2>
+<h3 id="what-is-panel-profits">What is Panel Profits?</h3>
+<p>Panel Profits is a virtual trading platform simulating financial
+markets using comic book assets. It combines: - <strong>Virtual Stock
+Trading</strong> - Trade comic issues like stocks - <strong>Multi-Era
+Catalog</strong> - 5 comic eras from 1938-present with 900,000+ comics -
+<strong>Real Pricing Data</strong> - FMV from Heritage Auctions,
+GoCollect, Overstreet - <strong>Watchmen-Inspired UI</strong> -
+Brutalist, noir-inspired Bloomberg Terminal aesthetic</p>
+<h3 id="critical-mandate-no-fake-data">Critical Mandate: NO FAKE
+DATA</h3>
+<p><strong>ABSOLUTE RULE:</strong> All displayed content must be real,
+verified data. No placeholder or mock data in production paths.</p>
+<h3 id="development-vs-production">Development vs Production</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Database</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Development</strong></td>
+<td>Neon PostgreSQL</td>
+<td>All CRUD operations</td>
+<td>Full read/write</td>
+</tr>
+<tr>
+<td><strong>Production</strong></td>
+<td>Neon PostgreSQL</td>
+<td>Live user-facing</td>
+<td>Read-heavy</td>
+</tr>
+<tr>
+<td><strong>Supabase</strong></td>
+<td>PostgreSQL</td>
+<td>Legacy Marvel display</td>
+<td>READ-ONLY</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="system-architecture">2. System Architecture</h2>
+<h3 id="technology-stack">Technology Stack</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                      FRONTEND                                │
+│  React 18 + TypeScript + Vite + Tailwind CSS + Radix UI     │
+│  Port: 5000 (exposed to internet)                            │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      BACKEND                                 │
+│  Node.js + Express.js + TypeScript                           │
+│  Port: 3001 (internal API)                                   │
+└─────────────────────────────────────────────────────────────┘
+                              │
+              ┌───────────────┼───────────────┐
+              ▼               ▼               ▼
+┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+│   Neon DB       │ │   Supabase      │ │   OpenRouter    │
+│   (Primary)     │ │   (Read-Only)   │ │   (AI)          │
+│   PostgreSQL    │ │   PostgreSQL    │ │   LLaMA/Claude  │
+└─────────────────┘ └─────────────────┘ └─────────────────┘</code></pre>
+<h3 id="file-structure">File Structure</h3>
+<pre><code>/home/runner/workspace/
+├── client/                    # Frontend React app
+│   ├── src/
+│   │   ├── components/       # React components
+│   │   │   └── widgets/      # Dashboard widgets
+│   │   ├── lib/
+│   │   │   └── pricing/      # Pricing kernel
+│   │   ├── pages/            # Route pages
+│   │   └── styles/           # CSS &amp; styling docs
+│   └── index.html
+├── server/                   # Backend Express app
+│   ├── routes/               # API route handlers
+│   ├── services/             # Business logic services
+│   └── index.ts              # Main server entry
+├── db/                       # Database schemas
+│   └── schema.ts             # Drizzle ORM schema
+├── docs/                     # Documentation
+└── replit.md                 # Project memory/config</code></pre>
+<hr />
+<h2 id="database-architecture">3. Database Architecture</h2>
+<h3 id="two-database-system">Two-Database System</h3>
+<p><strong>Rule:</strong> Neon = Primary (Read+Write), Supabase = Legacy
+Display (Read-Only)</p>
+<h4 id="neon-database-primary">Neon Database (Primary)</h4>
+<p><strong>Connection:</strong> <code>DATABASE_URL</code> environment
+variable</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>golden_age_comics</code></td>
+<td>1938-1956 comics</td>
+<td>250,435</td>
+</tr>
+<tr>
+<td><code>silver_age_comics</code></td>
+<td>1956-1970 comics</td>
+<td>336,665</td>
+</tr>
+<tr>
+<td><code>bronze_age_comics</code></td>
+<td>1970-1985 comics</td>
+<td>196,261</td>
+</tr>
+<tr>
+<td><code>copper_age_comics</code></td>
+<td>1985-1996 comics</td>
+<td>113,000+</td>
+</tr>
+<tr>
+<td><code>modern_age_comics</code></td>
+<td>1996-present comics</td>
+<td>38,000+</td>
+</tr>
+<tr>
+<td><code>manifest_series</code></td>
+<td>Series catalog for expansion</td>
+<td>2,000+</td>
+</tr>
+<tr>
+<td><code>manifest_publishers</code></td>
+<td>Publisher catalog</td>
+<td>1,376</td>
+</tr>
+<tr>
+<td><code>fmv_sources</code></td>
+<td>Verified FMV pricing data</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>comic_covers</code></td>
+<td>Verified cover images</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h4 id="supabase-database-read-only">Supabase Database (Read-Only)</h4>
+<p><strong>Connection:</strong> <code>SUPABASE_URL</code> +
+<code>SUPABASE_ANON_KEY</code></p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>comic_issues</code></td>
+<td>Legacy Marvel comics</td>
+<td>183,000+ records</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NEVER write to Supabase from code</strong> - it’s read-only
+for display.</p>
+<h3 id="era-table-schema">Era Table Schema</h3>
+<p>Each era table follows this pattern:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> {era}_age_comics (</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span> SERIAL <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  publisher <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  series <span class="dt">VARCHAR</span>(<span class="dv">500</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  issue_number <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  cover_year <span class="dt">INTEGER</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  cover_month <span class="dt">INTEGER</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  country <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">DEFAULT</span> <span class="st">&#39;USA&#39;</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  variant_type <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">DEFAULT</span> <span class="st">&#39;standard&#39;</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  variant_description TEXT,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  variant_ratio <span class="dt">VARCHAR</span>(<span class="dv">50</span>),        <span class="co">-- For Modern Age ratio variants</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  cover_url TEXT,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  cover_verified <span class="dt">BOOLEAN</span> <span class="kw">DEFAULT</span> <span class="kw">FALSE</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  cover_source <span class="dt">VARCHAR</span>(<span class="dv">100</span>),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  fmv_estimate <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  status <span class="dt">VARCHAR</span>(<span class="dv">50</span>) <span class="kw">DEFAULT</span> <span class="st">&#39;pending&#39;</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  created_at <span class="dt">TIMESTAMP</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  updated_at <span class="dt">TIMESTAMP</span> <span class="kw">DEFAULT</span> NOW(),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNIQUE</span>(publisher, series, issue_number, variant_type)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<hr />
+<h2 id="era-tables-expansion-pipeline">4. Era Tables &amp; Expansion
+Pipeline</h2>
+<h3 id="manifest-first-expansion-system">Manifest-First Expansion
+System</h3>
+<p>The expansion follows this pipeline:</p>
+<pre><code>┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│  AI Manifest    │ →  │  Variant        │ →  │  Cover Bot      │
+│  Discovery      │    │  Expansion      │    │  Verification   │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+        │                      │                      │
+        ▼                      ▼                      ▼
+   manifest_series →    {era}_age_comics →    cover_url verified</code></pre>
+<h3 id="stage-1-ai-manifest-discovery">Stage 1: AI Manifest
+Discovery</h3>
+<p><strong>Service:</strong>
+<code>server/services/{era}AgeManifestV2.ts</code></p>
+<p><strong>What it does:</strong> 1. Loops through publisher list 2.
+Calls OpenRouter AI (LLaMA 3.3 70B) for each publisher 3. Asks AI to
+list ALL superhero series for that era 4. Inserts series into
+<code>manifest_series</code> table with status=‘pending’</p>
+<p><strong>Trigger API:</strong></p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">POST</span> /api/{era}-age/manifest-v2</span></code></pre></div>
+<p><strong>Example Response:</strong></p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;success&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Copper Age Manifest V2 started&quot;</span><span class="fu">}</span></span></code></pre></div>
+<h3 id="stage-2-variant-expansion">Stage 2: Variant Expansion</h3>
+<p><strong>Service:</strong>
+<code>server/services/{era}AgeVariantExpansion.ts</code></p>
+<p><strong>What it does:</strong> 1. Reads pending series from
+<code>manifest_series</code> WHERE era = ‘{Era} Age’ 2. For each series,
+generates all issues (1 to total_issues) 3. For each issue, creates
+standard + variant types based on probability weights 4. Inserts into
+<code>{era}_age_comics</code> table 5. Marks series as status=‘expanded’
+in manifest_series</p>
+<p><strong>Trigger API:</strong></p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">POST</span> /api/{era}-age/expand-variants</span></code></pre></div>
+<h3 id="variant-types-by-era">Variant Types by Era</h3>
+<h4 id="golden-age-1938-1956---8-variants">Golden Age (1938-1956) - 8
+variants</h4>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;standard&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">1.0</span> }</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;uk_pence&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.15</span> }</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;canadian&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.10</span> }</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ashcan&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.02</span> }</span></code></pre></div>
+<h4 id="silver-age-1956-1970---12-variants">Silver Age (1956-1970) - 12
+variants</h4>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;newsstand&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.8</span> }</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;uk_pence&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.25</span> }</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;price_variant&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.15</span> }</span></code></pre></div>
+<h4 id="bronze-age-1970-1985---25-variants">Bronze Age (1970-1985) - 25
+variants</h4>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;newsstand&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.9</span> }</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;direct&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.7</span> }</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;whitman&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.15</span> }</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;mark_jewelers&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.10</span> }</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;cpv&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.08</span> }  <span class="co">// Canadian Price Variant</span></span></code></pre></div>
+<h4 id="copper-age-1985-1996---43-variants-speculator-boom">Copper Age
+(1985-1996) - 43 variants (SPECULATOR BOOM)</h4>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;newsstand&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.85</span> }</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;direct&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.90</span> }</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;chromium_cover&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.15</span> }</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;hologram&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.12</span> }</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;polybagged&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.25</span> }</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;gold_edition&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.12</span> }</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;sdcc&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.03</span> }</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ratio_1_100&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.005</span> }</span></code></pre></div>
+<h4 id="modern-age-1996-present---110-variants-the-most-ever">Modern Age
+(1996-present) - 110+ variants (THE MOST EVER)</h4>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Cover variants</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;variant_a&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.70</span> }</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;variant_b&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.65</span> }</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;virgin&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.35</span> }</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">// Retailer incentive ratios</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ratio_1_10&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.30</span> }</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ratio_1_25&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.15</span> }</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ratio_1_50&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.10</span> }</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ratio_1_100&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.05</span> }</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ratio_1_500&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.01</span> }</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;ratio_1_1000&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.005</span> }</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="co">// Convention exclusives</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;sdcc&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.08</span> }</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;nycc&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.07</span> }</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;c2e2&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.05</span> }</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co">// Store exclusives</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;midtown&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.06</span> }</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;unknown_comics&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.05</span> }</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="co">// Artist variants</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;artgerm&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.08</span> }</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;peach_momoko&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.05</span> }</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>{ type<span class="op">:</span> <span class="st">&#39;j_scott_campbell&#39;</span><span class="op">,</span> weight<span class="op">:</span> <span class="fl">0.05</span> }</span></code></pre></div>
+<h3 id="stage-3-cover-bot-verification">Stage 3: Cover Bot
+Verification</h3>
+<p><strong>Service:</strong>
+<code>server/services/verifiedCoverBot.ts</code></p>
+<p><strong>What it does:</strong> 1. Queries comics WHERE cover_url IS
+NULL 2. Searches cover sources in priority order: - Internet Archive -
+Grand Comics Database (GCD) - League of Comic Geeks 3. Verifies URL with
+HTTP HEAD request (must return 200) 4. Only saves verified, working
+URLs</p>
+<p><strong>Trigger API:</strong></p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">POST</span> /api/{era}-age/cover-bot/start</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Body:</span> {<span class="st">&quot;batchSize&quot;</span>: 50}</span></code></pre></div>
+<hr />
+<h2 id="api-routes-reference">5. API Routes Reference</h2>
+<h3 id="era-routes-pattern">Era Routes Pattern</h3>
+<p>Each era has consistent route patterns:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/{era}-age/manifest-v2</code></td>
+<td>Start AI series discovery</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/{era}-age/manifest-v2/stop</code></td>
+<td>Stop manifest discovery</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/{era}-age/manifest-v2/stats</code></td>
+<td>Get discovery stats</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/{era}-age/expand-variants</code></td>
+<td>Start variant expansion</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/{era}-age/expand-variants/stop</code></td>
+<td>Stop expansion</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/{era}-age/expand-variants/stats</code></td>
+<td>Get expansion stats</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/{era}-age/cover-bot/start</code></td>
+<td>Start cover bot</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/{era}-age/cover-bot/stop</code></td>
+<td>Stop cover bot</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/{era}-age/stats</code></td>
+<td>Get comic counts</td>
+</tr>
+</tbody>
+</table>
+<p>Where <code>{era}</code> = <code>golden</code>, <code>silver</code>,
+<code>bronze</code>, <code>copper</code>, <code>modern</code></p>
+<h3 id="route-files">Route Files</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Era</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>goldenAgeRoutes.ts</code></td>
+<td>Golden</td>
+<td><code>server/routes/</code></td>
+</tr>
+<tr>
+<td><code>silverAgeRoutes.ts</code></td>
+<td>Silver</td>
+<td><code>server/routes/</code></td>
+</tr>
+<tr>
+<td><code>bronzeAgeRoutes.ts</code></td>
+<td>Bronze</td>
+<td><code>server/routes/</code></td>
+</tr>
+<tr>
+<td><code>copperAgeRoutes.ts</code></td>
+<td>Copper</td>
+<td><code>server/routes/</code></td>
+</tr>
+<tr>
+<td><code>modernAgeRoutes.ts</code></td>
+<td>Modern</td>
+<td><code>server/routes/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-api-endpoints">Common API Endpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/news</code></td>
+<td>News ticker data</td>
+</tr>
+<tr>
+<td><code>/api/comics/rotation</code></td>
+<td>Hourly comic rotation</td>
+</tr>
+<tr>
+<td><code>/api/comics/detail/:id</code></td>
+<td>Comic detail page data</td>
+</tr>
+<tr>
+<td><code>/api/pricing/fmv</code></td>
+<td>FMV pricing lookups</td>
+</tr>
+<tr>
+<td><code>/api/ai/*</code></td>
+<td>AI widget endpoints</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="services-workers">6. Services &amp; Workers</h2>
+<h3 id="service-route-trigger-mapping">Service → Route → Trigger
+Mapping</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Service File</th>
+<th>What It Does</th>
+<th>Route Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>copperAgeManifestV2.ts</code></td>
+<td>AI discovers Copper series</td>
+<td>POST <code>/api/copper-age/manifest-v2</code></td>
+</tr>
+<tr>
+<td><code>copperAgeVariantExpansion.ts</code></td>
+<td>Expands series into comics</td>
+<td>POST <code>/api/copper-age/expand-variants</code></td>
+</tr>
+<tr>
+<td><code>modernAgeManifestV2.ts</code></td>
+<td>AI discovers Modern series</td>
+<td>POST <code>/api/modern-age/manifest-v2</code></td>
+</tr>
+<tr>
+<td><code>modernAgeVariantExpansion.ts</code></td>
+<td>Expands series into comics</td>
+<td>POST <code>/api/modern-age/expand-variants</code></td>
+</tr>
+<tr>
+<td><code>verifiedCoverBot.ts</code></td>
+<td>Finds &amp; verifies covers</td>
+<td>POST <code>/api/{era}-age/cover-bot/start</code></td>
+</tr>
+<tr>
+<td><code>hourlyComicRotation.ts</code></td>
+<td>Rotates display comics</td>
+<td>Automatic (cron)</td>
+</tr>
+<tr>
+<td><code>fmvIngestionService.ts</code></td>
+<td>Ingests FMV pricing</td>
+<td>POST <code>/api/comics/fmv/ingest-single</code></td>
+</tr>
+<tr>
+<td><code>openrouterService.ts</code></td>
+<td>AI completions client</td>
+<td>Used by other services</td>
+</tr>
+</tbody>
+</table>
+<h3 id="background-workers">Background Workers</h3>
+<p><strong>Manifest Workers:</strong> - Run until all publishers
+processed - Make AI calls with rate limiting (500ms between) - Insert to
+<code>manifest_series</code> table</p>
+<p><strong>Variant Expansion Workers:</strong> - Process 100 series per
+batch - Create standard + variant comics per probability - Mark series
+as ‘expanded’ when done</p>
+<p><strong>Cover Bot Workers:</strong> - Process 50 comics per batch -
+Verify URL returns HTTP 200 - Only save verified covers</p>
+<hr />
+<h2 id="frontend-architecture">7. Frontend Architecture</h2>
+<h3 id="widget-system">Widget System</h3>
+<p>All widgets follow the template:
+<code>client/src/components/widgets/ComicOfTheDayWidget.tsx</code></p>
+<p>Full documentation:
+<code>client/src/styles/WIDGET_TEMPLATE.md</code></p>
+<h3 id="widget-styling-rules">Widget Styling Rules</h3>
+<p><strong>Three-Tier Rimlight System:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Width</th>
+<th>Class</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRIMARY</td>
+<td>3px</td>
+<td><code>magenta-rimlight-hover</code></td>
+<td>Widget container</td>
+</tr>
+<tr>
+<td>SECONDARY</td>
+<td>2px</td>
+<td><code>secondary-teal</code></td>
+<td>Inner containers</td>
+</tr>
+<tr>
+<td>TERTIARY</td>
+<td>2px</td>
+<td><code>tertiary-orange</code></td>
+<td>Clickable items</td>
+</tr>
+<tr>
+<td>CTA</td>
+<td>2px</td>
+<td><code>cta-orange-rim</code></td>
+<td>Call-to-action buttons</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Background Color Hierarchy:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Color</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card</td>
+<td>#1A1F2E</td>
+<td>Widget container</td>
+</tr>
+<tr>
+<td>Secondary</td>
+<td>#252B3C</td>
+<td>Inner wrapper</td>
+</tr>
+<tr>
+<td>Tertiary</td>
+<td>#1E2433</td>
+<td>Narrative box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Category-Based Colors:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Primary Rim</th>
+<th>Secondary</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DASHBOARD</td>
+<td>Hot Magenta</td>
+<td>Hot Teal</td>
+<td>Orange</td>
+</tr>
+<tr>
+<td>NEWS</td>
+<td>Emerald</td>
+<td>Cyan</td>
+<td>Lime</td>
+</tr>
+<tr>
+<td>TRADING</td>
+<td>Indigo</td>
+<td>Amber</td>
+<td>Sky Blue</td>
+</tr>
+<tr>
+<td>PORTFOLIO</td>
+<td>Rose</td>
+<td>Slate</td>
+<td>Gold</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-frontend-files">Key Frontend Files</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client/src/App.tsx</code></td>
+<td>Main app with routing</td>
+</tr>
+<tr>
+<td><code>client/src/pages/Dashboard.tsx</code></td>
+<td>Main dashboard page</td>
+</tr>
+<tr>
+<td><code>client/src/components/widgets/</code></td>
+<td>All widget components</td>
+</tr>
+<tr>
+<td><code>client/src/lib/pricing/kernel.ts</code></td>
+<td>Pricing calculation</td>
+</tr>
+<tr>
+<td><code>client/src/styles/globals.css</code></td>
+<td>Global styles</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pricing-kernel">8. Pricing Kernel</h2>
+<h3 id="location-clientsrclibpricing">Location:
+<code>client/src/lib/pricing/</code></h3>
+<h3 id="asset-types">Asset Types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STOCKS</td>
+<td><code>priceStock()</code></td>
+<td>Comic issues (key, common, variant)</td>
+</tr>
+<tr>
+<td>BONDS</td>
+<td><code>priceBond()</code></td>
+<td>Publisher, franchise, creator bonds</td>
+</tr>
+<tr>
+<td>ETFs</td>
+<td><code>priceETF()</code></td>
+<td>Era, publisher, genre bundles</td>
+</tr>
+<tr>
+<td>DERIVATIVES</td>
+<td><code>priceDerivative()</code></td>
+<td>Options and futures</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stock-pricing-factors">Stock Pricing Factors</h3>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 10 weight factors for comic pricing:</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fl">1.</span> Character <span class="fu">prominence</span> (A<span class="op">-</span>list<span class="op">:</span> <span class="dv">5</span><span class="er">x</span> → Sidekick<span class="op">:</span> <span class="fl">1.4</span>x)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fl">2.</span> Publisher <span class="fu">liquidity</span> (Major<span class="op">:</span> <span class="fl">1.0</span> → Underground<span class="op">:</span> <span class="fl">0.2</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fl">3.</span> Creator <span class="fu">impact</span> (Cover artist<span class="op">:</span> <span class="fl">2.5</span>x)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fl">4.</span> Storyline significance</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fl">5.</span> Cover <span class="fu">rarity</span> (Variant ratios)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fl">6.</span> Franchise <span class="fu">value</span> (Movie<span class="op">/</span>TV presence)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fl">7.</span> Market dynamics</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fl">8.</span> <span class="fu">Grade</span> (CGC <span class="fl">10.0</span><span class="op">:</span> <span class="dv">15</span><span class="er">x</span> → <span class="fl">0.5</span><span class="op">:</span> <span class="fl">0.02</span>x)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fl">9.</span> Era <span class="fu">multipliers</span> (Golden<span class="op">:</span> <span class="fl">8.5</span>x → Modern<span class="op">:</span> <span class="fl">1.0</span>x)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fl">10.</span> Key issue <span class="fu">tier</span> (Mega<span class="op">-</span>key<span class="op">:</span> <span class="fl">2.25</span>x → Cameo<span class="op">:</span> <span class="fl">1.1</span>x)</span></code></pre></div>
+<h3 id="market-tier-classification">Market Tier Classification</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Share Price</th>
+<th>Volatility</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PINK SHEETS</td>
+<td>&lt; $0.50</td>
+<td>2x-6x</td>
+<td>High speculation</td>
+</tr>
+<tr>
+<td>MID-CAP</td>
+<td>$0.50-$4.99</td>
+<td>1.5x</td>
+<td>Standard tier</td>
+</tr>
+<tr>
+<td>BLUE CHIP</td>
+<td>&gt;= $5.00</td>
+<td>0.7x</td>
+<td>Stable grails</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ai-integrations">9. AI Integrations</h2>
+<h3 id="openrouter-configuration">OpenRouter Configuration</h3>
+<p><strong>Environment Variables:</strong></p>
+<pre><code>AI_INTEGRATIONS_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+AI_INTEGRATIONS_OPENROUTER_API_KEY=[secret]</code></pre>
+<p><strong>Usage Pattern:</strong></p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> OpenAI <span class="im">from</span> <span class="st">&#39;openai&#39;</span><span class="op">;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> openrouter <span class="op">=</span> <span class="kw">new</span> <span class="fu">OpenAI</span>({</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  baseURL<span class="op">:</span> <span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">AI_INTEGRATIONS_OPENROUTER_BASE_URL</span><span class="op">,</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  apiKey<span class="op">:</span> <span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">AI_INTEGRATIONS_OPENROUTER_API_KEY</span><span class="op">,</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> openrouter<span class="op">.</span><span class="at">chat</span><span class="op">.</span><span class="at">completions</span><span class="op">.</span><span class="fu">create</span>({</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  model<span class="op">:</span> <span class="st">&#39;meta-llama/llama-3.3-70b-instruct&#39;</span><span class="op">,</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  messages<span class="op">:</span> [{ role<span class="op">:</span> <span class="st">&#39;user&#39;</span><span class="op">,</span> content<span class="op">:</span> prompt }]<span class="op">,</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  temperature<span class="op">:</span> <span class="fl">0.3</span><span class="op">,</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  max_tokens<span class="op">:</span> <span class="dv">4000</span><span class="op">,</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<h3 id="ai-powered-features">AI-Powered Features</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Model</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manifest Discovery</td>
+<td>LLaMA 3.3 70B</td>
+<td>Find series by publisher</td>
+</tr>
+<tr>
+<td>Cultural Pulse</td>
+<td>LLaMA 3.3 70B</td>
+<td>Market trend analysis</td>
+</tr>
+<tr>
+<td>Creator Synergy</td>
+<td>LLaMA 3.3 70B</td>
+<td>Creator collaboration insights</td>
+</tr>
+<tr>
+<td>Key Issue Detection</td>
+<td>LLaMA 3.3 70B</td>
+<td>Identify significant comics</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="operational-runbooks">10. Operational Runbooks</h2>
+<h3 id="start-all-era-expansion">Start All Era Expansion</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Start Copper Age</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/copper-age/manifest-v2</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/copper-age/expand-variants</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Start Modern Age</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/modern-age/manifest-v2</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/modern-age/expand-variants</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Start cover bots</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/golden-age/cover-bot/start <span class="at">-d</span> <span class="st">&#39;{&quot;batchSize&quot;:50}&#39;</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/silver-age/cover-bot/start <span class="at">-d</span> <span class="st">&#39;{&quot;batchSize&quot;:50}&#39;</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/bronze-age/cover-bot/start <span class="at">-d</span> <span class="st">&#39;{&quot;batchSize&quot;:50}&#39;</span></span></code></pre></div>
+<h3 id="check-status">Check Status</h3>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick status</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">psql</span> <span class="va">$DATABASE_URL</span> <span class="at">-c</span> <span class="st">&quot;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT &#39;Golden&#39; as era, COUNT(*) FROM golden_age_comics</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="st">UNION ALL SELECT &#39;Silver&#39;, COUNT(*) FROM silver_age_comics</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="st">UNION ALL SELECT &#39;Bronze&#39;, COUNT(*) FROM bronze_age_comics</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="st">UNION ALL SELECT &#39;Copper&#39;, COUNT(*) FROM copper_age_comics</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="st">UNION ALL SELECT &#39;Modern&#39;, COUNT(*) FROM modern_age_comics;</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Check manifest progress</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="ex">psql</span> <span class="va">$DATABASE_URL</span> <span class="at">-c</span> <span class="st">&quot;</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT era, </span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="st">  COUNT(*) FILTER (WHERE status = &#39;pending&#39;) as pending,</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="st">  COUNT(*) FILTER (WHERE status = &#39;expanded&#39;) as expanded</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="st">FROM manifest_series </span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="st">GROUP BY era;</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span></span></code></pre></div>
+<h3 id="stop-all-workers">Stop All Workers</h3>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/copper-age/manifest-v2/stop</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/copper-age/expand-variants/stop</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/modern-age/manifest-v2/stop</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/modern-age/expand-variants/stop</span></code></pre></div>
+<h3 id="restart-workflow">Restart Workflow</h3>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The main workflow runs both frontend and backend</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Restart via Replit UI or:</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> concurrently <span class="st">&quot;cd client &amp;&amp; npx vite --host 0.0.0.0 --port 5000&quot;</span> <span class="st">&quot;cd server &amp;&amp; npx tsx index.ts&quot;</span></span></code></pre></div>
+<hr />
+<h2 id="troubleshooting">11. Troubleshooting</h2>
+<h3 id="manifest-returns-0-series">Manifest Returns 0 Series</h3>
+<p><strong>Symptom:</strong> AI manifest completes but adds 0 series</p>
+<p><strong>Cause:</strong> Missing or incorrect OpenRouter API key</p>
+<p><strong>Fix:</strong> 1. Check env var exists:
+<code>echo $AI_INTEGRATIONS_OPENROUTER_API_KEY</code> 2. Ensure using
+OpenAI client pattern (not raw fetch) 3. Check logs for “No OpenRouter
+API key” message</p>
+<h3 id="expansion-stuck">Expansion Stuck</h3>
+<p><strong>Symptom:</strong> Comic counts not increasing</p>
+<p><strong>Cause:</strong> All manifest series already expanded</p>
+<p><strong>Fix:</strong> 1. Check:
+<code>SELECT COUNT(*) FROM manifest_series WHERE status='pending' AND era='Copper Age'</code>
+2. If 0, run more manifest discovery:
+<code>POST /api/copper-age/manifest-v2</code></p>
+<h3 id="cover-bot-not-finding-covers">Cover Bot Not Finding Covers</h3>
+<p><strong>Symptom:</strong> cover_url stays NULL</p>
+<p><strong>Cause:</strong> External APIs down or rate limited</p>
+<p><strong>Fix:</strong> 1. Check Internet Archive status 2. Wait and
+retry later 3. Try different era or publisher</p>
+<h3 id="database-connection-error">Database Connection Error</h3>
+<p><strong>Symptom:</strong> <code>ECONNREFUSED</code> or connection
+errors</p>
+<p><strong>Fix:</strong> 1. Check <code>DATABASE_URL</code> is set 2.
+Verify Neon database is running 3. Check network/firewall</p>
+<hr />
+<h2 id="appendix-key-files">12. Appendix: Key Files</h2>
+<h3 id="server-services">Server Services</h3>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server/index.ts</code></td>
+<td>Main Express server, all route registration</td>
+</tr>
+<tr>
+<td><code>server/services/copperAgeManifestV2.ts</code></td>
+<td>Copper Age AI discovery</td>
+</tr>
+<tr>
+<td><code>server/services/copperAgeVariantExpansion.ts</code></td>
+<td>Copper variant generator</td>
+</tr>
+<tr>
+<td><code>server/services/modernAgeManifestV2.ts</code></td>
+<td>Modern Age AI discovery</td>
+</tr>
+<tr>
+<td><code>server/services/modernAgeVariantExpansion.ts</code></td>
+<td>Modern variant generator</td>
+</tr>
+<tr>
+<td><code>server/services/verifiedCoverBot.ts</code></td>
+<td>Cover verification bot</td>
+</tr>
+<tr>
+<td><code>server/services/openrouterService.ts</code></td>
+<td>OpenRouter AI client</td>
+</tr>
+<tr>
+<td><code>server/services/hourlyComicRotation.ts</code></td>
+<td>Display rotation service</td>
+</tr>
+<tr>
+<td><code>server/services/fmvIngestionService.ts</code></td>
+<td>FMV data ingestion</td>
+</tr>
+</tbody>
+</table>
+<h3 id="server-routes">Server Routes</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server/routes/goldenAgeRoutes.ts</code></td>
+<td><code>/api/golden-age/*</code></td>
+</tr>
+<tr>
+<td><code>server/routes/silverAgeRoutes.ts</code></td>
+<td><code>/api/silver-age/*</code></td>
+</tr>
+<tr>
+<td><code>server/routes/bronzeAgeRoutes.ts</code></td>
+<td><code>/api/bronze-age/*</code></td>
+</tr>
+<tr>
+<td><code>server/routes/copperAgeRoutes.ts</code></td>
+<td><code>/api/copper-age/*</code></td>
+</tr>
+<tr>
+<td><code>server/routes/modernAgeRoutes.ts</code></td>
+<td><code>/api/modern-age/*</code></td>
+</tr>
+<tr>
+<td><code>server/routes/newsRoutes.ts</code></td>
+<td><code>/api/news/*</code></td>
+</tr>
+<tr>
+<td><code>server/routes/aiRoutes.ts</code></td>
+<td><code>/api/ai/*</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="client-components">Client Components</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client/src/App.tsx</code></td>
+<td>Main app with Wouter routing</td>
+</tr>
+<tr>
+<td><code>client/src/pages/Dashboard.tsx</code></td>
+<td>Main dashboard</td>
+</tr>
+<tr>
+<td><code>client/src/components/widgets/</code></td>
+<td>All dashboard widgets</td>
+</tr>
+<tr>
+<td><code>client/src/lib/pricing/kernel.ts</code></td>
+<td>Pricing calculations</td>
+</tr>
+<tr>
+<td><code>client/src/styles/WIDGET_TEMPLATE.md</code></td>
+<td>Widget styling guide</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration">Configuration</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>replit.md</code></td>
+<td>Project memory, architecture notes</td>
+</tr>
+<tr>
+<td><code>package.json</code></td>
+<td>Dependencies</td>
+</tr>
+<tr>
+<td><code>vite.config.ts</code></td>
+<td>Vite build configuration</td>
+</tr>
+<tr>
+<td><code>tailwind.config.ts</code></td>
+<td>Tailwind CSS configuration</td>
+</tr>
+<tr>
+<td><code>drizzle.config.ts</code></td>
+<td>Drizzle ORM configuration</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="quick-reference-card">Quick Reference Card</h2>
+<h3 id="essential-commands">Essential Commands</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check total comics</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">psql</span> <span class="va">$DATABASE_URL</span> <span class="at">-c</span> <span class="st">&quot;SELECT COUNT(*) FROM golden_age_comics&quot;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Start expansion</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/copper-age/manifest-v2</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Check manifest status</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> http://localhost:3001/api/copper-age/manifest-v2/stats</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Start cover bot</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST http://localhost:3001/api/golden-age/cover-bot/start</span></code></pre></div>
+<h3 id="environment-variables">Environment Variables</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td>Neon PostgreSQL connection</td>
+</tr>
+<tr>
+<td><code>SUPABASE_URL</code></td>
+<td>Supabase (read-only)</td>
+</tr>
+<tr>
+<td><code>SUPABASE_ANON_KEY</code></td>
+<td>Supabase auth</td>
+</tr>
+<tr>
+<td><code>AI_INTEGRATIONS_OPENROUTER_API_KEY</code></td>
+<td>OpenRouter AI</td>
+</tr>
+<tr>
+<td><code>AI_INTEGRATIONS_OPENROUTER_BASE_URL</code></td>
+<td>OpenRouter endpoint</td>
+</tr>
+</tbody>
+</table>
+<h3 id="port-configuration">Port Configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5000</td>
+<td>Frontend (Vite) - exposed</td>
+</tr>
+<tr>
+<td>3001</td>
+<td>Backend (Express) - internal</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Document generated by Panel Profits Development
+Team</strong></p>
+</body>
+</html>

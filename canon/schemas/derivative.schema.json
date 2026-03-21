@@ -1,0 +1,25 @@
+{
+  "Derivative": {
+    "asset_id": "UUID",
+    "derivative_type": {
+      "enum": [
+        "CALL",
+        "PUT",
+        "FUTURE",
+        "FORWARD",
+        "MOVIE_FUTURE",
+        "KEY_ISSUE_FUTURE",
+        "CENSUS_OPTION"
+      ]
+    },
+    "references": {
+      "allowed_layers": ["L0_PRIMARY_EQUITY", "L2_COMPOSITE", "L3_FUND"]
+    },
+    "rules": {
+      "may_reference_derivative": false,
+      "may_not_redefine_value": true,
+      "settlement_references_canonical_pricing_only": true,
+      "references_price_movement_not_ownership": true
+    }
+  }
+}

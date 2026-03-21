@@ -1,0 +1,36 @@
+{
+  "CompositeExposure": {
+    "asset_id": "UUID",
+    "composite_type": {
+      "enum": [
+        "CHARACTER",
+        "VILLAIN",
+        "TEAM",
+        "LOCATION",
+        "STRONGHOLD",
+        "ARTIFACT",
+        "FRANCHISE",
+        "UNIVERSE",
+        "STORY_ARC",
+        "EVENT",
+        "PEDIGREE",
+        "ROGUES_GALLERY"
+      ]
+    },
+    "constituents": {
+      "type": "array",
+      "items": {
+        "asset_id": "UUID",
+        "asset_layer": { "enum": ["L0", "L1"] },
+        "weight": "number (positive)"
+      }
+    },
+    "rules": {
+      "has_anchor_price": false,
+      "has_grade": false,
+      "has_scarcity": false,
+      "value_derived_entirely_from_constituents": true,
+      "constituent_must_be_necessary": "If composite can exist without a constituent, that constituent must not be included"
+    }
+  }
+}

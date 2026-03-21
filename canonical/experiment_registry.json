@@ -1,0 +1,51 @@
+[
+  {
+    "id": "pricecharting-platinum-cohort",
+    "description": "Initial Platinum cohort qualification experiment (v1). 135 candidates discovered, 50 ingested. Verdict: BORDERLINE — MORE DATA NEEDED (2/6 signals fired: sales_cadence 3× thinner, liquidity_depth 5× thinner vs Golden).",
+    "status": "completed",
+    "verdict_file": "canon/ingestion/platinum_cohort_report.json",
+    "run_date": "2026-03"
+  },
+  {
+    "id": "platinum-v2",
+    "description": "Expanded Platinum cohort qualification experiment (v2). Built on canonical foundation. 25 new series searched beyond v1's list. PP canonical vocabulary throughout; vendor terms confined to adapter boundary. Three-way comparison: Platinum_v1 | Platinum_v2 | Golden.",
+    "status": "completed",
+    "verdict_file": "canon/ingestion/platinum_v2_report.json",
+    "run_date": "2026-03"
+  },
+  {
+    "id": "lineage_gravity_phase1",
+    "description": "Controlled lineage gravity integration — Phase 1. Stability-tested productionAge buckets (silver, independent, postmodern, modern) receive origin-era modifier coefficients derived from log10(median_price+1), mean-centered within productionAge, clamped [0.85, 1.25]. Copper and bronze excluded (partial stability only). Feature flag ENABLE_LINEAGE_GRAVITY=false by default.",
+    "hypothesis": "Origin era exerts measurable gravitational pull on price amplitude and spread curvature within identical production contexts. Silver bucket shows strongest signal: 94.59% log-price delta, 1795% spread delta across origin groups.",
+    "status": "sandbox_validated",
+    "status_note": "All criteria passed at α=0.35 across 1,000 issues. Graduated to production-ready optional feature. ENABLE_LINEAGE_GRAVITY flag remains false — enable explicitly when ready.",
+    "verdict_file": "canon/reports/origin_age_divergence_stability.json",
+    "derivation_file": "canon/reports/lineage_modifiers_derivation.json",
+    "activation_report": "canon/reports/lineage_sandbox_activation.json",
+    "canonical_file": "canonical/lineage_modifiers.ts",
+    "run_date": "2026-03",
+    "eligible_ages": ["silver", "independent", "postmodern", "modern"],
+    "ineligible_ages": ["copper", "bronze", "platinum", "golden", "atomic"],
+    "modifier_bounds": { "floor": 0.85, "cap": 1.25 },
+    "affects": ["price_amplitude", "spread_curvature"],
+    "does_not_affect": ["liquidity_depth_baseline", "volume_modeling", "scarcity_math"],
+    "silver_clamp_policy": "Intentionally compressed. golden-origin (raw 0.8456) and silver-origin (raw 0.7313) both floor at 0.85. Resolution loss accepted to protect hierarchy stability in anchor regime.",
+    "activation_criteria_results": {
+      "alpha": 0.35,
+      "sample_size": 1000,
+      "silver":      { "pct_gt10": 0.4, "top10_overlap": 90, "verdict": "PASS" },
+      "modern":      { "pct_gt10": 0.0, "top10_overlap": 100, "verdict": "PASS" },
+      "independent": { "pct_gt10": 1.2, "top10_overlap": 100, "verdict": "PASS" },
+      "postmodern":  { "pct_gt10": 0.0, "top10_overlap": 100, "verdict": "PASS" }
+    }
+  },
+  {
+    "id": "platinum_auction_authoritative_v1",
+    "description": "Platinum auction ingestion experiment. Heritage Auctions realized graded sales only. Event-based observations — no aggregate snapshots. 6 auction-aware metrics. Promotion gate: ≥3 behavioral signals + ≥200 observations + confidence ≥0.5.",
+    "hypothesis": "Platinum exhibits structurally distinct auction-driven behavior vs Golden.",
+    "status": "blocked_credential",
+    "block_reason": "CRAWLBASE_API_TOKEN returns HTTP 401 (unauthorized). Token may be expired, out of credits, or wrong type. Pipeline architecture complete — rerun after credential is restored.",
+    "verdict_file": "canon/ingestion/platinum_auction_report.json",
+    "run_date": "2026-03"
+  }
+]

@@ -1,0 +1,236 @@
+{
+  "houses": [
+    {
+      "id": "H1",
+      "code": "ZGZM",
+      "name": "ZGZM Financial",
+      "culturalCore": "Roman",
+      "tier": "I",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Rome", "timezone": "Europe/Rome", "isPrimary": true },
+        { "city": "London", "timezone": "Europe/London", "isPrimary": false },
+        { "city": "Zurich", "timezone": "Europe/Zurich", "isPrimary": false }
+      ],
+      "primaryAssets": ["A3", "A7", "A8", "A19"],
+      "secondaryAssets": ["A1", "A12"],
+      "weakAssets": ["A15", "A16", "A10"],
+      "npcClientCount": 18500,
+      "modifiers": { "liquidityDepth": 1.60, "priceImpact": 0.70, "volatilityDamping": 0.75, "orderPersistence": 1.50, "reactionSpeed": 0.85 }
+    },
+    {
+      "id": "H2",
+      "code": "HELS",
+      "name": "Helios Strand",
+      "culturalCore": "Greek",
+      "tier": "II",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Athens", "timezone": "Europe/Athens", "isPrimary": true },
+        { "city": "Cyprus", "timezone": "Asia/Nicosia", "isPrimary": false }
+      ],
+      "primaryAssets": ["A12", "A13", "A18"],
+      "secondaryAssets": ["A9", "A14", "A19"],
+      "weakAssets": ["A3", "A5"],
+      "npcClientCount": 12200,
+      "modifiers": { "liquidityDepth": 1.15, "priceImpact": 1.00, "volatilityDamping": 1.00, "orderPersistence": 1.10, "reactionSpeed": 1.00 }
+    },
+    {
+      "id": "H3",
+      "code": "YGGD",
+      "name": "Yggdrasil Capital",
+      "culturalCore": "Norse",
+      "tier": "I",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Stockholm", "timezone": "Europe/Stockholm", "isPrimary": true },
+        { "city": "Oslo", "timezone": "Europe/Oslo", "isPrimary": false },
+        { "city": "Copenhagen", "timezone": "Europe/Copenhagen", "isPrimary": false }
+      ],
+      "primaryAssets": ["A3", "A5", "A7"],
+      "secondaryAssets": ["A1", "A8"],
+      "weakAssets": ["A13", "A16"],
+      "npcClientCount": 16800,
+      "modifiers": { "liquidityDepth": 1.60, "priceImpact": 0.70, "volatilityDamping": 0.75, "orderPersistence": 1.50, "reactionSpeed": 0.85 }
+    },
+    {
+      "id": "H4",
+      "code": "SURY",
+      "name": "Surya Dominion",
+      "culturalCore": "Indian",
+      "tier": "II",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Mumbai", "timezone": "Asia/Kolkata", "isPrimary": true },
+        { "city": "Singapore", "timezone": "Asia/Singapore", "isPrimary": false }
+      ],
+      "primaryAssets": ["A2", "A7", "A12"],
+      "secondaryAssets": ["A1", "A10", "A14"],
+      "weakAssets": ["A4", "A16"],
+      "npcClientCount": 14500,
+      "modifiers": { "liquidityDepth": 1.15, "priceImpact": 1.00, "volatilityDamping": 1.00, "orderPersistence": 1.10, "reactionSpeed": 1.00 }
+    },
+    {
+      "id": "H5",
+      "code": "TIAN",
+      "name": "Tianlong Holdings",
+      "culturalCore": "Chinese",
+      "tier": "II",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Shanghai", "timezone": "Asia/Shanghai", "isPrimary": true },
+        { "city": "Hong Kong", "timezone": "Asia/Hong_Kong", "isPrimary": false },
+        { "city": "Shenzhen", "timezone": "Asia/Shanghai", "isPrimary": false }
+      ],
+      "primaryAssets": ["A5", "A6", "A1"],
+      "secondaryAssets": ["A7", "A8"],
+      "weakAssets": ["A18", "A16"],
+      "npcClientCount": 15200,
+      "modifiers": { "liquidityDepth": 1.15, "priceImpact": 1.00, "volatilityDamping": 1.00, "orderPersistence": 1.10, "reactionSpeed": 1.00 }
+    },
+    {
+      "id": "H6",
+      "code": "AMAT",
+      "name": "Amaterasu Group",
+      "culturalCore": "Japanese",
+      "tier": "II",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Tokyo", "timezone": "Asia/Tokyo", "isPrimary": true },
+        { "city": "Osaka", "timezone": "Asia/Tokyo", "isPrimary": false }
+      ],
+      "primaryAssets": ["A1", "A8", "A19"],
+      "secondaryAssets": ["A3", "A7"],
+      "weakAssets": ["A4", "A15"],
+      "npcClientCount": 13800,
+      "modifiers": { "liquidityDepth": 1.15, "priceImpact": 1.00, "volatilityDamping": 1.00, "orderPersistence": 1.10, "reactionSpeed": 1.00 }
+    },
+    {
+      "id": "H7",
+      "code": "KUKL",
+      "name": "Kukulkan Exchange",
+      "culturalCore": "Mesoamerican",
+      "tier": "II",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Mexico City", "timezone": "America/Mexico_City", "isPrimary": true },
+        { "city": "Bogota", "timezone": "America/Bogota", "isPrimary": false }
+      ],
+      "primaryAssets": ["A4", "A15", "A20"],
+      "secondaryAssets": ["A5", "A6"],
+      "weakAssets": ["A3", "A12"],
+      "npcClientCount": 11500,
+      "modifiers": { "liquidityDepth": 1.15, "priceImpact": 1.00, "volatilityDamping": 1.00, "orderPersistence": 1.10, "reactionSpeed": 1.00 }
+    },
+    {
+      "id": "H8",
+      "code": "ANAN",
+      "name": "Anansi Syndicate",
+      "culturalCore": "West African",
+      "tier": "II",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Lagos", "timezone": "Africa/Lagos", "isPrimary": true },
+        { "city": "Accra", "timezone": "Africa/Accra", "isPrimary": false }
+      ],
+      "primaryAssets": ["A6", "A4", "A18"],
+      "secondaryAssets": ["A15", "A1"],
+      "weakAssets": ["A3", "A7"],
+      "npcClientCount": 10800,
+      "modifiers": { "liquidityDepth": 1.15, "priceImpact": 1.00, "volatilityDamping": 1.00, "orderPersistence": 1.10, "reactionSpeed": 1.00 }
+    },
+    {
+      "id": "H9",
+      "code": "IFRT",
+      "name": "Ifrit Consortium",
+      "culturalCore": "Middle Eastern",
+      "tier": "I",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Dubai", "timezone": "Asia/Dubai", "isPrimary": true },
+        { "city": "Riyadh", "timezone": "Asia/Riyadh", "isPrimary": false },
+        { "city": "Abu Dhabi", "timezone": "Asia/Dubai", "isPrimary": false }
+      ],
+      "primaryAssets": ["A5", "A7", "A8"],
+      "secondaryAssets": ["A3", "A2"],
+      "weakAssets": ["A10", "A16"],
+      "npcClientCount": 17200,
+      "modifiers": { "liquidityDepth": 1.60, "priceImpact": 0.70, "volatilityDamping": 0.75, "orderPersistence": 1.50, "reactionSpeed": 0.85 }
+    },
+    {
+      "id": "H10",
+      "code": "ATLS",
+      "name": "Atlas Meridian",
+      "culturalCore": "Indigenous North American",
+      "tier": "II",
+      "isUnlockable": false,
+      "fieldOffices": [
+        { "city": "Vancouver", "timezone": "America/Vancouver", "isPrimary": true },
+        { "city": "Denver", "timezone": "America/Denver", "isPrimary": false }
+      ],
+      "primaryAssets": ["A17", "A18", "A12"],
+      "secondaryAssets": ["A9", "A11"],
+      "weakAssets": ["A4", "A15"],
+      "npcClientCount": 9500,
+      "modifiers": { "liquidityDepth": 1.15, "priceImpact": 1.00, "volatilityDamping": 1.00, "orderPersistence": 1.10, "reactionSpeed": 1.00 }
+    },
+    {
+      "id": "H11",
+      "code": "PROM",
+      "name": "Prometheus",
+      "culturalCore": "Disruptor",
+      "tier": "III",
+      "isUnlockable": true,
+      "unlockCondition": "Mid-Game: Complete 50 trades with profit",
+      "fieldOffices": [
+        { "city": "Berlin", "timezone": "Europe/Berlin", "isPrimary": true },
+        { "city": "Tel Aviv", "timezone": "Asia/Tel_Aviv", "isPrimary": false }
+      ],
+      "primaryAssets": ["A15", "A4", "A20"],
+      "secondaryAssets": ["A2", "A18"],
+      "weakAssets": ["A3", "A7"],
+      "npcClientCount": 8200,
+      "modifiers": { "liquidityDepth": 0.90, "priceImpact": 1.35, "volatilityDamping": 1.40, "orderPersistence": 0.85, "reactionSpeed": 1.30 }
+    },
+    {
+      "id": "H12",
+      "code": "NYX",
+      "name": "Nyx",
+      "culturalCore": "Disruptor",
+      "tier": "III",
+      "isUnlockable": true,
+      "unlockCondition": "Late-Game: Portfolio value exceeds $10M",
+      "fieldOffices": [
+        { "city": "Reykjavik", "timezone": "Atlantic/Reykjavik", "isPrimary": true }
+      ],
+      "primaryAssets": ["A6", "A4", "A19"],
+      "secondaryAssets": ["A15", "A8"],
+      "weakAssets": ["A12", "A14"],
+      "npcClientCount": 6500,
+      "modifiers": { "liquidityDepth": 0.90, "priceImpact": 1.35, "volatilityDamping": 1.40, "orderPersistence": 0.85, "reactionSpeed": 1.30 }
+    },
+    {
+      "id": "H13",
+      "code": "TERM",
+      "name": "Terminus",
+      "culturalCore": "Disruptor",
+      "tier": "III",
+      "isUnlockable": true,
+      "unlockCondition": "End-Game: Survive a market crash event",
+      "fieldOffices": [
+        { "city": "Geneva", "timezone": "Europe/Zurich", "isPrimary": true }
+      ],
+      "primaryAssets": ["A7", "A3", "A19"],
+      "secondaryAssets": ["A8", "A5"],
+      "weakAssets": ["A9", "A10"],
+      "npcClientCount": 5800,
+      "modifiers": { "liquidityDepth": 0.90, "priceImpact": 1.35, "volatilityDamping": 1.40, "orderPersistence": 0.85, "reactionSpeed": 1.30 }
+    }
+  ],
+  "tiers": {
+    "I": { "name": "Systemic", "description": "Extremely high capital gravity, slow reaction, baseline liquidity providers" },
+    "II": { "name": "Major", "description": "Strong but specialized, asset-specific dominance, primary competitive layer" },
+    "III": { "name": "Disruptor", "description": "Locked at start, alter volatility and risk assumptions when active" }
+  },
+  "totalNpcClients": 150000
+}

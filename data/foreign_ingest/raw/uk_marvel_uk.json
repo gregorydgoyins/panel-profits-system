@@ -1,0 +1,42 @@
+[
+  {
+    "series_title": "The Mighty World of Marvel",
+    "issue_number": "1",
+    "publication_year": 1972,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": null
+  },
+  {
+    "series_title": "Spider-Man Comics Weekly",
+    "issue_number": "1",
+    "publication_year": 1973,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  },
+  {
+    "series_title": "The Titans",
+    "issue_number": "1",
+    "publication_year": 1975,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": null
+  },
+  {
+    "series_title": "Captain Britain",
+    "issue_number": "1",
+    "publication_year": 1976,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": null
+  }
+]

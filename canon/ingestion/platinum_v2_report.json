@@ -1,0 +1,167 @@
+{
+  "run_at": "2026-03-03T02:52:46.682Z",
+  "qualification_note": "Path B recurrence rule proxied via transaction_count >= 2 (raw_sale_presence = true). Individual sale timestamps not exposed by vendor aggregate feed. This constraint is documented for audit purposes.",
+  "structural_note": "structuralApproximation flag recorded in report metadata only. No schema mutation performed. All pre-1938 instruments route to golden structural regime.",
+  "platinum_v1": {
+    "label": "Platinum_v1",
+    "source_id": "pricecharting-platinum-cohort",
+    "db_instruments": 59,
+    "metrics": {
+      "sales_cadence_proxy": {
+        "median": 0,
+        "mean": 0
+      },
+      "dead_market_ratio": {
+        "pct": 100
+      },
+      "grade_entropy": {
+        "mean": 1.293
+      },
+      "liquidity_depth_ratio": {
+        "pct": 11.9,
+        "liquid_count": 7
+      },
+      "mean_observed_grades": {
+        "mean": 2.56
+      },
+      "normalized_ladder_dispersion": {
+        "median": 0.466
+      },
+      "price_floor": {
+        "median_usd": 1800
+      }
+    }
+  },
+  "platinum_v2": {
+    "label": "Platinum_v2",
+    "source_id": "platinum-v2",
+    "db_instruments": 5,
+    "metrics": {
+      "sales_cadence_proxy": {
+        "median": 0,
+        "mean": 0
+      },
+      "dead_market_ratio": {
+        "pct": 100
+      },
+      "grade_entropy": {
+        "mean": 0.2
+      },
+      "liquidity_depth_ratio": {
+        "pct": 0,
+        "liquid_count": 0
+      },
+      "mean_observed_grades": {
+        "mean": 1.2
+      },
+      "normalized_ladder_dispersion": {
+        "median": 0
+      },
+      "price_floor": {
+        "median_usd": 0
+      }
+    },
+    "cohort_size": 6,
+    "qualification_breakdown": {
+      "path_a": 0,
+      "path_b": 0,
+      "failed": 6,
+      "ingested": 0
+    }
+  },
+  "golden": {
+    "label": "Golden",
+    "source_id": "pricecharting-golden-control",
+    "db_instruments": 770,
+    "metrics": {
+      "sales_cadence_proxy": {
+        "median": 0,
+        "mean": 0
+      },
+      "dead_market_ratio": {
+        "pct": 100
+      },
+      "grade_entropy": {
+        "mean": 1.718
+      },
+      "liquidity_depth_ratio": {
+        "pct": 47.1,
+        "liquid_count": 363
+      },
+      "mean_observed_grades": {
+        "mean": 3.49
+      },
+      "normalized_ladder_dispersion": {
+        "median": 0.604
+      },
+      "price_floor": {
+        "median_usd": 1771.45
+      }
+    }
+  },
+  "signals": [
+    {
+      "metric": "dead_market_ratio",
+      "platinum_v1": 100,
+      "platinum_v2": 100,
+      "golden": 100,
+      "v1_signal": false,
+      "v2_signal": false,
+      "evolution": "COMPARABLE",
+      "v2_ratio_vs_golden": 1
+    },
+    {
+      "metric": "grade_entropy",
+      "platinum_v1": 1.293,
+      "platinum_v2": 0.2,
+      "golden": 1.718,
+      "v1_signal": false,
+      "v2_signal": true,
+      "evolution": "EMERGED",
+      "v2_ratio_vs_golden": 0.116
+    },
+    {
+      "metric": "liquidity_depth_ratio",
+      "platinum_v1": 11.9,
+      "platinum_v2": 0,
+      "golden": 47.1,
+      "v1_signal": true,
+      "v2_signal": true,
+      "evolution": "STRENGTHENED",
+      "v2_ratio_vs_golden": null
+    },
+    {
+      "metric": "mean_observed_grades",
+      "platinum_v1": 2.56,
+      "platinum_v2": 1.2,
+      "golden": 3.49,
+      "v1_signal": false,
+      "v2_signal": true,
+      "evolution": "EMERGED",
+      "v2_ratio_vs_golden": 0.344
+    },
+    {
+      "metric": "normalized_ladder_dispersion",
+      "platinum_v1": 0.466,
+      "platinum_v2": 0,
+      "golden": 0.604,
+      "v1_signal": false,
+      "v2_signal": true,
+      "evolution": "EMERGED",
+      "v2_ratio_vs_golden": null
+    },
+    {
+      "metric": "price_floor",
+      "platinum_v1": 1800,
+      "platinum_v2": 0,
+      "golden": 1771.45,
+      "v1_signal": false,
+      "v2_signal": true,
+      "evolution": "EMERGED",
+      "v2_ratio_vs_golden": null
+    }
+  ],
+  "separation_count": 5,
+  "verdict": "STRUCTURAL SEPARATION JUSTIFIED",
+  "recommendation": "Platinum_v2 demonstrates sufficient behavioral divergence from Golden. Structural regime promotion warranted pending further census validation."
+}

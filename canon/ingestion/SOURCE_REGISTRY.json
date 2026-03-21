@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "id": "pricecharting-api",
+      "name": "PriceCharting API",
+      "type": "api",
+      "baseUrl": "https://www.pricecharting.com/api",
+      "capabilities": ["search", "product", "grade_prices"],
+      "rateLimit": { "requestsPerMinute": 60, "burstLimit": 10 },
+      "currency": "USD",
+      "trust_tier": "PRIMARY",
+      "auth": { "type": "token", "envVar": "PRICECHARTING_API_TOKEN" },
+      "gradeMapping": {
+        "loose-price": "RAW",
+        "cib-price": "9.2",
+        "new-price": "9.4",
+        "graded-price": "9.6",
+        "manual-only-price": "9.8",
+        "bgs-10-price": "10.0"
+      },
+      "priceEncoding": "pennies",
+      "enabled": true
+    },
+    {
+      "id": "pricecharting-series",
+      "name": "PriceCharting Series Pages",
+      "type": "scrape",
+      "baseUrl": "https://www.pricecharting.com/console",
+      "capabilities": ["series_listing", "issue_listing", "cover_images"],
+      "rateLimit": { "requestsPerMinute": 30, "burstLimit": 5 },
+      "currency": "USD",
+      "trust_tier": "PRIMARY",
+      "auth": { "type": "none" },
+      "enabled": true
+    }
+  ],
+  "disabledSources": [],
+  "lastUpdated": "2026-02-08T00:00:00Z"
+}

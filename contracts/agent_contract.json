@@ -1,0 +1,17 @@
+{
+  "writes_allowed": ["pricing_observations"],
+  "reads_allowed": [],
+  "writes_forbidden": [
+    "asset_current_prices",
+    "price_history",
+    "pricing_candidates",
+    "pricing_modifiers"
+  ],
+  "network_access": false,
+  "price_synthesis": false,
+  "normalization": false,
+  "caps_allowed": false,
+  "cross_agent_reads": false,
+  "failure_mode": "log_and_continue",
+  "_comment": "Base contract is maximally restrictive. Per-agent overrides (e.g., network_access) must be declared explicitly in each agent."
+}

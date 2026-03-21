@@ -1,0 +1,52 @@
+{
+  "authority": {
+    "supabase": [
+      "supabase",
+      "sql",
+      "migrations",
+      "schema",
+      "db",
+      "database"
+    ]
+  },
+  "compute": {
+    "linode": [
+      "scrapers",
+      "daemons",
+      "workers",
+      "ingestion",
+      "batch",
+      "jobs"
+    ]
+  },
+  "projection": {
+    "pinecone": [
+      "pinecone",
+      "embeddings",
+      "vector",
+      "semantic"
+    ]
+  },
+  "interface": {
+    "ui": [
+      "client",
+      "frontend",
+      "ui",
+      "pages",
+      "components"
+    ],
+    "api": [
+      "api",
+      "routes",
+      "controllers"
+    ]
+  },
+  "orchestration": {
+    "scripts": [
+      "scripts",
+      "tools",
+      "oneoff",
+      "maintenance"
+    ]
+  }
+}

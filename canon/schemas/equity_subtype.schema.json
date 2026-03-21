@@ -1,0 +1,35 @@
+{
+  "EquitySubtype": {
+    "asset_id": "UUID",
+    "parent_equity_id": "UUID (references PrimaryEquity)",
+    "subtype": {
+      "enum": [
+        "KEY_ISSUE_MAJOR",
+        "KEY_ISSUE_MINOR",
+        "VARIANT",
+        "FOREIGN_EDITION",
+        "ERROR_PRINT",
+        "LIMITED_EDITION",
+        "ORIGINAL_ART",
+        "COVER_ART",
+        "PEDIGREE",
+        "CONVENTION_EXCLUSIVE",
+        "PROOF",
+        "ASHCAN",
+        "TREASURY",
+        "MAGAZINE",
+        "DIGEST",
+        "ANIMATION_CEL",
+        "PRINTING_PLATE",
+        "COMMISSION"
+      ]
+    },
+    "rules": {
+      "inherits_anchor": true,
+      "may_define_new_anchor": false,
+      "does_not_redefine_P0": true,
+      "does_not_create_new_anchors": true,
+      "does_not_affect_base_scarcity": true
+    }
+  }
+}

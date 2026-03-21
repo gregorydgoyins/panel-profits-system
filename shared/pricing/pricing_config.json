@@ -1,0 +1,912 @@
+{
+  "_canonical_formula": {
+    "_description": "LOCKED: The canonical pricing formula for Panel Profits",
+    "_raw_formula": "TFV = WAV × Era × Genre × Keys × Variant × Condition × Rarity",
+    "_graded_formula": "TSP = ((TFV × GradeState × Signatures) / 100) + $25.00",
+    "_key_principle": "Value is multiplied. Costs are added. Shares only reflect value.",
+    "_order_of_operations": [
+      "1. Start with WAV (raw base price from PriceCharting)",
+      "2. Apply RAW modifiers: Era × Genre × Keys × Variant × Condition × Rarity",
+      "3. Result = TFV (True Fair Value) - this IS the RAW book price",
+      "4. For GRADED: Apply GradeState multiplier (Universal 1.0, Qualified 0.6, Modified 0.4)",
+      "5. For GRADED: Apply Signature multipliers (Major ×1.2, Minor ×1.1 each)",
+      "6. Divide by 100 to get share price",
+      "7. Add $25.00 grading premium (ONLY for graded books, AFTER division)"
+    ],
+    "_max_combined_multiplier": 20.0,
+    "_variant_cap": 5.0,
+    "_key_cap": 3.5
+  },
+
+  "shares": {
+    "total_shares_per_issue": 100,
+    "round_lot": 100
+  },
+
+  "grading": {
+    "grading_premium": 25.00,
+    "signature_grading_premium": 25.00,
+    "graded_tsp_floor": 0.25,
+    "_note": "Grading premium added AFTER /100 division, not before"
+  },
+
+  "grade_state": {
+    "universal": 1.0,
+    "qualified": 0.6,
+    "modified": 0.4,
+    "_note": "Applied to TFV before signature multipliers"
+  },
+
+  "signature_value": {
+    "major": 1.2,
+    "minor": 1.1,
+    "_note": "Multiplicative - 2 majors = 1.2 × 1.2 = 1.44"
+  },
+
+  "grading_companies": {
+    "cgc": { "weight": 1.0, "label": "CGC" },
+    "pgx": { "weight": 0.85, "label": "PGX" },
+    "cbcs": { "weight": 0.90, "label": "CBCS" }
+  },
+
+  "label_types": {
+    "universal": { "color": "#0066CC", "name": "Universal (Blue)" },
+    "modified": { "color": "#9933CC", "name": "Modified (Purple)" },
+    "qualified": { "color": "#339933", "name": "Qualified (Green)" },
+    "signature": { "color": "#FFCC00", "name": "Signature Series (Yellow)" }
+  },
+
+  "era_base": {
+    "golden": 6.0,
+    "silver": 4.5,
+    "bronze": 3.2,
+    "copper": 2.2,
+    "modern": 1.4,
+    "post_modern": 1.0
+  },
+
+  "genre_modifier": {
+    "superhero": 1.0,
+    "horror": 1.3,
+    "crime": 1.2,
+    "sci_fi": 1.15,
+    "fantasy": 1.1,
+    "romance": 0.95,
+    "war": 1.05,
+    "western": 1.0,
+    "humor": 0.85
+  },
+
+  "condition": {
+    "cgc_grades": {
+      "10.0": 1.50,
+      "9.9": 1.25,
+      "9.8": 1.0,
+      "9.6": 0.92,
+      "9.4": 0.85,
+      "9.2": 0.78,
+      "9.0": 0.72,
+      "8.5": 0.65,
+      "8.0": 0.58,
+      "7.5": 0.52,
+      "7.0": 0.46,
+      "6.5": 0.40,
+      "6.0": 0.35,
+      "5.5": 0.30,
+      "5.0": 0.26,
+      "4.5": 0.22,
+      "4.0": 0.19,
+      "3.5": 0.16,
+      "3.0": 0.13,
+      "2.5": 0.11,
+      "2.0": 0.09,
+      "1.5": 0.07,
+      "1.0": 0.05,
+      "0.5": 0.02
+    },
+    "raw_conditions": {
+      "nm": 0.65,
+      "vf_nm": 0.55,
+      "vf": 0.45,
+      "fn_vf": 0.38,
+      "fn": 0.32,
+      "vg_fn": 0.26,
+      "vg": 0.20,
+      "g_vg": 0.15,
+      "g": 0.12,
+      "fr_g": 0.08,
+      "fr": 0.05,
+      "pr": 0.02
+    },
+    "grader_weight": {
+      "cgc": 1.0,
+      "cbcs": 0.80,
+      "pgx": 0.60
+    },
+    "restoration": {
+      "none": 1.0,
+      "slight_amateur": 0.85,
+      "slight_professional": 0.80,
+      "moderate_amateur": 0.65,
+      "moderate_professional": 0.60,
+      "extensive_amateur": 0.45,
+      "extensive_professional": 0.40
+    },
+    "label_modifiers": {
+      "universal": 1.0,
+      "signature_series": 1.05,
+      "qualified": 0.75,
+      "conserved": 0.90,
+      "restored": 0.50,
+      "a_cover": 0.85,
+      "b_cover": 0.80,
+      "c_cover": 0.70,
+      "married": 0.60
+    },
+    "signature_bonus_per_creator": 0.05,
+    "sketch_remarque_bonus": 0.08
+  },
+
+  "key_significance": {
+    "first_appearance_major": 2.5,
+    "first_appearance_minor": 1.6,
+    "origin_issue": 1.9,
+    "death_major": 1.4,
+    "death_minor": 1.2,
+    "costume_change": 1.25,
+    "major_story_beat": 1.2,
+    "team_formation": 1.35,
+    "wedding": 1.15,
+    "crossover_start": 1.3,
+    "last_issue": 1.1,
+    "non_key": 1.0,
+    "key_multiplier_cap": 3.5
+  },
+
+  "safety_caps": {
+    "max_combined_multiplier": 20.0,
+    "variant_multiplier_cap": 5.0,
+    "key_multiplier_cap": 3.5,
+    "era_multiplier_cap": 6.0,
+    "_note": "Prevents runaway valuations from stacked multipliers"
+  },
+
+  "variant": {
+    "channel": {
+      "newsstand": 1.6,
+      "direct": 1.0,
+      "canadian_price": 1.3,
+      "uk_pence": 1.25,
+      "mark_jewelers": 1.4,
+      "whitman": 1.35
+    },
+    "ratio_formula": "sqrt(print_run / variant_run)",
+    "virgin_cover": 1.5,
+    "foil_cover": 1.3,
+    "glow_in_dark": 1.25,
+    "chromium": 1.2,
+    "lenticular": 1.15,
+    "die_cut": 1.1,
+    "gatefold": 1.1
+  },
+
+  "float_pressure": {
+    "ultra_tight": { "max_ratio": 0.20, "multiplier": 1.40 },
+    "tight": { "max_ratio": 0.30, "multiplier": 1.30 },
+    "low": { "max_ratio": 0.50, "multiplier": 1.15 },
+    "normal": { "max_ratio": 0.70, "multiplier": 1.0 },
+    "high": { "max_ratio": 1.0, "multiplier": 0.90 }
+  },
+
+  "creator_tier": {
+    "legendary": 1.6,
+    "elite": 1.35,
+    "proven": 1.15,
+    "journeyman": 1.0,
+    "unknown": 0.9,
+    "primary_weight": 1.0,
+    "secondary_weight": 0.5
+  },
+
+  "character_class": {
+    "franchise_icon": 2.0,
+    "core_hero_villain": 1.5,
+    "secondary": 1.2,
+    "sidekick_henchman": 1.0,
+    "niche_cult": 1.0,
+    "obscure": 0.8
+  },
+
+  "character_participation": {
+    "first_appearance": 1.0,
+    "origin": 0.85,
+    "lead_role": 0.75,
+    "ensemble": 0.5,
+    "cameo": 0.25
+  },
+
+  "house_competency": {
+    "stock_skill": {
+      "elite": 1.10,
+      "strong": 1.05,
+      "average": 1.0,
+      "weak": 0.95,
+      "avoid": 0.88
+    },
+    "liquidity_skill": {
+      "elite": 0.85,
+      "strong": 0.90,
+      "average": 1.0,
+      "weak": 1.15,
+      "avoid": 1.35
+    },
+    "preservation_skill": {
+      "elite": 1.08,
+      "strong": 1.04,
+      "average": 1.0,
+      "weak": 0.96,
+      "avoid": 0.90
+    }
+  },
+
+  "rarity_signal": {
+    "mythic": 1.25,
+    "legendary": 1.18,
+    "epic": 1.12,
+    "rare": 1.05,
+    "uncommon": 1.0,
+    "common": 0.95
+  },
+
+  "volatility": {
+    "era_volatility": {
+      "golden": 0.08,
+      "silver": 0.12,
+      "bronze": 0.18,
+      "copper": 0.25,
+      "modern": 0.35,
+      "post_modern": 0.45
+    },
+    "genre_volatility": {
+      "superhero": 1.0,
+      "horror": 1.3,
+      "crime": 1.1,
+      "sci_fi": 1.15,
+      "fantasy": 1.1,
+      "humor": 0.8
+    },
+    "hero_dampening": 0.85,
+    "villain_amplification": 1.25
+  },
+
+  "derivative_prefixes": {
+    "character": "CHR",
+    "creator": "CRE",
+    "team": "TEM",
+    "gadget": "GAD",
+    "vehicle": "VEH",
+    "location": "LOC",
+    "sidekick": "SDK",
+    "henchman": "HEN",
+    "franchise": "FRN",
+    "publisher": "PUB"
+  },
+
+  "derivative_volatility_caps": {
+    "_description": "Maximum volatility multiplier relative to underlying issue basket",
+    "franchise_icon": 1.25,
+    "core_villain": 1.50,
+    "secondary_character": 1.75,
+    "objects_concepts": 2.25,
+    "events_narrative": 2.50
+  },
+
+  "post_trade_costs": {
+    "_description": "Costs applied AFTER trade execution, not baked into WAV/TSP",
+    "brokerage_commission": {
+      "tier_1": 0.015,
+      "tier_2": 0.012,
+      "tier_3": 0.010,
+      "tier_4": 0.008,
+      "tier_5": 0.006,
+      "_note": "Percentage of trade value, tiered by player career level"
+    },
+    "house_carry_cost": {
+      "elite": 0.005,
+      "strong": 0.008,
+      "average": 0.012,
+      "weak": 0.018,
+      "avoid": 0.025,
+      "_note": "Daily carry cost as percentage, based on house skill"
+    },
+    "transaction_friction": {
+      "high_liquidity": 0.002,
+      "normal_liquidity": 0.005,
+      "low_liquidity": 0.010,
+      "illiquid": 0.020,
+      "_note": "Slippage/spread cost based on asset liquidity"
+    }
+  },
+
+  "derivative_settlement": {
+    "_description": "Derivatives settle in cash P&L, indexed to issue movement",
+    "settlement_model": "mark_to_market",
+    "pnl_formula": "Position_Size × (Index_End − Index_Start)",
+    "time_decay": {
+      "narrative_relevance_decay": 0.02,
+      "event_decay": 0.05,
+      "_note": "Daily decay rate for derivative value when narrative fades"
+    }
+  },
+
+  "derivative_crisis_triggers": {
+    "_description": "Conditions that trigger derivative trading freeze and collapse",
+    "liquidity_threshold": 0.10,
+    "narrative_relevance_floor": 0.25,
+    "consecutive_volatility_breach_cycles": 3,
+    "publisher_distress_states": ["bankruptcy", "acquisition", "hiatus"],
+    "collapse_actions": [
+      "freeze_new_positions",
+      "mark_to_last_valid_price",
+      "forced_settlement_queue"
+    ]
+  },
+
+  "publisher_tiers": {
+    "_description": "PPiB Publisher Profile Index Block - 5-tier system",
+    "P0": {
+      "name": "Global Franchise Holders",
+      "examples": ["Marvel", "DC"],
+      "tfv_multiplier": 1.20,
+      "volatility_adjustment": -0.20,
+      "spread_adjustment": -0.15,
+      "etf_max_weight": 0.30
+    },
+    "P1": {
+      "name": "Major Domestic Publishers",
+      "examples": ["Image", "Dark Horse"],
+      "tfv_multiplier": 1.10,
+      "volatility_adjustment": -0.10,
+      "spread_adjustment": -0.05,
+      "etf_max_weight": 0.25
+    },
+    "P2": {
+      "name": "Established Indie",
+      "examples": ["Boom!", "IDW", "Oni"],
+      "tfv_multiplier": 1.00,
+      "volatility_adjustment": 0.00,
+      "spread_adjustment": 0.00,
+      "etf_max_weight": 0.20
+    },
+    "P3": {
+      "name": "Small/Niche Indie",
+      "examples": ["Vault", "AfterShock"],
+      "tfv_multiplier": 0.85,
+      "volatility_adjustment": 0.15,
+      "spread_adjustment": 0.10,
+      "etf_max_weight": 0.15
+    },
+    "P4": {
+      "name": "Foreign/Micro/Defunct",
+      "examples": ["Older manga", "Short-run presses"],
+      "tfv_multiplier": 0.70,
+      "volatility_adjustment": 0.30,
+      "spread_adjustment": 0.25,
+      "etf_max_weight": 0.10
+    }
+  },
+
+  "publisher_normalization": {
+    "_description": "Foreign publisher sigmoid normalization curve",
+    "formula": "NF = 1 / (1 + e^(-k × (EvidenceScore - Threshold)))",
+    "evidence_factors": ["global_sales", "adaptation_success", "reprint_frequency"],
+    "threshold": 0.5,
+    "steepness_k": {
+      "foreign": 2.0,
+      "domestic": 4.0
+    },
+    "initial_range": [0.60, 0.75],
+    "parity_range": [0.95, 1.00]
+  },
+
+  "defunct_publisher_decay": {
+    "_description": "Legacy mode for inactive publishers",
+    "formula": "max(LegacyFloor, CurrentFactor × e^(-λt))",
+    "decay_lambda": 0.02,
+    "legacy_floors": {
+      "respected": 0.80,
+      "chaotic": 0.65
+    }
+  },
+
+  "asset_classes": {
+    "_description": "Complete 25-class asset taxonomy with subclasses",
+    
+    "equities": {
+      "class_id": 1,
+      "ticker_prefix": "STK",
+      "settlement": "shares",
+      "career_tier_min": 1,
+      "subclasses": {
+        "raw": { "premium": 0 },
+        "cgc_universal": { "premium": 25.00, "grade_state": 1.0, "company_weight": 1.0 },
+        "cgc_qualified": { "premium": 25.00, "grade_state": 0.6, "company_weight": 1.0 },
+        "cgc_modified": { "premium": 25.00, "grade_state": 0.4, "company_weight": 1.0 },
+        "cgc_signature": { "premium": 50.00, "grade_state": 1.0, "company_weight": 1.0 },
+        "pgx_universal": { "premium": 25.00, "grade_state": 1.0, "company_weight": 0.85 },
+        "pgx_qualified": { "premium": 25.00, "grade_state": 0.6, "company_weight": 0.85 },
+        "pgx_modified": { "premium": 25.00, "grade_state": 0.4, "company_weight": 0.85 },
+        "pgx_signature": { "premium": 50.00, "grade_state": 1.0, "company_weight": 0.85 },
+        "cbcs_universal": { "premium": 25.00, "grade_state": 1.0, "company_weight": 0.90 },
+        "cbcs_qualified": { "premium": 25.00, "grade_state": 0.6, "company_weight": 0.90 },
+        "cbcs_modified": { "premium": 25.00, "grade_state": 0.4, "company_weight": 0.90 },
+        "cbcs_signature": { "premium": 50.00, "grade_state": 1.0, "company_weight": 0.90 }
+      }
+    },
+
+    "bonds": {
+      "class_id": 2,
+      "ticker_prefix": "BND",
+      "settlement": "cash_coupons",
+      "career_tier_min": 2,
+      "formula": "PV(coupons) + PV(redemption) - credit_spread",
+      "subclasses": {
+        "coupon": { "coupon_type": "fixed" },
+        "zero_coupon": { "coupon_type": "none" },
+        "floating_rate": { "coupon_type": "variable" }
+      }
+    },
+
+    "etf": {
+      "class_id": 3,
+      "ticker_prefix": "ETF",
+      "settlement": "shares",
+      "career_tier_min": 2,
+      "formula": "NAV = Σ(weight_i × TSP_i)",
+      "subclasses": {
+        "era_specific": { "examples": ["Golden Age ETF", "Silver Age ETF"] },
+        "publisher": { "examples": ["Marvel ETF", "DC ETF"] },
+        "strategy": { "examples": ["Key Issue ETF", "First Appearance ETF"] },
+        "broad_universe": { "examples": ["Panel 500 ETF"] }
+      }
+    },
+
+    "mutual_fund": {
+      "class_id": 4,
+      "ticker_prefix": "MUT",
+      "settlement": "cash",
+      "career_tier_min": 3,
+      "formula": "NAV = Σ(holdings_TSP) - management_fees",
+      "management_fee_range": [0.005, 0.02],
+      "subclasses": {
+        "growth": { "focus": "appreciation" },
+        "value": { "focus": "undervalued" },
+        "distress": { "focus": "turnaround" }
+      }
+    },
+
+    "index_fund": {
+      "class_id": 5,
+      "ticker_prefix": "IDX",
+      "settlement": "shares",
+      "career_tier_min": 2,
+      "formula": "NAV = Σ(index_weights × TSP) - passive_fee",
+      "passive_fee": 0.001,
+      "subclasses": {
+        "panel_500": { "components": 500 },
+        "golden_age_50": { "era": "golden", "components": 50 },
+        "silver_age_100": { "era": "silver", "components": 100 }
+      }
+    },
+
+    "commodities": {
+      "class_id": 6,
+      "ticker_prefix": "CMD",
+      "settlement": "cash",
+      "career_tier_min": 3,
+      "formula": "Price = Spot_index × Scarcity_factor",
+      "subclasses": {
+        "physical": { "examples": ["Adamantium", "Vibranium", "Paper Pulp"] },
+        "synthetic": { "backed_by": "comic_basket" },
+        "sentiment": { "driven_by": "narrative_index" }
+      }
+    },
+
+    "currencies": {
+      "class_id": 7,
+      "ticker_prefix": "FX",
+      "settlement": "notional_cash",
+      "career_tier_min": 2,
+      "formula": "FX_rate = relative_purchasing_power(WAV_basket)",
+      "subclasses": {
+        "major": { "examples": ["USD-PP"] },
+        "minor": { "examples": ["Karnak Credit"] },
+        "pegged": { "peg_ratio": 1.0 }
+      }
+    },
+
+    "cryptocurrency": {
+      "class_id": 8,
+      "ticker_prefix": "CRY",
+      "settlement": "wallet",
+      "career_tier_min": 3,
+      "formula": "Price = AMM_reserve_ratios(WAV_oracle)",
+      "subclasses": {
+        "utility": { "use": "platform_access" },
+        "governance": { "use": "voting" },
+        "stable": { "peg": "WAV_basket" }
+      }
+    },
+
+    "options": {
+      "class_id": 9,
+      "ticker_prefix": "OPT",
+      "settlement": "cash_pnl",
+      "career_tier_min": 4,
+      "formula": "Black-Scholes: C = S×N(d1) - K×e^(-rt)×N(d2)",
+      "volatility_cap": 2.0,
+      "subclasses": {
+        "call": { "direction": "long" },
+        "put": { "direction": "short" },
+        "leap": { "expiry": "1yr+" }
+      }
+    },
+
+    "futures": {
+      "class_id": 10,
+      "ticker_prefix": "FUT",
+      "settlement": "margin_cash",
+      "career_tier_min": 4,
+      "formula": "F = Spot × (1 + r - dividend_yield) × carry_adjustment",
+      "subclasses": {
+        "standard": { "lot_size": 100 },
+        "mini": { "lot_size": 10 },
+        "event": { "driven_by": "narrative_event" }
+      }
+    },
+
+    "reit": {
+      "class_id": 11,
+      "ticker_prefix": "REI",
+      "settlement": "dividends_cash",
+      "career_tier_min": 3,
+      "formula": "Share_value = FFO / shares",
+      "subclasses": {
+        "equity": { "assets": ["archive_vaults", "convention_centers"] },
+        "mortgage": { "assets": ["collector_loans"] },
+        "hybrid": { "assets": ["mixed"] }
+      }
+    },
+
+    "derivatives": {
+      "class_id": 12,
+      "ticker_prefix": "DRV",
+      "settlement": "cash_pnl",
+      "career_tier_min": 5,
+      "formula": "PnL = Notional × (Index_end - Index_start)",
+      "subclasses": {
+        "trs": { "name": "Total Return Swap" },
+        "cds": { "name": "Credit Default Swap" },
+        "narrative_swap": { "indexed_to": "character_basket" }
+      }
+    },
+
+    "nft": {
+      "class_id": 13,
+      "ticker_prefix": "NFT",
+      "settlement": "on_chain",
+      "career_tier_min": 3,
+      "formula": "Price = Auction_clear or Bonding_curve(supply)",
+      "subclasses": {
+        "one_of_one": { "scarcity": "unique" },
+        "limited": { "scarcity": "capped" },
+        "dynamic": { "scarcity": "evolving" }
+      }
+    },
+
+    "fractional_shares": {
+      "class_id": 14,
+      "ticker_prefix": "FRC",
+      "settlement": "ledger",
+      "career_tier_min": 1,
+      "formula": "Price = TSP × Fraction",
+      "subclasses": {
+        "micro_lot": { "range": [0.01, 0.99] },
+        "split_pool": { "pooled": true }
+      }
+    },
+
+    "structured_products": {
+      "class_id": 15,
+      "ticker_prefix": "STP",
+      "settlement": "cash_maturity",
+      "career_tier_min": 5,
+      "formula": "Payoff = Notional × structured_payoff_function(index_level)",
+      "subclasses": {
+        "capital_protected": { "floor": 1.0 },
+        "autocallable": { "trigger": "barrier" },
+        "reverse_convertible": { "converts_to": "equity" }
+      }
+    },
+
+    "treasury": {
+      "class_id": 16,
+      "ticker_prefix": "TRS",
+      "settlement": "cash_coupons",
+      "career_tier_min": 2,
+      "formula": "Price = Par / (1 + risk_free_rate)^time",
+      "subclasses": {
+        "bills": { "maturity": "<1yr" },
+        "notes": { "maturity": "1-10yr" },
+        "bonds": { "maturity": "10-30yr" }
+      }
+    },
+
+    "corporate_debt": {
+      "class_id": 17,
+      "ticker_prefix": "CRP",
+      "settlement": "cash_coupons",
+      "career_tier_min": 3,
+      "formula": "Price = PV(cashflows) - credit_spread",
+      "subclasses": {
+        "senior": { "priority": 1 },
+        "subordinated": { "priority": 2 },
+        "convertible": { "converts_to": "equity" }
+      }
+    },
+
+    "municipal_debt": {
+      "class_id": 18,
+      "ticker_prefix": "MUN",
+      "settlement": "cash_coupons",
+      "career_tier_min": 3,
+      "formula": "Tax_equivalent_yield = coupon / (1 - tax_rate)",
+      "subclasses": {
+        "general_obligation": { "backed_by": "taxing_authority" },
+        "revenue": { "backed_by": "project_income" },
+        "special_district": { "backed_by": "specific_tax" }
+      }
+    },
+
+    "private_equity": {
+      "class_id": 19,
+      "ticker_prefix": "PVE",
+      "settlement": "capital_distributions",
+      "career_tier_min": 6,
+      "formula": "NAV = Quarterly_appraisal × comic_IP_multiples",
+      "subclasses": {
+        "venture": { "stage": "early" },
+        "buyout": { "stage": "mature" },
+        "distress": { "stage": "troubled" }
+      }
+    },
+
+    "hedge_fund": {
+      "class_id": 20,
+      "ticker_prefix": "HGF",
+      "settlement": "gated_redemptions",
+      "career_tier_min": 6,
+      "formula": "NAV = Marked_holdings - performance_fees",
+      "fee_structure": { "management": 0.02, "performance": 0.20 },
+      "subclasses": {
+        "long_short": { "strategy": "directional" },
+        "market_neutral": { "strategy": "hedged" },
+        "event_driven": { "strategy": "catalyst" },
+        "arbitrage": { "strategy": "spread" }
+      }
+    },
+
+    "character": {
+      "class_id": 21,
+      "ticker_prefix": "CHR",
+      "asset_category": "thematic_derivative_class_a",
+      "settlement": "cash_pnl",
+      "career_tier_min": 2,
+      "formula": "Index = ClassMultiplier × Σ(ParticipationWeight × Issue_TSP) × Relevance(t)",
+      "subclasses": {
+        "hero": { "class_multiplier": 1.5 },
+        "villain": { "class_multiplier": 1.5 },
+        "sidekick": { "class_multiplier": 1.0 },
+        "henchman": { "class_multiplier": 0.8 },
+        "civilian": { "class_multiplier": 0.6 }
+      }
+    },
+
+    "team": {
+      "class_id": 22,
+      "ticker_prefix": "TEM",
+      "asset_category": "thematic_derivative_class_a",
+      "settlement": "cash_pnl",
+      "career_tier_min": 3,
+      "formula": "Index = Σ(CharacterIndices) × CohesionFactor",
+      "subclasses": {
+        "superteam": { "examples": ["Avengers", "Justice League"], "cohesion": 1.2 },
+        "villain_team": { "examples": ["Sinister Six"], "cohesion": 1.1 },
+        "organization": { "examples": ["S.H.I.E.L.D.", "Hydra"], "cohesion": 1.0 }
+      }
+    },
+
+    "location": {
+      "class_id": 23,
+      "ticker_prefix": "LOC",
+      "asset_category": "thematic_derivative_class_a",
+      "settlement": "cash_pnl",
+      "career_tier_min": 3,
+      "formula": "Index = Σ(TSP × LocationWeight) × ActivityDecay",
+      "subclasses": {
+        "city": { "examples": ["Gotham", "Metropolis"], "weight": 1.4 },
+        "realm": { "examples": ["Asgard", "Atlantis"], "weight": 1.2 },
+        "base": { "examples": ["Batcave", "Fortress of Solitude"], "weight": 1.0 }
+      }
+    },
+
+    "gadget": {
+      "class_id": 24,
+      "ticker_prefix": "GAD",
+      "asset_category": "thematic_derivative_class_a",
+      "settlement": "cash_pnl",
+      "career_tier_min": 3,
+      "formula": "Index = Σ(ParticipationWeight × TSP) × RarityMultiplier",
+      "subclasses": {
+        "tech": { "examples": ["Batarang", "Web-Shooters"], "weight": 1.2 },
+        "armor": { "examples": ["Iron Man Suit", "Batsuit"], "weight": 1.3 },
+        "tool": { "examples": ["Utility Belt", "Lasso"], "weight": 1.0 },
+        "weapon": { "examples": ["Mjolnir", "Captain's Shield"], "weight": 1.5 }
+      }
+    },
+
+    "creator": {
+      "class_id": 25,
+      "ticker_prefix": "CRE",
+      "asset_category": "thematic_derivative_class_b",
+      "settlement": "cash_pnl",
+      "career_tier_min": 3,
+      "formula": "Index = Σ(TSP × RoleWeight) × CareerTier × ConsistencyFactor",
+      "influences_future_tfv": true,
+      "cim_bounds": [-0.30, 0.30],
+      "dampening": 0.6,
+      "subclasses": {
+        "writer": { "role_weight": 1.0 },
+        "artist": { "role_weight": 1.0 },
+        "co_lead": { "role_weight": 0.75 },
+        "cover_only": { "role_weight": 0.25 },
+        "editor": { "role_weight": 0.4 }
+      }
+    }
+  },
+
+  "decay_constants": {
+    "_description": "Weekly decay λ values for narrative derivatives (Relevance(t) = Relevance₀ × e^(-λt))",
+    "_decay_floor": 0.20,
+    "character": {
+      "franchise_icon": 0.01,
+      "core": 0.02,
+      "secondary": 0.035,
+      "niche": 0.06,
+      "obscure": 0.10
+    },
+    "location": {
+      "iconic": 0.025,
+      "recurring": 0.05,
+      "one_off": 0.12
+    },
+    "gadget": {
+      "iconic": 0.025,
+      "supporting": 0.05,
+      "one_off": 0.12
+    },
+    "event": {
+      "ongoing_arc": 0.08,
+      "rumor": 0.15,
+      "one_shot": 0.25
+    }
+  },
+
+  "crash_haircuts": {
+    "_description": "Forced settlement haircuts during crisis collapse",
+    "character": 0.15,
+    "gadget": 0.25,
+    "location": 0.20,
+    "event": 0.40,
+    "team": 0.18
+  },
+
+  "participation_weights": {
+    "_description": "How important the derivative is within each issue (0-1 scale)",
+    "character": {
+      "first_appearance": 1.0,
+      "origin": 0.9,
+      "lead_role": 0.75,
+      "ensemble": 0.5,
+      "cameo": 0.25
+    },
+    "location": {
+      "primary_setting": 0.8,
+      "secondary": 0.4,
+      "background": 0.1
+    },
+    "gadget": {
+      "central_plot": 0.7,
+      "repeated_use": 0.4,
+      "one_off": 0.15
+    }
+  },
+
+  "class_multipliers": {
+    "_description": "Structural importance multipliers for derivative classes",
+    "character": {
+      "franchise_icon": 2.0,
+      "core": 1.5,
+      "secondary": 1.2,
+      "niche": 1.0,
+      "obscure": 0.8
+    },
+    "location": {
+      "iconic": 1.4,
+      "recurring": 1.1,
+      "generic": 0.9
+    },
+    "gadget": {
+      "iconic": 1.5,
+      "signature": 1.2,
+      "disposable": 0.8
+    }
+  },
+
+  "risk_labels": {
+    "_description": "5 canonical risk labels - deterministically computed",
+    "primary": {
+      "stable_value": {
+        "applies_to": ["comic_equity_universal", "treasury"],
+        "meaning": "Low volatility, long half-life, artifact-backed"
+      },
+      "structural_risk": {
+        "applies_to": ["comic_equity_qualified", "comic_equity_modified"],
+        "meaning": "Permanently impaired, value exists but upside capped"
+      },
+      "narrative_volatility": {
+        "applies_to": ["character", "team", "gadget", "location"],
+        "meaning": "Price driven by story relevance, decays over time"
+      },
+      "leveraged_exposure": {
+        "applies_to": ["options", "futures", "structured_products"],
+        "meaning": "Amplified gains/losses, time and volatility sensitive"
+      },
+      "speculative": {
+        "applies_to": ["nft", "event_derivatives"],
+        "meaning": "No intrinsic floor, momentum-only"
+      }
+    },
+    "secondary_tags": [
+      "time_decaying",
+      "cash_settled",
+      "volatility_capped",
+      "illiquid",
+      "carry_heavy",
+      "crisis_sensitive"
+    ]
+  },
+
+  "career_tier_gating": {
+    "_description": "Asset access by career tier (T1-T7+)",
+    "T1": ["equities", "fractional_shares"],
+    "T2": ["etf", "index_fund", "currencies", "treasury", "character"],
+    "T3": ["mutual_fund", "commodities", "cryptocurrency", "nft", "reit", "corporate_debt", "municipal_debt", "team", "location", "gadget", "creator"],
+    "T4": ["options", "futures"],
+    "T5": ["derivatives", "structured_products"],
+    "T6": ["private_equity", "hedge_fund"],
+    "T7": ["all_assets", "market_maker_privileges"]
+  },
+
+  "conservation_invariants": {
+    "_description": "Rules that must always hold - system aborts on violation",
+    "rules": [
+      "Σ_WAV_before === Σ_WAV_after (no value creation)",
+      "Derivatives never mint shares",
+      "Derivatives settle cash only",
+      "Fees not in WAV",
+      "Creators only bias future TFV",
+      "Premium added AFTER division"
+    ]
+  }
+}

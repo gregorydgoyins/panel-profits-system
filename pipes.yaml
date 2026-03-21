@@ -1,0 +1,30 @@
+shared_pipes:
+  market_ticks_stream:
+    description: Normalized tick, price, bid/ask, volume
+    producer_layer: 1
+  aggregated_volume_flow:
+    description: Buy/sell volume, imbalance, velocity
+    producer_layer: 1
+  sentiment_state:
+    description: Normalized sentiment + volatility proxy
+    producer_layer: 1
+  news_event_index:
+    description: Indexed news events with confidence + entities
+    producer_layer: 1
+  market_state:
+    description: Session state, liquidity, volatility regime
+    producer_layer: 1
+  daily_snapshot:
+    description: End-of-day canonical memory
+    producer_layer: 4
+
+isolated_pipes:
+  liquidity_stress_events:
+    description: Forced-move & liquidity collapse signals
+    producer_layer: 5
+  systemic_risk_events:
+    description: Correlation breakdowns & structural risk
+    producer_layer: 5
+  edge_analysis:
+    description: Elite-only advantage detection
+    producer_layer: 5

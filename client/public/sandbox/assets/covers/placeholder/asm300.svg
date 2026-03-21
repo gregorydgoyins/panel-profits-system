@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="none">
+  <rect width="200" height="300" fill="#1a1a20"/>
+  <rect x="10" y="10" width="180" height="280" stroke="#ffd700" stroke-width="2" fill="none"/>
+  <text x="100" y="100" text-anchor="middle" fill="#ffd700" font-family="monospace" font-size="16" font-weight="bold">AMAZING</text>
+  <text x="100" y="130" text-anchor="middle" fill="#ffd700" font-family="monospace" font-size="16" font-weight="bold">SPIDER-MAN</text>
+  <text x="100" y="180" text-anchor="middle" fill="#fff" font-family="monospace" font-size="48" font-weight="bold">#300</text>
+  <text x="100" y="250" text-anchor="middle" fill="#666" font-family="monospace" font-size="12">SANDBOX PLACEHOLDER</text>
+</svg>

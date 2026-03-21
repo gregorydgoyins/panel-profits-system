@@ -1,0 +1,159 @@
+run = "npm run dev:replit"
+
+language = "nodejs"
+modules = ["nodejs-20", "python-3.11", "postgresql-16"]
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 5000
+externalPort = 5000
+
+[agent]
+expertMode = true
+integrations = ["javascript_openai_ai_integrations:2.0.0"]
+
+[nix]
+packages = ["alsa-lib", "at-spi2-atk", "atk", "cairo", "cups", "expat", "glib", "gtk3", "libdrm", "libxkbcommon", "mesa", "nano", "nss", "openssh", "pango", "sshpass", "supabase-cli", "xcodebuild", "xorg.libX11", "xorg.libXcomposite", "xorg.libXdamage", "xorg.libXext", "xorg.libXfixes", "xorg.libXrandr", "yakut", "zlib", "nspr", "xorg.libxcb", "dbus"]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Dev Server"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Instrument Verification Engine"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Price-First Ingestion Engine"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Metadata Enricher"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Ticker Metadata Resolver"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "pcHistoryIngestor"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "PC Pricelist Fetcher"
+
+[[workflows.workflow]]
+name = "Dev Server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "concurrently \"npm run dev:backend\" \"cd client && npm run dev -- --host 0.0.0.0 --port 5000\""
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow]]
+name = "CGC Census Snapshot"
+mode = "sequential"
+author = 35617212
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server/scripts/cgcCensusSnapshotEngine.cjs && node server/scripts/cgcCensusLinker.cjs"
+
+[[workflows.workflow]]
+name = "Instrument Verification Engine"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server/scripts/instrumentVerificationMigration.cjs && node server/scripts/instrumentVerificationEngine.cjs"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Price-First Ingestion Engine"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server/scripts/ppTranslationLayer.cjs --reprice"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Metadata Enricher"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "while true; do node server/scripts/metadataEnricher.cjs --series --issues; echo '[META] Pass complete, restarting in 10s...'; sleep 10; done"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Ticker Metadata Resolver"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server/scripts/tickerMetadataResolver.cjs"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "pcHistoryIngestor"
+mode = "sequential"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server/scripts/pcHistoryIngestor.cjs --full --limit 10000"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "PC Pricelist Fetcher"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server/scripts/pcPricelistFetcher.cjs"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[userenv]
+
+[userenv.shared]
+INTELLIGENCE_BUREAU_ENABLED = "true"
+SUPABASE_URL = "https://ghjlzrmuugquumqwlqgl.supabase.co"
+CANON_LOCK = "true"
+PRICECHARTING_API_TOKEN = "ec5d6bebfc23249a99582f7c13005a78375b4f9e"
+
+[objectStorage]
+defaultBucketID = "replit-objstore-b37c58b0-450e-41bd-a650-b0c5d8b0eb24"
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 120000

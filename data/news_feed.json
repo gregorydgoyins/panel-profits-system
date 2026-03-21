@@ -1,0 +1,126 @@
+{
+  "articles": [
+    {
+      "id": "N001",
+      "headline": "Institutional Accumulation Detected in Character IP Sector",
+      "summary": "Multiple Tier II houses showing sustained buying pressure across major superhero properties.",
+      "timestamp": "2024-12-30T14:30:00Z",
+      "affectedAssets": ["CH-SPIDERMAN", "CH-BATMAN"],
+      "affectedClasses": ["A9"],
+      "housePressure": { "H2": 0.45, "H4": 0.32, "H10": 0.28 },
+      "sentimentWeight": 0.65,
+      "category": "institutional"
+    },
+    {
+      "id": "N002",
+      "headline": "Bond Markets Stable as Systemic Houses Maintain Positions",
+      "summary": "ZGZM Financial and Yggdrasil Capital continue to anchor fixed income liquidity.",
+      "timestamp": "2024-12-30T13:45:00Z",
+      "affectedAssets": ["BD-DSNYBND", "BD-WBDBND"],
+      "affectedClasses": ["A3"],
+      "housePressure": { "H1": 0.42, "H3": 0.38 },
+      "sentimentWeight": 0.15,
+      "category": "markets"
+    },
+    {
+      "id": "N003",
+      "headline": "Derivatives Volatility Rises on Kukulkan Exchange Activity",
+      "summary": "Mesoamerican-core house increases options exposure across IP derivatives.",
+      "timestamp": "2024-12-30T12:15:00Z",
+      "affectedAssets": ["DV-MRVLCALL", "IO-SPDRCALL"],
+      "affectedClasses": ["A4", "A20"],
+      "housePressure": { "H7": 0.58 },
+      "sentimentWeight": -0.25,
+      "category": "volatility"
+    },
+    {
+      "id": "N004",
+      "headline": "Crypto Sector Sees Distribution from Regional Desks",
+      "summary": "Anansi Syndicate and secondary Kukulkan positions reducing digital asset exposure.",
+      "timestamp": "2024-12-30T11:00:00Z",
+      "affectedAssets": ["CY-COMICOIN", "CY-PANELTKN"],
+      "affectedClasses": ["A15"],
+      "housePressure": { "H7": -0.35, "H8": -0.28 },
+      "sentimentWeight": -0.42,
+      "category": "crypto"
+    },
+    {
+      "id": "N005",
+      "headline": "Key Issue Grails See Renewed Interest from Atlas Meridian",
+      "summary": "Indigenous North American house building positions in historical first appearances.",
+      "timestamp": "2024-12-30T10:30:00Z",
+      "affectedAssets": ["KI-AF15", "KI-AC1"],
+      "affectedClasses": ["A11"],
+      "housePressure": { "H10": 0.55 },
+      "sentimentWeight": 0.48,
+      "category": "collectibles"
+    },
+    {
+      "id": "N006",
+      "headline": "MCU Franchise Index Hits All-Time High",
+      "summary": "Sustained buying from Helios Strand and Surya Dominion lifts universe valuations.",
+      "timestamp": "2024-12-30T09:45:00Z",
+      "affectedAssets": ["FR-MCU", "FR-DCU"],
+      "affectedClasses": ["A12"],
+      "housePressure": { "H2": 0.52, "H4": 0.45, "H10": 0.38 },
+      "sentimentWeight": 0.72,
+      "category": "franchises"
+    },
+    {
+      "id": "N007",
+      "headline": "FX Markets Quiet as Tianlong Reduces Exposure",
+      "summary": "Chinese-core house trimming currency positions ahead of quarter end.",
+      "timestamp": "2024-12-30T08:30:00Z",
+      "affectedAssets": ["FX-JPYUSD", "FX-GBPUSD"],
+      "affectedClasses": ["A6"],
+      "housePressure": { "H5": -0.22, "H8": 0.15 },
+      "sentimentWeight": -0.12,
+      "category": "fx"
+    },
+    {
+      "id": "N008",
+      "headline": "Ifrit Consortium Increases Futures Book",
+      "summary": "Middle Eastern systemic house expanding commodities exposure significantly.",
+      "timestamp": "2024-12-30T07:15:00Z",
+      "affectedAssets": ["FT-PAPER", "FT-INK"],
+      "affectedClasses": ["A5"],
+      "housePressure": { "H9": 0.55, "H5": 0.32 },
+      "sentimentWeight": 0.35,
+      "category": "commodities"
+    },
+    {
+      "id": "N009",
+      "headline": "Creator IP Sees Mixed Signals",
+      "summary": "Surya Dominion buying while Systemic houses show neutral positioning.",
+      "timestamp": "2024-12-30T06:00:00Z",
+      "affectedAssets": ["CR-STANLEE", "CR-JACKIRBY"],
+      "affectedClasses": ["A10"],
+      "housePressure": { "H4": 0.38, "H1": -0.08, "H9": -0.05 },
+      "sentimentWeight": 0.22,
+      "category": "creators"
+    },
+    {
+      "id": "N010",
+      "headline": "Structured Products Rally on ETF Inflows",
+      "summary": "Amaterasu Group leads accumulation in superhero-themed structured vehicles.",
+      "timestamp": "2024-12-29T22:30:00Z",
+      "affectedAssets": ["ST-HERO", "ST-VILLAIN"],
+      "affectedClasses": ["A8"],
+      "housePressure": { "H6": 0.48, "H1": 0.32, "H9": 0.28 },
+      "sentimentWeight": 0.55,
+      "category": "etf"
+    }
+  ],
+  "categories": {
+    "institutional": "Large-scale house activity",
+    "markets": "General market conditions",
+    "volatility": "Price swing events",
+    "crypto": "Digital asset movements",
+    "collectibles": "Physical and key issue activity",
+    "franchises": "Universe and IP movements",
+    "fx": "Currency pair activity",
+    "commodities": "Raw material futures",
+    "creators": "Creator reputation changes",
+    "etf": "Structured product flows"
+  }
+}

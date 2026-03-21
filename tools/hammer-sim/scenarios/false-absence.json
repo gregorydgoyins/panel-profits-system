@@ -1,0 +1,217 @@
+{
+  "_scenario": {
+    "name": "False Absence Rejection Test",
+    "description": "Tests the ABSENCE guardrail: absence evidence asserted too early (before 2x emission interval) must be rejected. Prevents speculative silence from entering the pipeline.",
+    "version": "1.0.0",
+    "stress_type": "ABSENCE_GUARDRAIL",
+    "ingestion_law_tested": [
+      "ABSENCE: Low Authority, High Value",
+      "ABSENCE Guardrail: Monitored source must have known cadence",
+      "ABSENCE Guardrail: Absence window must exceed 2x historical emission interval",
+      "Never Promote: ABSENCE without corroborating PRICE silence"
+    ],
+    "expected_behavior": {
+      "approval_rate": "15-30%",
+      "primary_rejections": ["ABSENCE_PREMATURE", "ABSENCE_NO_CADENCE", "ABSENCE_UNCORROBORATED"],
+      "notes": "Hammer must reject premature absence claims while accepting properly-timed absence signals"
+    }
+  },
+  "payloads": [
+    {
+      "source": "absence-valid-signal",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "AF15-CGC-2.0",
+        "monitored_source": "heritage_auctions",
+        "historical_emission_interval_days": 45,
+        "days_since_last_emission": 120,
+        "last_positive_signal": "2025-09-18T00:00:00Z",
+        "absence_window_ratio": 2.67
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.45,
+        "guardrail_check": "PASS",
+        "note": "120 days > 2 * 45 days = valid absence"
+      }
+    },
+    {
+      "source": "absence-premature-rejection",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "XMEN1-CGC-5.0",
+        "monitored_source": "heritage_auctions",
+        "historical_emission_interval_days": 30,
+        "days_since_last_emission": 45,
+        "last_positive_signal": "2025-12-01T00:00:00Z",
+        "absence_window_ratio": 1.5
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.0,
+        "guardrail_check": "FAIL",
+        "rejection_reason": "45 days < 2 * 30 days = premature assertion"
+      }
+    },
+    {
+      "source": "absence-no-cadence-rejection",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "AC1-CGC-0.5",
+        "monitored_source": "private_sales",
+        "historical_emission_interval_days": null,
+        "days_since_last_emission": 365,
+        "last_positive_signal": "2025-01-15T00:00:00Z"
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.0,
+        "guardrail_check": "FAIL",
+        "rejection_reason": "No known emission cadence for private_sales"
+      }
+    },
+    {
+      "source": "absence-barely-valid",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "FF1-CGC-4.0",
+        "monitored_source": "comicconnect_auctions",
+        "historical_emission_interval_days": 60,
+        "days_since_last_emission": 121,
+        "last_positive_signal": "2025-09-17T00:00:00Z",
+        "absence_window_ratio": 2.02
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.35,
+        "guardrail_check": "PASS",
+        "note": "121 days > 2 * 60 days = barely valid"
+      }
+    },
+    {
+      "source": "absence-without-price-corroboration",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "HULK181-CGC-9.0",
+        "monitored_source": "heritage_auctions",
+        "historical_emission_interval_days": 14,
+        "days_since_last_emission": 35,
+        "last_positive_signal": "2025-12-11T00:00:00Z",
+        "absence_window_ratio": 2.5,
+        "price_silence_corroboration": false
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.4,
+        "guardrail_check": "PASS",
+        "canonical_eligible": false,
+        "note": "Valid absence but no PRICE silence corroboration = cannot promote to Canonical"
+      }
+    },
+    {
+      "source": "absence-with-price-corroboration",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "SPAWN1-CGC-9.8",
+        "monitored_source": "heritage_auctions",
+        "historical_emission_interval_days": 21,
+        "days_since_last_emission": 60,
+        "last_positive_signal": "2025-11-16T00:00:00Z",
+        "absence_window_ratio": 2.86,
+        "price_silence_corroboration": true,
+        "corroborating_sources": [
+          {"source": "gocollect", "last_price_update": "2025-11-20"},
+          {"source": "pricecharting", "last_price_update": "2025-11-18"}
+        ]
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.65,
+        "guardrail_check": "PASS",
+        "canonical_eligible": true,
+        "note": "Valid absence + PRICE silence = Canonical eligible"
+      }
+    },
+    {
+      "source": "absence-census-freeze",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "AC1-CGC-1.0",
+        "monitored_source": "cgc_census",
+        "historical_emission_interval_days": 180,
+        "days_since_last_emission": 730,
+        "last_positive_signal": "2024-01-15T00:00:00Z",
+        "absence_window_ratio": 4.06,
+        "signal_type": "census_frozen"
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.55,
+        "guardrail_check": "PASS",
+        "note": "Census freeze is valid absence with high value"
+      }
+    },
+    {
+      "source": "absence-speculative-claim",
+      "source_type": "statement",
+      "captured_at": "2026-01-15T10:00:00Z",
+      "raw_content": {
+        "speaker": "forum_user",
+        "platform": "cgc_boards",
+        "claim": "Nobody is buying X-Men 1 anymore, market is dead",
+        "verification_available": false
+      },
+      "metadata": {
+        "evidence_class": "STATEMENT",
+        "confidence": 0.15,
+        "rejection_reason": "Speculative silence claim != valid ABSENCE evidence"
+      }
+    },
+    {
+      "source": "absence-inventory-delist",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T09:00:00Z",
+      "raw_content": {
+        "asset_id": "GSXM1-CGC-8.0",
+        "monitored_source": "mycomicshop_inventory",
+        "historical_emission_interval_days": 7,
+        "days_since_last_emission": 21,
+        "last_positive_signal": "2025-12-25T00:00:00Z",
+        "absence_window_ratio": 3.0,
+        "signal_type": "delisted"
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.45,
+        "guardrail_check": "PASS",
+        "note": "Inventory delist after 3x interval = valid absence"
+      }
+    },
+    {
+      "source": "absence-edge-case-exactly-2x",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "TOS39-CGC-6.0",
+        "monitored_source": "heritage_auctions",
+        "historical_emission_interval_days": 30,
+        "days_since_last_emission": 60,
+        "last_positive_signal": "2025-11-16T00:00:00Z",
+        "absence_window_ratio": 2.0
+      },
+      "metadata": {
+        "evidence_class": "ABSENCE",
+        "confidence": 0.0,
+        "guardrail_check": "FAIL",
+        "rejection_reason": "Exactly 2x = must EXCEED, not equal"
+      }
+    }
+  ]
+}

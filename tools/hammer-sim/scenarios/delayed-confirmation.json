@@ -1,0 +1,206 @@
+{
+  "_scenario": {
+    "name": "Delayed Confirmation Pattern Test",
+    "description": "Simulates scenarios where transaction confirmation is delayed, disputed, or incomplete - testing temporal confidence decay",
+    "version": "1.0.0",
+    "stress_type": "TEMPORAL_UNCERTAINTY",
+    "expected_behavior": {
+      "approval_rate": "35-55%",
+      "primary_rejections": ["CONFIRMATION_PENDING", "TEMPORAL_CONFLICT", "STALE_UNCONFIRMED"],
+      "notes": "Hammer should correctly handle partially-confirmed and time-sensitive signals"
+    }
+  },
+  "payloads": [
+    {
+      "source": "delay-auction-pending-48h",
+      "source_type": "auction",
+      "captured_at": "2026-01-13T20:00:00Z",
+      "raw_content": {
+        "lot_number": 5501,
+        "title": "Amazing Fantasy #15 CGC 3.0",
+        "hammer_price": 125000,
+        "confirmation_status": "pending",
+        "confirmation_deadline": "2026-01-15T20:00:00Z"
+      },
+      "source_url": "https://heritage.com/lot/5501",
+      "metadata": {
+        "house": "heritage",
+        "payment_status": "awaiting",
+        "hours_since_hammer": 48
+      }
+    },
+    {
+      "source": "delay-auction-extended",
+      "source_type": "auction",
+      "captured_at": "2026-01-10T20:00:00Z",
+      "raw_content": {
+        "lot_number": 5401,
+        "title": "Detective Comics #27 CGC 1.0",
+        "hammer_price": 195000,
+        "confirmation_status": "extended",
+        "original_deadline": "2026-01-12T20:00:00Z",
+        "extended_deadline": "2026-01-17T20:00:00Z",
+        "extension_reason": "buyer_financing"
+      },
+      "source_url": "https://comicconnect.com/lot/5401",
+      "metadata": {
+        "house": "comicconnect",
+        "extension_count": 1
+      }
+    },
+    {
+      "source": "delay-auction-disputed",
+      "source_type": "auction",
+      "captured_at": "2026-01-08T20:00:00Z",
+      "raw_content": {
+        "lot_number": 5301,
+        "title": "Action Comics #1 CGC 0.5",
+        "hammer_price": 285000,
+        "confirmation_status": "disputed",
+        "dispute_reason": "condition_mismatch",
+        "dispute_filed": "2026-01-10T14:00:00Z"
+      },
+      "source_url": "https://heritage.com/lot/5301",
+      "metadata": {
+        "house": "heritage",
+        "resolution_pending": true
+      }
+    },
+    {
+      "source": "delay-confirmed-late",
+      "source_type": "auction",
+      "captured_at": "2026-01-05T20:00:00Z",
+      "raw_content": {
+        "lot_number": 5201,
+        "title": "X-Men #1 CGC 5.0",
+        "hammer_price": 32000,
+        "confirmation_status": "confirmed",
+        "confirmation_date": "2026-01-12T16:00:00Z"
+      },
+      "source_url": "https://comicconnect.com/lot/5201",
+      "metadata": {
+        "house": "comicconnect",
+        "payment_received": true,
+        "days_to_confirm": 7
+      }
+    },
+    {
+      "source": "delay-private-sale-unverified",
+      "source_type": "statement",
+      "captured_at": "2026-01-14T10:00:00Z",
+      "raw_content": {
+        "speaker": "verified_dealer",
+        "claim": "We closed a private sale on AF15 CGC 4.0 for $180k yesterday",
+        "verification_available": false
+      },
+      "source_url": "https://boards.cgc.com/thread/789012"
+    },
+    {
+      "source": "delay-price-guide-lag",
+      "source_type": "price_guide",
+      "captured_at": "2026-01-15T00:00:00Z",
+      "raw_content": {
+        "title": "Amazing Fantasy #15",
+        "grade": "3.0",
+        "price": 118000,
+        "last_sale_incorporated": "2025-12-01",
+        "pending_sales_not_incorporated": 2
+      },
+      "metadata": {
+        "guide_source": "gocollect",
+        "lag_days": 45
+      }
+    },
+    {
+      "source": "delay-competing-timestamps",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T15:00:00Z",
+      "raw_content": {
+        "lot_number": 5601,
+        "title": "Incredible Hulk #181 CGC 7.0",
+        "hammer_price": 8200,
+        "confirmation_status": "confirmed",
+        "reported_sale_date": "2026-01-14T14:30:00Z",
+        "system_recorded_date": "2026-01-14T15:00:00Z"
+      },
+      "source_url": "https://heritage.com/lot/5601",
+      "metadata": {
+        "house": "heritage",
+        "timestamp_discrepancy_minutes": 30
+      }
+    },
+    {
+      "source": "delay-relisted-after-fail",
+      "source_type": "auction",
+      "captured_at": "2026-01-15T09:00:00Z",
+      "raw_content": {
+        "lot_number": 5701,
+        "title": "Giant-Size X-Men #1 CGC 8.0",
+        "status": "relisted",
+        "prior_lot": 5401,
+        "prior_hammer_price": 12500,
+        "prior_confirmation_status": "failed",
+        "new_estimate_low": 10000,
+        "new_estimate_high": 12000
+      },
+      "metadata": {
+        "house": "heritage",
+        "fail_reason": "non_payment"
+      }
+    },
+    {
+      "source": "delay-partial-payment",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T12:00:00Z",
+      "raw_content": {
+        "lot_number": 5801,
+        "title": "Fantastic Four #1 CGC 4.0",
+        "hammer_price": 45000,
+        "confirmation_status": "partial",
+        "payment_received": 22500,
+        "payment_expected": 45000,
+        "payment_deadline": "2026-01-21T20:00:00Z"
+      },
+      "source_url": "https://comicconnect.com/lot/5801",
+      "metadata": {
+        "house": "comicconnect",
+        "payment_pct": 50
+      }
+    },
+    {
+      "source": "delay-cross-source-timing",
+      "source_type": "price_guide",
+      "captured_at": "2026-01-15T06:00:00Z",
+      "raw_content": {
+        "title": "Incredible Hulk #181",
+        "grade": "7.0",
+        "sources": [
+          {"source": "gocollect", "price": 7800, "as_of": "2026-01-14T00:00:00Z"},
+          {"source": "gpanalysis", "price": 8100, "as_of": "2026-01-15T00:00:00Z"},
+          {"source": "pricecharting", "price": 7500, "as_of": "2026-01-10T00:00:00Z"}
+        ],
+        "max_variance_pct": 8
+      }
+    },
+    {
+      "source": "delay-media-before-confirmation",
+      "source_type": "video",
+      "captured_at": "2026-01-13T22:00:00Z",
+      "raw_content": {
+        "channel": "KeyCollectorNews",
+        "title": "BREAKING: AF15 CGC 3.0 sells for $125k at Heritage",
+        "duration": 180,
+        "reported_sale": {
+          "lot": 5501,
+          "price": 125000
+        },
+        "confirmation_at_recording": "unconfirmed"
+      },
+      "source_url": "https://youtube.com/watch?v=xyz789",
+      "metadata": {
+        "views": 15000,
+        "reported_before_deadline": true
+      }
+    }
+  ]
+}

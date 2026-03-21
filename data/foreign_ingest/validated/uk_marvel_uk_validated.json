@@ -1,0 +1,62 @@
+[
+  {
+    "series_title": "The Mighty World of Marvel",
+    "issue_number": "1",
+    "publication_year": 1972,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": null,
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "marvel_uk",
+    "series_slug": "the_mighty_world_of_marvel",
+    "foreign_canonical_key": "marvel_uk_the_mighty_world_of_marvel_1_GB_1972"
+  },
+  {
+    "series_title": "Spider-Man Comics Weekly",
+    "issue_number": "1",
+    "publication_year": 1973,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "marvel_uk",
+    "series_slug": "spider_man_comics_weekly",
+    "foreign_canonical_key": "marvel_uk_spider_man_comics_weekly_1_GB_1973"
+  },
+  {
+    "series_title": "The Titans",
+    "issue_number": "1",
+    "publication_year": 1975,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": null,
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "marvel_uk",
+    "series_slug": "the_titans",
+    "foreign_canonical_key": "marvel_uk_the_titans_1_GB_1975"
+  },
+  {
+    "series_title": "Captain Britain",
+    "issue_number": "1",
+    "publication_year": 1976,
+    "publisher": "Marvel UK",
+    "country": "GB",
+    "language": "English",
+    "format": "single_issue",
+    "original_series": null,
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "marvel_uk",
+    "series_slug": "captain_britain",
+    "foreign_canonical_key": "marvel_uk_captain_britain_1_GB_1976"
+  }
+]

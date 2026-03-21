@@ -1,0 +1,19 @@
+node_modules/
+attached_assets/
+snapshots/
+simulations/
+reports/
+
+# secrets
+.env
+.env.*
+*secrets*
+*env_dump*
+load_env.sh
+
+# large / junk
+*.zip
+*.csv
+*.ndjson
+*.mp4
+*.pdf

@@ -1,0 +1,17 @@
+{
+  "roleModifiers": {
+    "CLIENT": 0.4,
+    "ASSOCIATE": 0.7,
+    "JUNIOR_BROKER": 1,
+    "BROKER": 1.2,
+    "SENIOR_BROKER": 1.4,
+    "AGENCY_OWNER": 1.6
+  },
+  "volatilitySensitivity": {
+    "LOW": 0.6,
+    "MEDIUM": 1,
+    "HIGH": 1.4
+  },
+  "driftSeed": 0.736291095816423,
+  "lastUpdated": "2025-12-23T05:43:43.188Z"
+}

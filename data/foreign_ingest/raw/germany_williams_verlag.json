@@ -1,0 +1,52 @@
+[
+  {
+    "series_title": "Die Spinne",
+    "issue_number": "1",
+    "publication_year": 1974,
+    "publisher": "Williams Verlag",
+    "country": "DE",
+    "language": "German",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  },
+  {
+    "series_title": "Die Fantastischen Vier",
+    "issue_number": "1",
+    "publication_year": 1974,
+    "publisher": "Williams Verlag",
+    "country": "DE",
+    "language": "German",
+    "format": "single_issue",
+    "original_series": "Fantastic Four"
+  },
+  {
+    "series_title": "Der Machtige Thor",
+    "issue_number": "1",
+    "publication_year": 1974,
+    "publisher": "Williams Verlag",
+    "country": "DE",
+    "language": "German",
+    "format": "single_issue",
+    "original_series": "Thor"
+  },
+  {
+    "series_title": "Die Ruhmreichen Racher",
+    "issue_number": "1",
+    "publication_year": 1974,
+    "publisher": "Williams Verlag",
+    "country": "DE",
+    "language": "German",
+    "format": "single_issue",
+    "original_series": "Avengers"
+  },
+  {
+    "series_title": "Der Gewaltige Hulk",
+    "issue_number": "1",
+    "publication_year": 1974,
+    "publisher": "Williams Verlag",
+    "country": "DE",
+    "language": "German",
+    "format": "single_issue",
+    "original_series": "Incredible Hulk"
+  }
+]

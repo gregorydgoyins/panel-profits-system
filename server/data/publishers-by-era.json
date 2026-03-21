@@ -1,0 +1,459 @@
+{
+  "Golden Age": {
+    "years": "1938-1956",
+    "publishers": {
+      "USA": [
+        {"name": "DC Comics", "founded": 1934, "notes": "Detective Comics, Action Comics, Superman, Batman"},
+        {"name": "Timely Comics", "founded": 1939, "notes": "Pre-Marvel, Captain America, Human Torch, Sub-Mariner"},
+        {"name": "Fawcett Comics", "founded": 1939, "notes": "Captain Marvel (Shazam), Marvel Family"},
+        {"name": "Quality Comics", "founded": 1937, "notes": "Plastic Man, Blackhawk, Spirit"},
+        {"name": "Fiction House", "founded": 1938, "notes": "Jungle Comics, Planet Comics, Wings Comics"},
+        {"name": "Fox Feature Syndicate", "founded": 1937, "notes": "Blue Beetle, Phantom Lady"},
+        {"name": "MLJ Magazines", "founded": 1939, "notes": "Archie, The Shield, Hangman"},
+        {"name": "Harvey Comics", "founded": 1941, "notes": "Richie Rich, Casper (later)"},
+        {"name": "Lev Gleason Publications", "founded": 1939, "notes": "Daredevil, Crime Does Not Pay"},
+        {"name": "Centaur Publications", "founded": 1938, "notes": "Amazing-Man, Arrow"},
+        {"name": "Nedor/Better/Standard", "founded": 1940, "notes": "Black Terror, Fighting Yank"},
+        {"name": "Prize Publications", "founded": 1940, "notes": "Headline Comics, Young Romance"},
+        {"name": "Ace Comics", "founded": 1940, "notes": "Super-Mystery Comics"},
+        {"name": "Dell Comics", "founded": 1929, "notes": "Disney comics, Western Publishing"},
+        {"name": "EC Comics", "founded": 1944, "notes": "Horror, Tales from the Crypt (later)"},
+        {"name": "Hillman Periodicals", "founded": 1938, "notes": "Air Fighters, Airboy"},
+        {"name": "Holyoke Publishing", "founded": 1940, "notes": "Cat-Man, Miss Victory"},
+        {"name": "Rural Home Publications", "founded": 1944, "notes": "Terrific Comics"},
+        {"name": "Street & Smith", "founded": 1855, "notes": "The Shadow, Doc Savage"},
+        {"name": "Eastern Color", "founded": 1933, "notes": "Famous Funnies"},
+        {"name": "Parents Magazine Press", "founded": 1941, "notes": "True Comics"},
+        {"name": "Chesler Comics", "founded": 1936, "notes": "Dynamic Comics"},
+        {"name": "Columbia Comics", "founded": 1940, "notes": "Big Shot Comics"},
+        {"name": "Pines Comics", "founded": 1940, "notes": "Thrilling Comics"},
+        {"name": "Atlas Comics", "founded": 1951, "notes": "Pre-Marvel, war/horror/romance"}
+      ],
+      "UK": [
+        {"name": "DC Thomson", "founded": 1905, "notes": "The Beano, The Dandy"},
+        {"name": "Amalgamated Press", "founded": 1901, "notes": "Film Fun, Radio Fun"},
+        {"name": "IPC Magazines", "founded": 1968, "notes": "Pre-merger publications"},
+        {"name": "Odhams Press", "founded": 1890, "notes": "British comics reprints"},
+        {"name": "Gerald G. Swan", "founded": 1940, "notes": "War comics, reprints"}
+      ],
+      "Canada": [
+        {"name": "Bell Features", "founded": 1941, "notes": "Canadian Whites era, Nelvana"},
+        {"name": "Anglo-American Publishing", "founded": 1941, "notes": "Robin Hood Comics"},
+        {"name": "Maple Leaf Publishing", "founded": 1941, "notes": "Better Comics"}
+      ],
+      "Australia": [
+        {"name": "Frank Johnson Publications", "founded": 1940, "notes": "Australian comics"},
+        {"name": "Invincible Press", "founded": 1940, "notes": "Australian reprints"}
+      ]
+    }
+  },
+  "Silver Age": {
+    "years": "1956-1970",
+    "publishers": {
+      "USA": [
+        {"name": "DC Comics", "founded": 1934, "notes": "Flash revival, Justice League, Green Lantern"},
+        {"name": "Marvel Comics", "founded": 1961, "notes": "Fantastic Four, Spider-Man, X-Men, Avengers"},
+        {"name": "Charlton Comics", "founded": 1946, "notes": "Blue Beetle, Captain Atom, The Question"},
+        {"name": "Dell Comics", "founded": 1929, "notes": "Licensed comics, Disney"},
+        {"name": "Gold Key Comics", "founded": 1962, "notes": "Star Trek, Magnus Robot Fighter"},
+        {"name": "Harvey Comics", "founded": 1941, "notes": "Richie Rich, Casper, Hot Stuff"},
+        {"name": "Archie Comics", "founded": 1939, "notes": "Archie, Betty and Veronica, Mighty Comics"},
+        {"name": "ACG (American Comics Group)", "founded": 1943, "notes": "Herbie, Forbidden Worlds"},
+        {"name": "Tower Comics", "founded": 1965, "notes": "T.H.U.N.D.E.R. Agents"},
+        {"name": "Warren Publishing", "founded": 1957, "notes": "Creepy, Eerie, Vampirella (magazines)"},
+        {"name": "King Comics", "founded": 1966, "notes": "Flash Gordon, Phantom, Mandrake"},
+        {"name": "Lightning Comics", "founded": 1966, "notes": "Short-lived publisher"}
+      ],
+      "UK": [
+        {"name": "IPC Magazines", "founded": 1968, "notes": "Valiant, Lion, Tiger"},
+        {"name": "DC Thomson", "founded": 1905, "notes": "The Beano, The Dandy, Commando"},
+        {"name": "Fleetway Publications", "founded": 1959, "notes": "2000 AD (later), British reprints"},
+        {"name": "Marvel UK", "founded": 1972, "notes": "British Marvel reprints"},
+        {"name": "Odhams Press", "founded": 1890, "notes": "Power Comics, Smash!, Wham!"},
+        {"name": "City Magazines", "founded": 1960, "notes": "British comics"}
+      ],
+      "Australia": [
+        {"name": "K.G. Murray", "founded": 1936, "notes": "Australian reprints of US comics"},
+        {"name": "Horwitz Publications", "founded": 1920, "notes": "Australian comics"},
+        {"name": "Page Publications", "founded": 1970, "notes": "Australian reprints"}
+      ],
+      "Italy": [
+        {"name": "Edizioni Corno", "founded": 1963, "notes": "Italian Marvel reprints"},
+        {"name": "Sergio Bonelli Editore", "founded": 1941, "notes": "Tex Willer, Dylan Dog (later)"}
+      ],
+      "France": [
+        {"name": "Editions Lug", "founded": 1950, "notes": "French Marvel reprints, Blek"},
+        {"name": "Editions Vaillant", "founded": 1945, "notes": "Pif Gadget"}
+      ],
+      "Germany": [
+        {"name": "Williams Verlag", "founded": 1967, "notes": "German superhero reprints"},
+        {"name": "BSV Williams", "founded": 1966, "notes": "German DC/Marvel reprints"},
+        {"name": "Ehapa Verlag", "founded": 1951, "notes": "Disney comics, later Marvel"}
+      ],
+      "Mexico": [
+        {"name": "Editorial Novaro", "founded": 1954, "notes": "Spanish superhero reprints"},
+        {"name": "La Prensa", "founded": 1928, "notes": "Mexican comics"}
+      ],
+      "Brazil": [
+        {"name": "EBAL", "founded": 1945, "notes": "Brazilian DC/Marvel reprints"},
+        {"name": "RGE", "founded": 1947, "notes": "Brazilian comics"}
+      ]
+    }
+  },
+  "Bronze Age": {
+    "years": "1970-1985",
+    "publishers": {
+      "USA": [
+        {"name": "DC Comics", "founded": 1934, "notes": "Swamp Thing, New Teen Titans"},
+        {"name": "Marvel Comics", "founded": 1961, "notes": "X-Men renaissance, Punisher, Elektra"},
+        {"name": "Charlton Comics", "founded": 1946, "notes": "Continued until 1986"},
+        {"name": "Gold Key Comics", "founded": 1962, "notes": "Continued licensed comics"},
+        {"name": "Harvey Comics", "founded": 1941, "notes": "Continued kids comics"},
+        {"name": "Archie Comics", "founded": 1939, "notes": "Continued Archie universe"},
+        {"name": "Warren Publishing", "founded": 1957, "notes": "Creepy, Eerie, Vampirella"},
+        {"name": "Pacific Comics", "founded": 1981, "notes": "First direct market publisher"},
+        {"name": "Eclipse Comics", "founded": 1978, "notes": "Scout, Miracleman"},
+        {"name": "First Comics", "founded": 1983, "notes": "American Flagg!, Grimjack"},
+        {"name": "Comico", "founded": 1982, "notes": "Grendel, Elementals, Mage"},
+        {"name": "Fantagraphics", "founded": 1976, "notes": "Love and Rockets, alternative"},
+        {"name": "Kitchen Sink Press", "founded": 1969, "notes": "Underground/alternative"},
+        {"name": "Last Gasp", "founded": 1970, "notes": "Underground comix"},
+        {"name": "Rip Off Press", "founded": 1969, "notes": "Fabulous Furry Freak Brothers"},
+        {"name": "Red Circle/Archie Adventure", "founded": 1983, "notes": "Archie superhero revival"}
+      ],
+      "UK": [
+        {"name": "IPC Magazines", "founded": 1968, "notes": "2000 AD, Battle, Action"},
+        {"name": "DC Thomson", "founded": 1905, "notes": "Warlord, Commando"},
+        {"name": "Marvel UK", "founded": 1972, "notes": "Captain Britain, British reprints"},
+        {"name": "Titan Books", "founded": 1981, "notes": "Graphic novel reprints"},
+        {"name": "Quality Communications", "founded": 1980, "notes": "2000 AD reprints"}
+      ],
+      "Japan": [
+        {"name": "Shueisha", "founded": 1925, "notes": "Weekly Shonen Jump, Dragon Ball"},
+        {"name": "Kodansha", "founded": 1909, "notes": "Weekly Shonen Magazine, Akira"},
+        {"name": "Shogakukan", "founded": 1922, "notes": "Weekly Shonen Sunday"}
+      ],
+      "France": [
+        {"name": "Dargaud", "founded": 1936, "notes": "Asterix, Pilote magazine"},
+        {"name": "Dupuis", "founded": 1898, "notes": "Spirou, Lucky Luke"},
+        {"name": "Glenat", "founded": 1969, "notes": "French manga/BD"},
+        {"name": "Editions Lug", "founded": 1950, "notes": "Continued Marvel reprints"}
+      ],
+      "Italy": [
+        {"name": "Sergio Bonelli Editore", "founded": 1941, "notes": "Tex, Zagor, Martin Mystere"},
+        {"name": "Edizioni Corno", "founded": 1963, "notes": "Italian Marvel/DC"},
+        {"name": "Star Comics", "founded": 1987, "notes": "Italian manga (later)"}
+      ],
+      "India": [
+        {"name": "Diamond Comics", "founded": 1978, "notes": "Chacha Chaudhary, Billoo"},
+        {"name": "Raj Comics", "founded": 1986, "notes": "Nagraj (later)"},
+        {"name": "Amar Chitra Katha", "founded": 1967, "notes": "Indian mythology comics"},
+        {"name": "Tinkle", "founded": 1980, "notes": "Suppandi, Shikari Shambu"}
+      ]
+    }
+  },
+  "Copper Age": {
+    "years": "1985-1991",
+    "publishers": {
+      "USA": [
+        {"name": "DC Comics", "founded": 1934, "notes": "Watchmen, Dark Knight Returns, Vertigo start"},
+        {"name": "Marvel Comics", "founded": 1961, "notes": "New Universe, X-Men events"},
+        {"name": "Dark Horse Comics", "founded": 1986, "notes": "Hellboy, Sin City, Aliens, Star Wars"},
+        {"name": "Comico", "founded": 1982, "notes": "Grendel, Elementals, Robotech"},
+        {"name": "First Comics", "founded": 1983, "notes": "American Flagg!, Nexus"},
+        {"name": "Eclipse Comics", "founded": 1978, "notes": "Miracleman, Scout"},
+        {"name": "Malibu Comics", "founded": 1986, "notes": "Ultraverse (later)"},
+        {"name": "NOW Comics", "founded": 1985, "notes": "Green Hornet, Speed Racer"},
+        {"name": "Eternity Comics", "founded": 1986, "notes": "Malibu imprint"},
+        {"name": "Innovation Comics", "founded": 1988, "notes": "Licensed comics"},
+        {"name": "Fantagraphics", "founded": 1976, "notes": "Hate, Eightball"},
+        {"name": "Kitchen Sink Press", "founded": 1969, "notes": "Spirit reprints"},
+        {"name": "Renegade Press", "founded": 1984, "notes": "Cerebus reprints"},
+        {"name": "Aircel Comics", "founded": 1985, "notes": "Canadian indie"},
+        {"name": "Antarctic Press", "founded": 1984, "notes": "Ninja High School, Gold Digger"},
+        {"name": "Caliber Comics", "founded": 1989, "notes": "Crow, indie horror"}
+      ],
+      "UK": [
+        {"name": "IPC/Fleetway", "founded": 1968, "notes": "2000 AD, Crisis"},
+        {"name": "Marvel UK", "founded": 1972, "notes": "Death's Head, Dragon's Claws"},
+        {"name": "Titan Books", "founded": 1981, "notes": "Graphic novel reprints"},
+        {"name": "DC Thomson", "founded": 1905, "notes": "Continued British comics"}
+      ],
+      "Japan": [
+        {"name": "Shueisha", "founded": 1925, "notes": "Dragon Ball Z, JoJo"},
+        {"name": "Kodansha", "founded": 1909, "notes": "Akira, Ghost in the Shell"},
+        {"name": "Shogakukan", "founded": 1922, "notes": "Urusei Yatsura, Ranma 1/2"},
+        {"name": "Hakusensha", "founded": 1973, "notes": "Berserk, Fruits Basket (later)"}
+      ],
+      "India": [
+        {"name": "Diamond Comics", "founded": 1978, "notes": "Chacha Chaudhary expansion"},
+        {"name": "Raj Comics", "founded": 1986, "notes": "Nagraj, Super Commando Dhruva"},
+        {"name": "Amar Chitra Katha", "founded": 1967, "notes": "Continued mythology"},
+        {"name": "Tinkle", "founded": 1980, "notes": "Continued children's comics"}
+      ]
+    }
+  },
+  "Independent Age": {
+    "years": "1992-2000",
+    "publishers": {
+      "USA": [
+        {"name": "DC Comics", "founded": 1934, "notes": "Death of Superman, Vertigo explosion"},
+        {"name": "Marvel Comics", "founded": 1961, "notes": "Age of Apocalypse, Clone Saga, bankruptcy"},
+        {"name": "Image Comics", "founded": 1992, "notes": "Spawn, WildC.A.T.s, Savage Dragon, Youngblood"},
+        {"name": "Dark Horse Comics", "founded": 1986, "notes": "Hellboy, Sin City, Star Wars"},
+        {"name": "Valiant Comics", "founded": 1989, "notes": "X-O Manowar, Harbinger, Bloodshot"},
+        {"name": "Malibu Comics", "founded": 1986, "notes": "Ultraverse (until Marvel buyout 1994)"},
+        {"name": "Topps Comics", "founded": 1993, "notes": "X-Files, Jurassic Park"},
+        {"name": "Acclaim Comics", "founded": 1996, "notes": "Former Valiant"},
+        {"name": "Chaos! Comics", "founded": 1994, "notes": "Lady Death, Evil Ernie"},
+        {"name": "Harris Comics", "founded": 1983, "notes": "Vampirella revival"},
+        {"name": "CrossGen", "founded": 1998, "notes": "Meridian, Scion, Sigil"},
+        {"name": "Wizard Entertainment", "founded": 1991, "notes": "Black Bull Comics"},
+        {"name": "Antarctic Press", "founded": 1984, "notes": "Ninja High School, Gold Digger"},
+        {"name": "Caliber Comics", "founded": 1989, "notes": "Crow, Baker Street"},
+        {"name": "Avatar Press", "founded": 1996, "notes": "Extreme comics"},
+        {"name": "IDW Publishing", "founded": 1999, "notes": "Started late era"},
+        {"name": "Fantagraphics", "founded": 1976, "notes": "Hate, Love and Rockets"},
+        {"name": "Drawn & Quarterly", "founded": 1990, "notes": "Canadian alternative"},
+        {"name": "Top Cow Productions", "founded": 1992, "notes": "Witchblade, The Darkness (Image imprint)"},
+        {"name": "WildStorm Productions", "founded": 1992, "notes": "WildC.A.T.s, Gen13 (Image then DC)"},
+        {"name": "Maximum Press", "founded": 1995, "notes": "Rob Liefeld's company"},
+        {"name": "Awesome Entertainment", "founded": 1997, "notes": "Rob Liefeld's later company"},
+        {"name": "Bongo Comics", "founded": 1993, "notes": "Simpsons Comics"},
+        {"name": "Slave Labor Graphics", "founded": 1986, "notes": "Johnny the Homicidal Maniac"},
+        {"name": "Oni Press", "founded": 1997, "notes": "Whiteout, Barry Ween"}
+      ],
+      "UK": [
+        {"name": "2000 AD/Rebellion", "founded": 1977, "notes": "Judge Dredd continues"},
+        {"name": "Titan Comics", "founded": 1981, "notes": "Licensed comics"},
+        {"name": "Tundra UK", "founded": 1990, "notes": "Short-lived publisher"}
+      ],
+      "Japan": [
+        {"name": "Shueisha", "founded": 1925, "notes": "One Piece, Naruto begins"},
+        {"name": "Kodansha", "founded": 1909, "notes": "Attack on Titan (later)"},
+        {"name": "Shogakukan", "founded": 1922, "notes": "Detective Conan, Inuyasha"},
+        {"name": "Square Enix", "founded": 1986, "notes": "Fullmetal Alchemist (later)"},
+        {"name": "Kadokawa", "founded": 1945, "notes": "Light novels, manga"},
+        {"name": "Hakusensha", "founded": 1973, "notes": "Berserk continues"}
+      ],
+      "USA - Manga Publishers": [
+        {"name": "Viz Media", "founded": 1986, "notes": "DragonBall Z, Sailor Moon"},
+        {"name": "TokyoPop", "founded": 1997, "notes": "Manga explosion"},
+        {"name": "Dark Horse Manga", "founded": 1988, "notes": "Akira, Lone Wolf and Cub"}
+      ],
+      "India": [
+        {"name": "Diamond Comics", "founded": 1978, "notes": "Major Indian publisher"},
+        {"name": "Raj Comics", "founded": 1986, "notes": "Nagraj, Parmanu"},
+        {"name": "Amar Chitra Katha", "founded": 1967, "notes": "Mythology continues"},
+        {"name": "Tinkle", "founded": 1980, "notes": "Children's comics"},
+        {"name": "Manoj Comics", "founded": 1980, "notes": "Hindi comics"}
+      ],
+      "France": [
+        {"name": "Dargaud", "founded": 1936, "notes": "Asterix, Blake and Mortimer"},
+        {"name": "Dupuis", "founded": 1898, "notes": "Spirou, Gaston"},
+        {"name": "Delcourt", "founded": 1986, "notes": "French indie"},
+        {"name": "Glenat", "founded": 1969, "notes": "French manga"}
+      ]
+    }
+  },
+  "Modern Age": {
+    "years": "2000-2011",
+    "publishers": {
+      "USA": [
+        {"name": "DC Comics", "founded": 1934, "notes": "Identity Crisis, Infinite Crisis, Blackest Night"},
+        {"name": "Marvel Comics", "founded": 1961, "notes": "Ultimate line, Civil War, Dark Reign"},
+        {"name": "Image Comics", "founded": 1992, "notes": "Walking Dead, Invincible"},
+        {"name": "Dark Horse Comics", "founded": 1986, "notes": "Hellboy, Buffy, Conan"},
+        {"name": "IDW Publishing", "founded": 1999, "notes": "Transformers, TMNT, Star Trek"},
+        {"name": "BOOM! Studios", "founded": 2005, "notes": "Irredeemable, Adventure Time"},
+        {"name": "Dynamite Entertainment", "founded": 2004, "notes": "Red Sonja, The Boys, Project Superpowers"},
+        {"name": "Oni Press", "founded": 1997, "notes": "Scott Pilgrim, Queen & Country"},
+        {"name": "Avatar Press", "founded": 1996, "notes": "Crossed, Warren Ellis works"},
+        {"name": "Top Shelf Productions", "founded": 1997, "notes": "From Hell, Blankets"},
+        {"name": "Archaia", "founded": 2002, "notes": "Mouse Guard, Artesia"},
+        {"name": "Abstract Studio", "founded": 1993, "notes": "Strangers in Paradise, Echo"},
+        {"name": "Slave Labor Graphics", "founded": 1986, "notes": "Lenore, Gloom Cookie"},
+        {"name": "Devil's Due Publishing", "founded": 1999, "notes": "G.I. Joe, licensed"},
+        {"name": "Aspen MLT", "founded": 2003, "notes": "Fathom, Soulfire"},
+        {"name": "Radical Comics", "founded": 2007, "notes": "Hercules, Shrapnel"},
+        {"name": "Zenescope Entertainment", "founded": 2005, "notes": "Grimm Fairy Tales"},
+        {"name": "Red 5 Comics", "founded": 2006, "notes": "Atomic Robo"},
+        {"name": "Antarctic Press", "founded": 1984, "notes": "Gold Digger continues"},
+        {"name": "Ape Entertainment", "founded": 2006, "notes": "Kizoic, indie"},
+        {"name": "12-Gauge Comics", "founded": 2009, "notes": "Indie publisher"}
+      ],
+      "UK": [
+        {"name": "2000 AD/Rebellion", "founded": 1977, "notes": "Judge Dredd, Strontium Dog"},
+        {"name": "Titan Comics", "founded": 1981, "notes": "Doctor Who, licensed"},
+        {"name": "Markosia", "founded": 2005, "notes": "British indie"}
+      ],
+      "Japan": [
+        {"name": "Shueisha", "founded": 1925, "notes": "One Piece, Naruto, Bleach peak"},
+        {"name": "Kodansha", "founded": 1909, "notes": "Fairy Tail, Attack on Titan begins"},
+        {"name": "Shogakukan", "founded": 1922, "notes": "Detective Conan continues"},
+        {"name": "Square Enix", "founded": 1986, "notes": "Fullmetal Alchemist, Soul Eater"},
+        {"name": "Kadokawa", "founded": 1945, "notes": "Haruhi, Sword Art Online (LN)"},
+        {"name": "Hakusensha", "founded": 1973, "notes": "Berserk, Skip Beat"}
+      ],
+      "USA - Manga Publishers": [
+        {"name": "Viz Media", "founded": 1986, "notes": "Naruto, Bleach, Death Note"},
+        {"name": "TokyoPop", "founded": 1997, "notes": "Peak manga publishing, then decline"},
+        {"name": "Del Rey Manga", "founded": 2004, "notes": "Tsubasa, xxxHolic"},
+        {"name": "Yen Press", "founded": 2006, "notes": "Light novels, manga"},
+        {"name": "Seven Seas Entertainment", "founded": 2004, "notes": "Diverse manga"},
+        {"name": "Vertical", "founded": 2001, "notes": "Osamu Tezuka, Gundam"}
+      ],
+      "India": [
+        {"name": "Diamond Comics", "founded": 1978, "notes": "Major Indian publisher"},
+        {"name": "Raj Comics", "founded": 1986, "notes": "Nagraj, Doga"},
+        {"name": "Amar Chitra Katha", "founded": 1967, "notes": "Digital expansion"},
+        {"name": "Tinkle", "founded": 1980, "notes": "Shikari Shambu, Suppandi"},
+        {"name": "Virgin Comics", "founded": 2006, "notes": "Indian mythology, short-lived"},
+        {"name": "Level 10 Comics", "founded": 2008, "notes": "Indian superheroes"}
+      ],
+      "France": [
+        {"name": "Dargaud", "founded": 1936, "notes": "Blacksad, Lucky Luke"},
+        {"name": "Dupuis", "founded": 1898, "notes": "Spirou continues"},
+        {"name": "Delcourt", "founded": 1986, "notes": "French manga, BD"},
+        {"name": "Glenat", "founded": 1969, "notes": "French manga"},
+        {"name": "Soleil Productions", "founded": 1989, "notes": "Lanfeust, Sky Doll"}
+      ],
+      "Germany": [
+        {"name": "Carlsen", "founded": 1953, "notes": "German manga market leader"},
+        {"name": "Panini Germany", "founded": 1961, "notes": "Marvel/DC German editions"},
+        {"name": "Cross Cult", "founded": 2000, "notes": "German indie, manga"}
+      ],
+      "Italy": [
+        {"name": "Sergio Bonelli Editore", "founded": 1941, "notes": "Dylan Dog, Tex"},
+        {"name": "Star Comics", "founded": 1987, "notes": "Italian manga leader"},
+        {"name": "Panini Italia", "founded": 1961, "notes": "Marvel/DC Italian editions"}
+      ],
+      "Spain": [
+        {"name": "Norma Editorial", "founded": 1977, "notes": "Spanish BD and manga"},
+        {"name": "Planeta DeAgostini", "founded": 1982, "notes": "Manga, Marvel/DC"},
+        {"name": "Panini Spain", "founded": 1961, "notes": "Marvel/DC Spanish editions"}
+      ],
+      "Brazil": [
+        {"name": "Panini Brazil", "founded": 1961, "notes": "Marvel/DC Brazilian editions"},
+        {"name": "JBC", "founded": 1992, "notes": "Brazilian manga"}
+      ]
+    }
+  },
+  "Post-Modern Age": {
+    "years": "2011-2025",
+    "publishers": {
+      "USA": [
+        {"name": "DC Comics", "founded": 1934, "notes": "New 52, Rebirth, Infinite Frontier, Dawn of DC"},
+        {"name": "Marvel Comics", "founded": 1961, "notes": "NOW!, All-New All-Different, Fresh Start"},
+        {"name": "Image Comics", "founded": 1992, "notes": "Saga, East of West, Paper Girls, Ice Cream Man"},
+        {"name": "Dark Horse Comics", "founded": 1986, "notes": "Hellboy, Black Hammer"},
+        {"name": "IDW Publishing", "founded": 1999, "notes": "Transformers, TMNT, Sonic"},
+        {"name": "BOOM! Studios", "founded": 2005, "notes": "Power Rangers, Firefly, Something is Killing the Children"},
+        {"name": "Dynamite Entertainment", "founded": 2004, "notes": "Red Sonja, Vampirella, James Bond"},
+        {"name": "Valiant Entertainment", "founded": 2012, "notes": "Relaunched X-O Manowar, Harbinger, Bloodshot"},
+        {"name": "AfterShock Comics", "founded": 2015, "notes": "Animosity, Babyteeth"},
+        {"name": "Vault Comics", "founded": 2016, "notes": "Heathen, Wasted Space"},
+        {"name": "Scout Comics", "founded": 2015, "notes": "Stabbity Bunny, Solar Flare"},
+        {"name": "Black Mask Studios", "founded": 2013, "notes": "We Can Never Go Home, 4 Kids Walk Into a Bank"},
+        {"name": "Source Point Press", "founded": 2012, "notes": "Horror comics"},
+        {"name": "Bad Idea", "founded": 2020, "notes": "Direct to comic shop only"},
+        {"name": "AWA Studios", "founded": 2018, "notes": "The Resistance, Archangel 8"},
+        {"name": "Mad Cave Studios", "founded": 2014, "notes": "Battlecats, Show's End"},
+        {"name": "Ablaze Publishing", "founded": 2018, "notes": "European reprints, manga"},
+        {"name": "Ahoy Comics", "founded": 2018, "notes": "Second Coming, Edgar Allan Poe's Snifter"},
+        {"name": "Heavy Metal", "founded": 1977, "notes": "Magazine relaunched"},
+        {"name": "Antarctic Press", "founded": 1984, "notes": "Gold Digger continues"},
+        {"name": "Behemoth Comics", "founded": 2019, "notes": "Horror indie"},
+        {"name": "Titan Comics", "founded": 1981, "notes": "Doctor Who, Blade Runner, Rivers of London"},
+        {"name": "Action Lab Entertainment", "founded": 2010, "notes": "Princeless, Actionverse"},
+        {"name": "Humanoids", "founded": 1974, "notes": "European reprints, Incal"},
+        {"name": "Magnetic Press", "founded": 2013, "notes": "European reprints"},
+        {"name": "TKO Studios", "founded": 2018, "notes": "Complete story trades"},
+        {"name": "Z2 Comics", "founded": 2015, "notes": "Music comics, Gorillaz, Blondie"},
+        {"name": "Second Sight Publishing", "founded": 2019, "notes": "Horror, thriller"},
+        {"name": "Oni Press", "founded": 1997, "notes": "Rick and Morty, Invader Zim"},
+        {"name": "Archie Comics", "founded": 1939, "notes": "Archie Horror, relaunched line"}
+      ],
+      "Digital/Webtoon": [
+        {"name": "LINE Webtoon", "founded": 2014, "notes": "Tower of God, Lore Olympus, True Beauty"},
+        {"name": "Tapas", "founded": 2012, "notes": "Webcomics, webtoons"},
+        {"name": "comiXology Originals", "founded": 2019, "notes": "Amazon digital comics"},
+        {"name": "Substack Comics", "founded": 2021, "notes": "Creator-owned newsletters"}
+      ],
+      "UK": [
+        {"name": "2000 AD/Rebellion", "founded": 1977, "notes": "Judge Dredd, Rogue Trooper"},
+        {"name": "Titan Comics", "founded": 1981, "notes": "Doctor Who, Conan, licensed"},
+        {"name": "Markosia", "founded": 2005, "notes": "British indie"}
+      ],
+      "Japan": [
+        {"name": "Shueisha", "founded": 1925, "notes": "One Piece, My Hero Academia, Jujutsu Kaisen, Chainsaw Man"},
+        {"name": "Kodansha", "founded": 1909, "notes": "Attack on Titan, Tokyo Revengers"},
+        {"name": "Shogakukan", "founded": 1922, "notes": "Frieren, Komi Can't Communicate"},
+        {"name": "Square Enix", "founded": 1986, "notes": "Black Butler, Soul Eater"},
+        {"name": "Kadokawa", "founded": 1945, "notes": "Re:Zero, Sword Art Online"},
+        {"name": "Hakusensha", "founded": 1973, "notes": "Fruits Basket, Skip Beat"}
+      ],
+      "USA - Manga Publishers": [
+        {"name": "Viz Media", "founded": 1986, "notes": "One Piece, My Hero Academia, Jujutsu Kaisen"},
+        {"name": "Kodansha USA", "founded": 2008, "notes": "Attack on Titan, Fairy Tail"},
+        {"name": "Yen Press", "founded": 2006, "notes": "Solo Leveling, light novels"},
+        {"name": "Seven Seas Entertainment", "founded": 2004, "notes": "Diverse manga, light novels"},
+        {"name": "Square Enix Manga", "founded": 2003, "notes": "Black Butler"},
+        {"name": "Vertical", "founded": 2001, "notes": "Gundam, classic manga"},
+        {"name": "Udon Entertainment", "founded": 2000, "notes": "Video game manga"},
+        {"name": "Dark Horse Manga", "founded": 1988, "notes": "Berserk, Blade of the Immortal"}
+      ],
+      "India": [
+        {"name": "Diamond Comics", "founded": 1978, "notes": "Chacha Chaudhary continues"},
+        {"name": "Raj Comics", "founded": 1986, "notes": "Nagraj, digital expansion"},
+        {"name": "Amar Chitra Katha", "founded": 1967, "notes": "Digital, app-based"},
+        {"name": "Tinkle", "founded": 1980, "notes": "Digital expansion"},
+        {"name": "Holy Cow Entertainment", "founded": 2006, "notes": "Ravanayan, Indian mythology"},
+        {"name": "Vimanika Comics", "founded": 2010, "notes": "Indian mythology"},
+        {"name": "Yali Dream Creations", "founded": 2017, "notes": "Indian indie"}
+      ],
+      "France": [
+        {"name": "Dargaud", "founded": 1936, "notes": "Blacksad, Blake and Mortimer"},
+        {"name": "Dupuis", "founded": 1898, "notes": "Spirou, Gaston"},
+        {"name": "Delcourt", "founded": 1986, "notes": "Walking Dead French, BD"},
+        {"name": "Glenat", "founded": 1969, "notes": "One Piece French, manga"},
+        {"name": "Soleil Productions", "founded": 1989, "notes": "Lanfeust, Sky Doll"},
+        {"name": "Ankama", "founded": 2001, "notes": "Wakfu, Dofus"}
+      ],
+      "Germany": [
+        {"name": "Carlsen", "founded": 1953, "notes": "German manga market leader"},
+        {"name": "Panini Germany", "founded": 1961, "notes": "Marvel/DC German"},
+        {"name": "Cross Cult", "founded": 2000, "notes": "German indie"},
+        {"name": "Splitter Verlag", "founded": 2006, "notes": "German BD reprints"}
+      ],
+      "Italy": [
+        {"name": "Sergio Bonelli Editore", "founded": 1941, "notes": "Dylan Dog, Tex, Dragonero"},
+        {"name": "Star Comics", "founded": 1987, "notes": "Italian manga leader"},
+        {"name": "Panini Italia", "founded": 1961, "notes": "Marvel/DC Italian"},
+        {"name": "SaldaPress", "founded": 2008, "notes": "Italian Image/indie reprints"}
+      ],
+      "Spain": [
+        {"name": "Norma Editorial", "founded": 1977, "notes": "Spanish BD, manga, comics"},
+        {"name": "Panini Spain", "founded": 1961, "notes": "Marvel/DC Spanish"},
+        {"name": "ECC Ediciones", "founded": 2012, "notes": "DC Spanish editions"}
+      ],
+      "Brazil": [
+        {"name": "Panini Brazil", "founded": 1961, "notes": "Marvel/DC/manga Brazilian"},
+        {"name": "JBC", "founded": 1992, "notes": "Brazilian manga"},
+        {"name": "NewPOP", "founded": 2007, "notes": "Brazilian manga/manhwa"}
+      ],
+      "Mexico": [
+        {"name": "Panini Mexico", "founded": 1961, "notes": "Marvel/DC Mexican editions"},
+        {"name": "Kamite", "founded": 2010, "notes": "Mexican manga"}
+      ],
+      "Argentina": [
+        {"name": "Ovni Press", "founded": 2006, "notes": "Argentine Image/DC reprints"},
+        {"name": "Utopia Editorial", "founded": 2010, "notes": "Argentine comics"}
+      ],
+      "South Korea": [
+        {"name": "Naver Webtoon", "founded": 2004, "notes": "Tower of God, Solo Leveling origin"},
+        {"name": "Kakao Webtoon", "founded": 2016, "notes": "Korean webtoons"}
+      ]
+    }
+  }
+}

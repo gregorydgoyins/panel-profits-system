@@ -1,0 +1,25 @@
+{
+  "status": "FROZEN",
+  "reason": "No canonical media ingestion engine defined yet.",
+  "allowed_now": [
+    "read_existing_media",
+    "reference_existing_storage_objects"
+  ],
+  "explicitly_disallowed": [
+    "uploads",
+    "scrapes",
+    "bulk imports",
+    "background ingestion",
+    "auto-linking external media",
+    "silent storage writes"
+  ],
+  "unfreeze_requires": [
+    "named ingestion engine",
+    "idempotency rules",
+    "source provenance model",
+    "deduplication strategy",
+    "storage bucket policy",
+    "human approval"
+  ],
+  "authority": "SYSTEM_CANON.md"
+}

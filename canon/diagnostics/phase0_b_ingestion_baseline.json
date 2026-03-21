@@ -1,0 +1,59 @@
+{
+  "captured_at": "2026-02-28T01:28:52.030Z",
+  "supabase_baseline": {
+    "pf_products_count": 64349,
+    "ce50_last": 1429.5452,
+    "pf_classified": {
+      "ARCHIVAL": 34802,
+      "CORE": 27077,
+      "SOVEREIGN": 1426,
+      "THIN": 1044,
+      "total": 64349
+    }
+  },
+  "linode_phase1": {
+    "ssh_method": "sshpass password auth (LINODE_SSH_KEY is a password, not a PEM key)",
+    "workspace": "/srv/panel_workspace/",
+    "archive_structure": "numbered (archive6, archive7, archive8, archive9, archive10) — NOT letter-based",
+    "key_files": {
+      "ladder_master_classified_json": {
+        "size_mb": 38,
+        "date": "2026-02-24",
+        "row_count": 64349,
+        "note": "Archive A — already loaded into pf_products"
+      },
+      "ladder_master_rebuilt_json": {
+        "size_mb": 18,
+        "date": "2026-02-26",
+        "row_count": 64349,
+        "note": "Rebuilt version, same 64,349 count as Archive A"
+      },
+      "canonical_identity_enrichment_ndjson": {
+        "size_mb": 9.8,
+        "date": "2026-02-27",
+        "note": "Updated Feb 27 — identity enrichment layer"
+      },
+      "canon_bulk_ndjson": {
+        "size_mb": 1.9,
+        "date": "2026-02-26",
+        "note": "Bulk canonical data"
+      },
+      "industrial_engine_output_json": {
+        "size_mb": 9.4,
+        "date": "2026-02-24",
+        "row_count": 3,
+        "note": "Only 3 entries — test output"
+      }
+    },
+    "price_guide_csv_header": "id,console-name,product-name,loose-price,cib-price,new-price,graded-price,box-only-price,manual-only-price,bgs-10-price,condition-17-price,condition-18-price,gamestop-price,gamestop-trade-price,retail-loose-buy,retail-loose-sell,retail-cib-buy,retail-cib-sell,retail-new-buy,retail-new-sell,upc,sales-volume,genre,tcg-id,asin,epid,release-date",
+    "price_guide_header_sha256": "32bd4d85154ae90fe9fb56e4a35daae3639cb027cdaa7be044475b1a29ebed13",
+    "collection_csv_header": "id,product-name,console-name,price-in-pennies,include-string,condition-string,sku,notes,cost-basis-in-pennies,quantity,date-entered,folder",
+    "disk_usage_pct": 93.1,
+    "disk_total_gb": 78.16
+  },
+  "archive_b_status": {
+    "exists": false,
+    "finding": "No Archive B ladder file on Linode. ladder_master_rebuilt.json (Feb 26) has exactly 64,349 rows = same as Archive A. Archive B requires new Download Price List CSVs from PriceCharting that have not yet been downloaded or processed through the ladder engine.",
+    "next_action": "Download additional PriceCharting price-guide CSVs for uncovered product IDs, run them through ladder_repair_and_classify.cjs to produce ladder_master_classified_B.json, then build archiveBBulkLoader.cjs"
+  }
+}

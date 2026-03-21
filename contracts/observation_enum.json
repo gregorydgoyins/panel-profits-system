@@ -1,0 +1,9 @@
+{
+  "observation_types": [
+    "sale",
+    "listing",
+    "valuation",
+    "census",
+    "demand_signal"
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "_scenario": {
+    "name": "Thin Market Stress Test",
+    "description": "Simulates low-liquidity conditions with sparse data, delayed confirmations, and absence signals",
+    "version": "1.0.0",
+    "stress_type": "LIQUIDITY_THIN",
+    "expected_behavior": {
+      "approval_rate": "30-50%",
+      "primary_rejections": ["CONFIDENCE_TOO_LOW", "STALE_DATA"],
+      "notes": "Hammer should correctly identify thin market signals without false positives"
+    }
+  },
+  "payloads": [
+    {
+      "source": "thin-auction-single-lot",
+      "source_type": "auction",
+      "captured_at": "2026-01-10T14:30:00Z",
+      "raw_content": {
+        "lot_number": 4521,
+        "title": "Amazing Fantasy #15 CGC 2.0",
+        "hammer_price": null,
+        "status": "unsold",
+        "estimate_low": 45000,
+        "estimate_high": 55000
+      },
+      "metadata": {
+        "house": "heritage",
+        "session": "signature",
+        "bidders": 0
+      }
+    },
+    {
+      "source": "thin-price-stale",
+      "source_type": "price_guide",
+      "captured_at": "2025-10-15T00:00:00Z",
+      "raw_content": {
+        "title": "Detective Comics #27",
+        "grade": "1.0",
+        "price": 185000,
+        "last_sale": "2024-03-12"
+      },
+      "metadata": {
+        "days_since_sale": 673
+      }
+    },
+    {
+      "source": "thin-absence-signal",
+      "source_type": "inventory",
+      "captured_at": "2026-01-15T09:00:00Z",
+      "raw_content": {
+        "asset_id": "AF15-CGC-4.0",
+        "status": "delisted",
+        "last_listed": "2025-08-20",
+        "reason": "no_buyer_interest"
+      }
+    },
+    {
+      "source": "thin-single-source-price",
+      "source_type": "dealer",
+      "captured_at": "2026-01-14T11:00:00Z",
+      "raw_content": {
+        "title": "X-Men #1 CGC 6.0",
+        "asking_price": 28500
+      },
+      "source_url": "https://dealer.example.com/listing/12345"
+    },
+    {
+      "source": "thin-no-recent-activity",
+      "source_type": "market_scan",
+      "captured_at": "2026-01-15T08:00:00Z",
+      "raw_content": {
+        "asset_class": "golden_age_keys",
+        "scan_period_days": 30,
+        "transactions_found": 0,
+        "listings_found": 2,
+        "avg_time_on_market_days": 180
+      }
+    },
+    {
+      "source": "thin-census-frozen",
+      "source_type": "grading",
+      "captured_at": "2026-01-12T00:00:00Z",
+      "raw_content": {
+        "title": "Action Comics #1",
+        "grade": "0.5",
+        "census_count": 3,
+        "last_submission": "2019-04-22",
+        "population_trend": "flat"
+      },
+      "metadata": {
+        "grading_company": "cgc"
+      }
+    },
+    {
+      "source": "thin-delayed-confirmation",
+      "source_type": "auction",
+      "captured_at": "2026-01-08T20:00:00Z",
+      "raw_content": {
+        "lot_number": 1892,
+        "title": "Tales of Suspense #39 CGC 5.0",
+        "hammer_price": 42000,
+        "confirmation_status": "pending",
+        "confirmation_deadline": "2026-01-15T20:00:00Z"
+      },
+      "metadata": {
+        "house": "comicconnect",
+        "payment_received": false
+      }
+    },
+    {
+      "source": "thin-withdrawal",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T16:00:00Z",
+      "raw_content": {
+        "lot_number": 2103,
+        "title": "Fantastic Four #1 CGC 3.5",
+        "status": "withdrawn",
+        "withdrawal_reason": "reserve_not_met"
+      },
+      "metadata": {
+        "reserve": 95000,
+        "highest_bid": 78000
+      }
+    },
+    {
+      "source": "thin-spread-wide",
+      "source_type": "market_maker",
+      "captured_at": "2026-01-15T10:30:00Z",
+      "raw_content": {
+        "asset_id": "HULK1-CGC-6.0",
+        "bid": 8500,
+        "ask": 14000,
+        "spread_pct": 64.7,
+        "liquidity_state": "THIN"
+      }
+    },
+    {
+      "source": "thin-no-corroboration",
+      "source_type": "statement",
+      "captured_at": "2026-01-13T14:00:00Z",
+      "raw_content": {
+        "speaker": "unnamed_dealer",
+        "claim": "Market for bronze keys is frozen",
+        "context": "private_conversation"
+      }
+    }
+  ]
+}

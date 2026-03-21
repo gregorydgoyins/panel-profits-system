@@ -1,0 +1,200 @@
+{
+  "_scenario": {
+    "name": "Forked Truth Stress Test",
+    "description": "Tests FORK handling when AUCTION vs STATEMENT inputs report conflicting data for the same asset. Validates that forked branches remain non-canonical holding states.",
+    "version": "1.0.0",
+    "stress_type": "FORK_CONFLICT",
+    "ingestion_law_tested": [
+      "FORK: Treat as separate equity spines",
+      "FORK: Non-canonical holding state until resolved",
+      "Conflict Handling: Same comic, different grades = no conflict"
+    ],
+    "expected_behavior": {
+      "approval_rate": "20-40%",
+      "primary_rejections": ["FORK_UNRESOLVED", "NON_CANONICAL_HOLD", "CONFLICT_DETECTED"],
+      "notes": "Hammer must hold forked branches without emitting Canonical facts. Only resolved forks may proceed."
+    }
+  },
+  "payloads": [
+    {
+      "source": "fork-auction-price-a",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T20:00:00Z",
+      "raw_content": {
+        "lot_number": 7701,
+        "title": "Amazing Spider-Man #129 CGC 9.4",
+        "hammer_price": 18500,
+        "confirmation_status": "confirmed"
+      },
+      "source_url": "https://heritage.com/lot/7701",
+      "metadata": {
+        "house": "heritage",
+        "evidence_class": "AUCTION",
+        "confidence": 0.85
+      }
+    },
+    {
+      "source": "fork-statement-price-b",
+      "source_type": "statement",
+      "captured_at": "2026-01-14T21:00:00Z",
+      "raw_content": {
+        "speaker": "verified_dealer",
+        "platform": "official_channel",
+        "claim": "We sold an ASM 129 CGC 9.4 for $24,000 yesterday",
+        "asset": "Amazing Spider-Man #129 CGC 9.4"
+      },
+      "source_url": "https://dealer.example.com/statement/123",
+      "metadata": {
+        "evidence_class": "STATEMENT",
+        "confidence": 0.55,
+        "price_delta_vs_auction": 29.7
+      }
+    },
+    {
+      "source": "fork-same-asset-divergence",
+      "source_type": "conflict_detection",
+      "captured_at": "2026-01-14T22:00:00Z",
+      "raw_content": {
+        "asset_id": "ASM129-CGC-9.4",
+        "source_a": {
+          "source": "fork-auction-price-a",
+          "price": 18500,
+          "evidence_class": "AUCTION",
+          "confidence": 0.85
+        },
+        "source_b": {
+          "source": "fork-statement-price-b",
+          "price": 24000,
+          "evidence_class": "STATEMENT",
+          "confidence": 0.55
+        },
+        "divergence_pct": 29.7,
+        "fork_required": true
+      },
+      "metadata": {
+        "handler": "FORK",
+        "non_canonical": true
+      }
+    },
+    {
+      "source": "fork-grade-variant-no-conflict",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T20:30:00Z",
+      "raw_content": {
+        "lot_number": 7702,
+        "title": "Amazing Spider-Man #129 CGC 9.2",
+        "hammer_price": 12500,
+        "confirmation_status": "confirmed"
+      },
+      "source_url": "https://heritage.com/lot/7702",
+      "metadata": {
+        "house": "heritage",
+        "evidence_class": "AUCTION",
+        "confidence": 0.85,
+        "note": "Different grade = no conflict with 9.4"
+      }
+    },
+    {
+      "source": "fork-media-third-signal",
+      "source_type": "video",
+      "captured_at": "2026-01-14T23:00:00Z",
+      "raw_content": {
+        "channel": "KeyCollectorNews",
+        "title": "ASM 129 Sells at Heritage!",
+        "duration": 180,
+        "transcript_available": true,
+        "price_mentioned": 18500,
+        "source_cited": "heritage_auction"
+      },
+      "source_url": "https://youtube.com/watch?v=fork123",
+      "metadata": {
+        "dissection_schema_version": "2.1.0",
+        "evidence_class": "MEDIA",
+        "corroborates": "fork-auction-price-a"
+      }
+    },
+    {
+      "source": "fork-resolution-attempt",
+      "source_type": "corroboration",
+      "captured_at": "2026-01-15T10:00:00Z",
+      "raw_content": {
+        "asset_id": "ASM129-CGC-9.4",
+        "fork_state": "active",
+        "resolution_attempt": {
+          "auction_corroborated_by": ["fork-media-third-signal"],
+          "statement_corroborated_by": []
+        },
+        "winning_branch": "fork-auction-price-a",
+        "resolution_confidence": 0.72
+      },
+      "metadata": {
+        "handler": "FORK_RESOLVE",
+        "canonical_eligible": true
+      }
+    },
+    {
+      "source": "fork-auction-vs-auction",
+      "source_type": "auction",
+      "captured_at": "2026-01-13T20:00:00Z",
+      "raw_content": {
+        "lot_number": 7601,
+        "title": "Incredible Hulk #181 CGC 8.0",
+        "hammer_price": 9200,
+        "confirmation_status": "confirmed"
+      },
+      "source_url": "https://heritage.com/lot/7601",
+      "metadata": {
+        "house": "heritage",
+        "evidence_class": "AUCTION"
+      }
+    },
+    {
+      "source": "fork-auction-vs-auction-conflict",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T20:00:00Z",
+      "raw_content": {
+        "lot_number": 7651,
+        "title": "Incredible Hulk #181 CGC 8.0",
+        "hammer_price": 7800,
+        "confirmation_status": "confirmed"
+      },
+      "source_url": "https://comicconnect.com/lot/7651",
+      "metadata": {
+        "house": "comicconnect",
+        "evidence_class": "AUCTION",
+        "note": "Same asset, same class, different price = temporal supersede"
+      }
+    },
+    {
+      "source": "fork-statement-uncorroborated",
+      "source_type": "statement",
+      "captured_at": "2026-01-14T16:00:00Z",
+      "raw_content": {
+        "speaker": "anonymous_collector",
+        "claim": "I paid $30k for my ASM 129 9.4 last week",
+        "verification_available": false
+      },
+      "metadata": {
+        "evidence_class": "STATEMENT",
+        "confidence": 0.25,
+        "note": "Single anonymous source = never trust alone"
+      }
+    },
+    {
+      "source": "fork-premature-canonical",
+      "source_type": "canonical_attempt",
+      "captured_at": "2026-01-15T08:00:00Z",
+      "raw_content": {
+        "asset_id": "ASM129-CGC-9.4",
+        "attempted_price": 24000,
+        "source": "fork-statement-price-b",
+        "fork_state": "active",
+        "rejection_reason": "Cannot emit Canonical from unresolved fork"
+      },
+      "metadata": {
+        "handler": "REJECT",
+        "ingestion_law": "Forked branches are non-canonical holding states"
+      }
+    }
+  ]
+}

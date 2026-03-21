@@ -1,0 +1,8 @@
+{
+  "frames": [
+    { "timestep": 0, "file": "t000.json", "label": "Baseline" },
+    { "timestep": 1, "file": "t001.json", "label": "Signal Created" },
+    { "timestep": 2, "file": "t002.json", "label": "Signal Confirmed" },
+    { "timestep": 3, "file": "t003.json", "label": "Signal Decayed" }
+  ]
+}

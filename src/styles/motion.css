@@ -1,0 +1,24 @@
+:root {
+  --motion-speed: 1;
+  --motion-intensity: 1;
+  --motion-blur: 0px;
+}
+
+.motion {
+  transition:
+    transform calc(400ms / var(--motion-speed)) ease-out,
+    opacity calc(400ms / var(--motion-speed)) ease-out,
+    filter calc(400ms / var(--motion-speed)) ease-out;
+}
+
+.motion-soft {
+  transform: translateY(-1px);
+}
+
+.motion-hit {
+  transform: translateY(-4px);
+}
+
+.motion-blur {
+  filter: blur(var(--motion-blur));
+}

@@ -1,0 +1,21 @@
+{
+  "Swap": {
+    "asset_id": "UUID",
+    "swap_type": {
+      "enum": [
+        "CREDIT_DEFAULT_SWAP",
+        "GRADE_UPGRADE_SWAP",
+        "VOLATILITY_SWAP",
+        "STRUCTURED_NOTE"
+      ]
+    },
+    "references": {
+      "allowed_layers": ["L5_DEBT", "L6_DERIVATIVE"]
+    },
+    "rules": {
+      "never_references_primary_equity": true,
+      "never_propagates_value_upstream": true,
+      "risk_exchanges_not_assets": true
+    }
+  }
+}

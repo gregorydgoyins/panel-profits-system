@@ -1,0 +1,66 @@
+{
+  "report_date": "2026-03-03",
+  "workflow": "series_start_year_audit",
+  "steps_completed": 5,
+
+  "step1_audit": {
+    "total_null_rows_found": 67,
+    "audit_log": "canon/ingestion/series_start_year_audit.csv"
+  },
+
+  "step2_derivation": {
+    "method": "MIN(pf_issues.year) WHERE year IS NOT NULL",
+    "rows_updated": 67,
+    "rows_flagged_for_enrichment": 0,
+    "note": "All 67 series had canonical issue data. No external enrichment required."
+  },
+
+  "step3_external_enrichment": {
+    "applied": false,
+    "reason": "All series had internal issue data. Step 3 not triggered."
+  },
+
+  "step4_backfill": {
+    "total_rows": 259,
+    "updated": 259,
+    "skipped": 0,
+    "null_remaining": 0,
+    "distribution": {
+      "platinum": 30,
+      "golden": 161,
+      "atomic": 3,
+      "silver": 18,
+      "bronze": 9,
+      "copper": 7,
+      "modern": 6,
+      "independent": 9,
+      "postmodern": 9,
+      "null": 0
+    }
+  },
+
+  "step5_integrity": {
+    "anomalies_detected": 0,
+    "checks": {
+      "postmodern_origin_with_pre_modern_production": {
+        "count": 0,
+        "status": "CLEAN"
+      },
+      "platinum_origin_with_no_pre1938_issues": {
+        "count": 0,
+        "status": "CLEAN"
+      },
+      "golden_origin_with_no_golden_era_issues": {
+        "count": 0,
+        "status": "CLEAN"
+      }
+    },
+    "cross_tab_notable": [
+      "platinum × platinum: 64 issues across 30 series (platinum cohort)",
+      "golden × golden: 863 issues across 167 series (primary golden corpus)",
+      "golden × silver/bronze/copper/modern/independent/postmodern: long-running DC/Marvel franchises (Action Comics, Batman, Superman, etc.) spanning multiple production ages from a golden origin",
+      "silver × silver/bronze/copper/modern/independent/postmodern: silver-origin series with decades of run"
+    ],
+    "verdict": "STRUCTURALLY SOUND — no cross-axis violations detected"
+  }
+}

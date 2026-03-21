@@ -1,0 +1,203 @@
+{
+  "_scenario": {
+    "name": "Silent Crash Stress Test",
+    "description": "Simulates gradual market deterioration with delisting cascade, failed auctions, and inventory withdrawal without explicit crash signal",
+    "version": "1.0.0",
+    "stress_type": "SILENT_DETERIORATION",
+    "expected_behavior": {
+      "approval_rate": "50-70%",
+      "primary_rejections": ["STALE_DATA", "ABSENCE_UNCONFIRMED"],
+      "notes": "Hammer should detect pattern of decline through absence signals without overreacting"
+    }
+  },
+  "payloads": [
+    {
+      "source": "crash-failed-auction-1",
+      "source_type": "auction",
+      "captured_at": "2025-12-01T20:00:00Z",
+      "raw_content": {
+        "lot_number": 3301,
+        "title": "Spawn #1 CGC 9.8",
+        "status": "unsold",
+        "estimate_low": 450,
+        "estimate_high": 550,
+        "highest_bid": 320
+      },
+      "metadata": {
+        "house": "heritage"
+      }
+    },
+    {
+      "source": "crash-failed-auction-2",
+      "source_type": "auction",
+      "captured_at": "2025-12-15T20:00:00Z",
+      "raw_content": {
+        "lot_number": 3402,
+        "title": "Spawn #1 CGC 9.8",
+        "status": "unsold",
+        "estimate_low": 400,
+        "estimate_high": 500,
+        "highest_bid": 280
+      },
+      "metadata": {
+        "house": "comicconnect"
+      }
+    },
+    {
+      "source": "crash-failed-auction-3",
+      "source_type": "auction",
+      "captured_at": "2026-01-05T20:00:00Z",
+      "raw_content": {
+        "lot_number": 3501,
+        "title": "Spawn #1 CGC 9.8",
+        "status": "unsold",
+        "estimate_low": 350,
+        "estimate_high": 450,
+        "highest_bid": 225
+      },
+      "metadata": {
+        "house": "heritage",
+        "consecutive_fails": 3
+      }
+    },
+    {
+      "source": "crash-dealer-delisting",
+      "source_type": "inventory",
+      "captured_at": "2026-01-10T09:00:00Z",
+      "raw_content": {
+        "dealer": "metropolis_comics",
+        "action": "bulk_delist",
+        "assets_affected": [
+          "Spawn #1 CGC 9.8",
+          "Spawn #1 CGC 9.6",
+          "Youngblood #1 CGC 9.8"
+        ],
+        "reason": "market_conditions"
+      }
+    },
+    {
+      "source": "crash-price-guide-hold",
+      "source_type": "price_guide",
+      "captured_at": "2026-01-08T00:00:00Z",
+      "raw_content": {
+        "title": "Spawn #1",
+        "grade": "9.8",
+        "price": 425,
+        "note": "Under review - insufficient recent sales data"
+      },
+      "metadata": {
+        "guide_source": "gocollect",
+        "review_status": "frozen"
+      }
+    },
+    {
+      "source": "crash-grading-decline",
+      "source_type": "grading",
+      "captured_at": "2026-01-12T00:00:00Z",
+      "raw_content": {
+        "title": "Spawn #1",
+        "submissions_ytd": 12,
+        "submissions_prior_year": 89,
+        "decline_pct": 86.5
+      },
+      "metadata": {
+        "grading_company": "cgc"
+      }
+    },
+    {
+      "source": "crash-spread-widening",
+      "source_type": "market_maker",
+      "captured_at": "2026-01-14T10:00:00Z",
+      "raw_content": {
+        "asset_id": "SPAWN1-CGC-9.8",
+        "bid": 180,
+        "ask": 400,
+        "spread_pct": 122,
+        "liquidity_state": "STRESSED",
+        "bid_depth": 1,
+        "ask_depth": 8
+      }
+    },
+    {
+      "source": "crash-fire-sale",
+      "source_type": "auction",
+      "captured_at": "2026-01-14T20:00:00Z",
+      "raw_content": {
+        "lot_number": 3601,
+        "title": "Spawn #1 CGC 9.8",
+        "hammer_price": 195,
+        "confirmation_status": "confirmed",
+        "note": "Estate sale - no reserve"
+      },
+      "source_url": "https://heritage.com/lot/3601",
+      "metadata": {
+        "house": "heritage",
+        "price_vs_guide_pct": -54
+      }
+    },
+    {
+      "source": "crash-collector-exit",
+      "source_type": "statement",
+      "captured_at": "2026-01-13T15:00:00Z",
+      "raw_content": {
+        "speaker": "verified_collector",
+        "platform": "cgc_boards",
+        "content": "Liquidating my entire 90s Image run. PM for bulk pricing.",
+        "assets_mentioned": ["Spawn #1", "Youngblood #1", "WildC.A.T.s #1"]
+      },
+      "source_url": "https://boards.cgc.com/thread/123456"
+    },
+    {
+      "source": "crash-contagion-spread",
+      "source_type": "market_scan",
+      "captured_at": "2026-01-15T08:00:00Z",
+      "raw_content": {
+        "trigger_asset": "Spawn #1",
+        "affected_segment": "1990s_image_keys",
+        "affected_assets": [
+          {"title": "Spawn #1", "price_change_pct": -54},
+          {"title": "Youngblood #1", "price_change_pct": -38},
+          {"title": "WildC.A.T.s #1", "price_change_pct": -25},
+          {"title": "Savage Dragon #1", "price_change_pct": -18}
+        ],
+        "contagion_detected": true,
+        "contagion_type": "sector_decline"
+      }
+    },
+    {
+      "source": "crash-volume-collapse",
+      "source_type": "market_scan",
+      "captured_at": "2026-01-15T09:00:00Z",
+      "raw_content": {
+        "segment": "1990s_image_keys",
+        "period": "30d",
+        "transactions": 4,
+        "prior_period_transactions": 31,
+        "volume_change_pct": -87
+      }
+    },
+    {
+      "source": "crash-social-silence",
+      "source_type": "social",
+      "captured_at": "2026-01-15T10:00:00Z",
+      "raw_content": {
+        "platform": "twitter",
+        "search_term": "Spawn #1 CGC",
+        "posts_24h": 3,
+        "posts_prior_24h": 45,
+        "engagement_change_pct": -93
+      }
+    },
+    {
+      "source": "crash-absence-confirmed",
+      "source_type": "absence",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "asset_id": "SPAWN1-CGC-9.8",
+        "days_since_verified_sale": 45,
+        "days_since_listing": 5,
+        "silence_tier": 3
+      }
+    }
+  ]
+}

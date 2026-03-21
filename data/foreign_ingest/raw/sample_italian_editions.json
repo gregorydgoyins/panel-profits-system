@@ -1,0 +1,43 @@
+[
+  {
+    "series_title": "Batman",
+    "issue_number": "1",
+    "publication_year": 1966,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Batman",
+    "reprint_of": "dc_batman_1_us_1940"
+  },
+  {
+    "series_title": "L'Uomo Ragno",
+    "issue_number": "1",
+    "publication_year": 1970,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  },
+  {
+    "series_title": "Tintin",
+    "issue_number": null,
+    "publication_year": 1954,
+    "publisher": "Casterman",
+    "country": "FR",
+    "language": "French",
+    "format": "album",
+    "original_series": null
+  },
+  {
+    "series_title": "El Asombroso Spider-Man",
+    "issue_number": "1",
+    "publication_year": 1977,
+    "publisher": "Editorial Novaro",
+    "country": "MX",
+    "language": "Spanish",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "publisher": {
+    "MAR": "Marvel",
+    "DC": "DC Comics",
+    "IMG": "Image",
+    "DH": "Dark Horse",
+    "IDW": "IDW Publishing",
+    "BOOM": "Boom Studios"
+  },
+  "ip_class": {
+    "CMN": "Common Character",
+    "FRA": "Franchise Character",
+    "SUP": "Franchise Superhero",
+    "VIL": "Franchise Supervillain",
+    "TEAM": "Franchise Team",
+    "PET": "Franchise Pet",
+    "LOC": "Location"
+  },
+  "series": {
+    "ASM": "Amazing Spider-Man",
+    "UF4": "Ultimate Fallout #4",
+    "BMN": "Batman",
+    "SUPS": "Superman"
+  },
+  "variant": {
+    "DP": "Direct Print",
+    "V1P": "Variant 1st Print",
+    "V2P": "Variant 2nd Print",
+    "FP": "Foil Variant",
+    "RP": "Retailer Incentive",
+    "NW": "Newsstand"
+  },
+  "grading": {
+    "RAW": "Raw Copy",
+    "CGC": "CGC",
+    "PGX": "PGX",
+    "CBCS": "CBCS"
+  }
+}

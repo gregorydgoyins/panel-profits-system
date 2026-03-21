@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2025-12-23T19:54:30.864Z",
+  "systemState": {
+    "id": "ACTIVE_MARKET",
+    "description": "Live global trading war room",
+    "velocity": 1,
+    "narrative": true,
+    "motion": "REACTIVE",
+    "visibility": [
+      "ALL"
+    ]
+  },
+  "roles": {
+    "CLIENT": {
+      "signals": "OUTCOMES_ONLY",
+      "alerts": false,
+      "commentary": "SUMMARY"
+    },
+    "ASSOCIATE": {
+      "signals": "WEAK",
+      "alerts": true,
+      "commentary": "GUIDED"
+    },
+    "JUNIOR_BROKER": {
+      "signals": "CONFLICTING",
+      "alerts": true,
+      "commentary": "MULTI_VECTOR"
+    },
+    "BROKER": {
+      "signals": "EXECUTABLE",
+      "alerts": true,
+      "commentary": "ACTIONABLE"
+    },
+    "SENIOR_BROKER": {
+      "signals": "PULSE_ECHO",
+      "alerts": true,
+      "commentary": "META_FLOW"
+    },
+    "PARTNER": {
+      "signals": "CAPITAL_FLOW",
+      "alerts": true,
+      "commentary": "STRATEGIC"
+    },
+    "C_LEVEL": {
+      "signals": "DOCTRINE_DRIFT",
+      "alerts": true,
+      "commentary": "SYSTEMIC"
+    },
+    "AGENCY_OWNER": {
+      "signals": "STRUCTURAL_RISK",
+      "alerts": true,
+      "commentary": "FOUNDATIONAL"
+    }
+  },
+  "firmsOnline": 10,
+  "totalFirms": 13
+}

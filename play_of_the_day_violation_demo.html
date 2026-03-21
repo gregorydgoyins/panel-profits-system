@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Panel Profits — Violation vs Canon</title>
+<style>
+  /* ===============================
+     COLOR CONTRACT (LOCKED)
+     =============================== */
+  :root {
+    /* COMMAND */
+    --pp-command: #5B1E1A;
+
+    /* NAVIGATION */
+    --pp-nav-structure: #2F5F5C;
+    --pp-nav-object: #8A6A2F;
+    --pp-nav-divider: #2B2E4A;
+    --pp-nav-paper: #D8D2C4;
+
+    /* INSTRUMENT */
+    --pp-inst-graphite: #2B2B2B;
+    --pp-inst-slate: #5F6B73;
+    --pp-inst-accent: #6FAFB5;
+
+    --bg: #111;
+    --text: #E6E6E6;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  /* ===============================
+     GENERIC STRUCTURE
+     =============================== */
+  .widget {
+    padding: 16px;
+    height: 420px;
+    box-sizing: border-box;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 25% 1fr;
+    gap: 12px;
+    height: 100%;
+  }
+
+  .asset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-align: center;
+    height: 100%;
+  }
+
+  .right {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 10px;
+  }
+
+  .cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--pp-inst-slate);
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  /* ===============================
+     ❌ INCORRECT STYLES
+     =============================== */
+  .bad-widget {
+    border: 3px solid var(--pp-command); /* ❌ misuse of command */
+    box-shadow: 0 0 20px rgba(91,30,26,0.6); /* ❌ glow */
+  }
+
+  .bad-asset {
+    border: 3px solid var(--pp-nav-object);
+    box-shadow: 0 0 12px var(--pp-nav-object); /* ❌ urgency */
+  }
+
+  .bad-divider {
+    border-bottom: 2px solid var(--pp-nav-divider);
+  }
+
+  .bad-chart {
+    border: 2px solid var(--pp-nav-structure); /* ❌ nav in analysis */
+    color: var(--pp-nav-object);
+    padding: 8px;
+  }
+
+  /* ===============================
+     ✅ CORRECT STYLES
+     =============================== */
+  .pp-nav-frame {
+    border: 2px solid var(--pp-nav-structure);
+  }
+
+  .pp-nav-object {
+    border: 2px solid var(--pp-nav-object);
+  }
+
+  .pp-nav-divider {
+    border-bottom: 1px solid var(--pp-nav-divider);
+  }
+
+  .pp-inst-panel {
+    border: 1px solid var(--pp-inst-graphite);
+    color: var(--pp-inst-slate);
+    padding: 8px;
+  }
+
+  .pp-command-divider {
+    border-bottom: 2px solid var(--pp-command);
+    margin: 12px 0;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- ========================================= -->
+  <!-- ❌ INCORRECT IMPLEMENTATION -->
+  <!-- ========================================= -->
+  <div>
+    <h2>❌ INCORRECT (VIOLATIONS)</h2>
+
+    <div class="widget bad-widget">
+      <div class="columns">
+
+        <div class="asset bad-asset">
+          ASM #129
+        </div>
+
+        <div class="right">
+          <div class="bad-divider">
+            <strong>This asset is exploding today</strong>
+          </div>
+
+          <div class="bad-chart">
+            Chart preview<br>
+            (too early, wrong color)
+          </div>
+
+          <div>
+            Narrative + analysis mixed together.<br>
+            No phase separation.
+          </div>
+
+          <div class="cta">
+            <button>Buy Now</button>
+            <button>Take Position</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================= -->
+  <!-- ✅ CORRECT IMPLEMENTATION -->
+  <!-- ========================================= -->
+  <div>
+    <h2>✅ CORRECT (CANON)</h2>
+
+    <div class="widget pp-nav-frame">
+      <div class="columns">
+
+        <div class="asset pp-nav-object">
+          ASM #129
+        </div>
+
+        <div class="right">
+
+          <div>
+            <strong>
+              This asset has quietly changed character.
+            </strong>
+          </div>
+
+          <div class="pp-nav-divider"></div>
+
+          <div>
+            Market state: attention concentrating, liquidity thinning.
+          </div>
+
+          <!-- COMMAND COLOR ONLY AS PHASE DIVIDER -->
+          <div class="pp-command-divider"></div>
+
+          <div class="pp-inst-panel">
+            Chart appears here.<br>
+            Calm. Instrumental. Boring.
+          </div>
+
+          <div class="cta">
+            <button>Explore</button>
+            <button>Simulate</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

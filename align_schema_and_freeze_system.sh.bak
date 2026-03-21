@@ -1,0 +1,222 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+
+
+echo "=== PANEL PROFITS :: SCHEMA ALIGNMENT + SYSTEM CANON FREEZE ==="
+
+
+
+# Resolve authoritative Supabase DB URL (Replit-safe)
+
+if [[ -n "${DATABASE_URL:-}" ]]; then
+
+  DB_URL="$DATABASE_URL"
+
+elif [[ -n "${SUPABASE_DATABASE_URL:-}" ]]; then
+
+  DB_URL="$SUPABASE_DATABASE_URL"
+
+else
+
+  echo "❌ No Supabase database URL found."
+
+  echo "Expected DATABASE_URL or SUPABASE_DATABASE_URL."
+
+  exit 1
+
+fi
+
+
+  column_name,
+  data_type,
+  is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'public'
+ORDER BY table_name, ordinal_position;
+SQL
+
+echo "✓ Column inventory captured"
+
+echo "→ Step 2: Detect naming violations…"
+
+grep -E '[A-Z]' "$REPORT_DIR/schema_inventory.sql.txt" \
+  > "$REPORT_DIR/naming_violations.txt" || true
+
+echo "✓ Naming scan complete"
+
+echo "→ Step 3: Detect missing primary keys…"
+
+psql "$SUPABASE_DATABASE_URL" <<'SQL' > "$REPORT_DIR/missing_primary_keys.txt"
+SELECT t.table_name
+FROM information_schema.tables t
+LEFT JOIN information_schema.table_constraints c
+  ON t.table_name = c.table_name
+  AND c.constraint_type = 'PRIMARY KEY'
+WHERE t.table_schema = 'public'
+  AND c.constraint_name IS NULL;
+SQL
+
+echo "✓ PK scan complete"
+
+echo "→ Step 4: Detect orphan foreign keys (definition only)…"
+
+psql "$SUPABASE_DATABASE_URL" <<'SQL' > "$REPORT_DIR/foreign_key_inventory.txt"
+SELECT
+  tc.table_name,
+  kcu.column_name,
+  ccu.table_name AS references_table,
+  ccu.column_name AS references_column
+FROM information_schema.table_constraints AS tc
+JOIN information_schema.key_column_usage AS kcu
+  ON tc.constraint_name = kcu.constraint_name
+JOIN information_schema.constraint_column_usage AS ccu
+  ON ccu.constraint_name = tc.constraint_name
+WHERE tc.constraint_type = 'FOREIGN KEY';
+SQL
+
+echo "✓ FK inventory captured"
+
+echo "→ Step 5: Writing SCHEMA_ALIGNMENT_PLAN.md (NO EXECUTION)…"
+
+cat > "$REPORT_DIR/SCHEMA_ALIGNMENT_PLAN.md" <<'EOF'
+# Supabase Schema Alignment Plan (READ-ONLY)
+
+This document is a **plan**, not an execution.
+
+No database mutations are permitted at this stage.
+
+## Scope
+- Column naming normalization (snake_case)
+- Explicit primary keys on all authoritative tables
+- Explicit foreign keys where relationships are factual
+- No inferred relationships
+- No AI-generated constraints
+
+## Authority Rules
+- CONTENT tables define facts
+- INTELLIGENCE tables define interpretation
+- MARKET tables define pricing and simulation
+- No table may cross authority boundaries
+
+## Execution Rules
+- All changes must be staged
+- All changes must be reversible
+- All changes require human approval
+EOF
+
+echo "✓ Schema alignment plan written"
+
+echo "→ Step 6: Freezing SYSTEM_CANON.md (WRITE ONCE)…"
+
+if [[ -f "$CANON_FILE" ]]; then
+  echo "⚠ SYSTEM_CANON.md already exists — refusing to overwrite"
+  exit 1
+fi
+
+cat > "$CANON_FILE" <<'EOF'
+# SYSTEM_CANON.md
+## Panel Profits — Canonical System Authority
+
+This file defines **why** the system exists in its current shape.
+It is not documentation. It is law.
+
+---
+
+## Core Principle
+
+**Supabase is the sole source of truth.**
+
+If the system disappeared tomorrow, it must be reconstructible from:
+- Supabase data
+- Versioned code
+- This file
+
+---
+
+## Authority Zones
+
+### CONTENT
+Immutable facts.
+Examples:
+- Comics
+- Characters
+- Creators
+- Issues
+- Publishers
+
+CONTENT never interprets itself.
+
+---
+
+### INTELLIGENCE
+Interpretation, signals, narratives.
+Examples:
+- Oracle outputs
+- PPIB signals
+- Evidence snapshots
+- AI interpretations
+
+INTELLIGENCE never alters facts.
+
+---
+
+### MARKET
+Simulation and pricing.
+Examples:
+- Valuations
+- Bonds
+- Share prices
+- Trades
+
+MARKET never rewrites history.
+
+---
+
+## AI Role
+
+AI may:
+- Extract
+- Summarize
+- Interpret
+
+AI may NOT:
+- Decide truth
+- Mutate canon
+- Auto-migrate data
+
+---
+
+## Vector Stores
+
+- Pinecone 1024-dim: legacy, read-only
+- Pinecone 1536-dim: canonical, write-primary
+- Migration requires source text + ledger + human approval
+
+---
+
+## Ingestion Rule
+
+No ingestion pipeline is active unless:
+1. A spec exists
+2. Authority zone is declared
+3. Boundary guards pass
+
+---
+
+## Final Rule
+
+If a script lies about what it does, it is invalid.
+
+This file must never be rewritten.
+EOF
+
+chmod 444 "$CANON_FILE"
+
+echo "✓ SYSTEM_CANON.md written and frozen (read-only)"
+
+echo "=== DONE ==="
+echo "Schema alignment planned."
+echo "SYSTEM_CANON frozen."
+echo "No data touched."

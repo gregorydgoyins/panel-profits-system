@@ -1,0 +1,62 @@
+[
+  {
+    "series_title": "El Sorprendente Hombre Arana",
+    "issue_number": "1",
+    "publication_year": 1963,
+    "publisher": "Editorial La Prensa",
+    "country": "MX",
+    "language": "Spanish",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editorial_la_prensa",
+    "series_slug": "el_sorprendente_hombre_arana",
+    "foreign_canonical_key": "editorial_la_prensa_el_sorprendente_hombre_arana_1_MX_1963"
+  },
+  {
+    "series_title": "Los 4 Fantasticos",
+    "issue_number": "1",
+    "publication_year": 1963,
+    "publisher": "Editorial La Prensa",
+    "country": "MX",
+    "language": "Spanish",
+    "format": "single_issue",
+    "original_series": "Fantastic Four",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editorial_la_prensa",
+    "series_slug": "los_4_fantasticos",
+    "foreign_canonical_key": "editorial_la_prensa_los_4_fantasticos_1_MX_1963"
+  },
+  {
+    "series_title": "Los Hombres X",
+    "issue_number": "1",
+    "publication_year": 1963,
+    "publisher": "Editorial La Prensa",
+    "country": "MX",
+    "language": "Spanish",
+    "format": "single_issue",
+    "original_series": "X-Men",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editorial_la_prensa",
+    "series_slug": "los_hombres_x",
+    "foreign_canonical_key": "editorial_la_prensa_los_hombres_x_1_MX_1963"
+  },
+  {
+    "series_title": "Diabolico",
+    "issue_number": "1",
+    "publication_year": 1965,
+    "publisher": "Editorial La Prensa",
+    "country": "MX",
+    "language": "Spanish",
+    "format": "single_issue",
+    "original_series": "Daredevil",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editorial_la_prensa",
+    "series_slug": "diabolico",
+    "foreign_canonical_key": "editorial_la_prensa_diabolico_1_MX_1965"
+  }
+]

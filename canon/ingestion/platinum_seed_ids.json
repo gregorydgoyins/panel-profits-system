@@ -1,0 +1,1766 @@
+[
+  {
+    "id": "2317267",
+    "productName": "Detective Comics #2 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Detective Comics",
+    "loosePrice": 334600,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2347716",
+    "productName": "More Fun Comics #13 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 93000,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2347722",
+    "productName": "More Fun Comics #19 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 12031,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2347727",
+    "productName": "More Fun Comics #24 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 47436,
+    "gradedPrice": 288000,
+    "salesVolume": 2
+  },
+  {
+    "id": "2347715",
+    "productName": "More Fun Comics #12 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 182539,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2347721",
+    "productName": "More Fun Comics #18 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 57569,
+    "gradedPrice": 483001,
+    "salesVolume": 3
+  },
+  {
+    "id": "2347718",
+    "productName": "More Fun Comics #15 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 17326,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2347724",
+    "productName": "More Fun Comics #21 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 102500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2347712",
+    "productName": "More Fun Comics #9 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 362500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2347728",
+    "productName": "More Fun Comics #26 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 116147,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2347729",
+    "productName": "More Fun Comics #27 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2347717",
+    "productName": "More Fun Comics #14 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 482777,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2347830",
+    "productName": "More Fun Comics #25 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 117500,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2347726",
+    "productName": "More Fun Comics #23 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 63050,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2347725",
+    "productName": "More Fun Comics #22 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 29900,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2347723",
+    "productName": "More Fun Comics #20 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2347720",
+    "productName": "More Fun Comics #17 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 52999,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2347713",
+    "productName": "More Fun Comics #10 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2347714",
+    "productName": "More Fun Comics #11 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2347719",
+    "productName": "More Fun Comics #16 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books More Fun Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "3326724",
+    "productName": "New Adventure Comics #20 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 108000,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "3326722",
+    "productName": "New Adventure Comics #18 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 125400,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3326719",
+    "productName": "New Adventure Comics #15 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 660000,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3326714",
+    "productName": "New Adventure Comics #12 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 7500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3326717",
+    "productName": "New Adventure Comics #22 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3326721",
+    "productName": "New Adventure Comics #17 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "3326716",
+    "productName": "New Adventure Comics #13 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "3326718",
+    "productName": "New Adventure Comics #14 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3326720",
+    "productName": "New Adventure Comics #16 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3326725",
+    "productName": "New Adventure Comics #21 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "5082919",
+    "productName": "New  Adventure Comics #19 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books New Adventure Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2385272",
+    "productName": "Famous Funnies #9 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 30000,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385065",
+    "productName": "Famous Funnies #10 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 15025,
+    "gradedPrice": 0,
+    "salesVolume": 4
+  },
+  {
+    "id": "2385063",
+    "productName": "Famous Funnies #1 (1934)",
+    "year": 1934,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 280000,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385076",
+    "productName": "Famous Funnies #11 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 14610,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385087",
+    "productName": "Famous Funnies #12 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 15650,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385098",
+    "productName": "Famous Funnies #13 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 4260,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2385109",
+    "productName": "Famous Funnies #14 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 10217,
+    "gradedPrice": 0,
+    "salesVolume": 5
+  },
+  {
+    "id": "2385120",
+    "productName": "Famous Funnies #15 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 19301,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2385131",
+    "productName": "Famous Funnies #16 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 13595,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2385142",
+    "productName": "Famous Funnies #17 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 12720,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385153",
+    "productName": "Famous Funnies #18 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Famous Funnies",
+    "loosePrice": 7677,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2452045",
+    "productName": "Popular Comics #10 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 20400,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452037",
+    "productName": "Popular Comics #23 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 12799,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452107",
+    "productName": "Popular Comics #3 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 22650,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452096",
+    "productName": "Popular Comics #16 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 22999,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452101",
+    "productName": "Popular Comics #20 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 13419,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2452102",
+    "productName": "Popular Comics #21 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 13595,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452103",
+    "productName": "Popular Comics #22 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 10000,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452100",
+    "productName": "Popular Comics #2 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 50201,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452098",
+    "productName": "Popular Comics #18 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 7727,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452099",
+    "productName": "Popular Comics #19 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 23629,
+    "gradedPrice": 43261,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452097",
+    "productName": "Popular Comics #17 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 11414,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452056",
+    "productName": "Popular Comics #11 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 21826,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452067",
+    "productName": "Popular Comics #12 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 4996,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452077",
+    "productName": "Popular Comics #13 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 4995,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2452159",
+    "productName": "Popular Comics #8 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 20759,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452170",
+    "productName": "Popular Comics #9 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 18000,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452095",
+    "productName": "Popular Comics #15 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Popular Comics",
+    "loosePrice": 3100,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "37967",
+    "productName": "Funny Pages #1 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 110000,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "38653",
+    "productName": "Funny Pages #8 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "38660",
+    "productName": "Funny Pages #3 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 21387,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "5075975",
+    "productName": "Funny Pages #7 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 41500,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "35708",
+    "productName": "Funny Pages #11 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 15027,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "5075974",
+    "productName": "Funny Pages #10 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 28500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "38654",
+    "productName": "Funny Pages #9 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "38656",
+    "productName": "Funny Pages #2 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "38663",
+    "productName": "Funny Pages #4 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "5075976",
+    "productName": "Funny Pages #6 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Funny Pages",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2522849",
+    "productName": "King Comics #12 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 11800,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522904",
+    "productName": "King Comics #3 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 31200,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522915",
+    "productName": "King Comics #4 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 37538,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522948",
+    "productName": "King Comics #7 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 27600,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522958",
+    "productName": "King Comics #8 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 21275,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522893",
+    "productName": "King Comics #2 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 39493,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2522827",
+    "productName": "King Comics #10 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 10250,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522871",
+    "productName": "King Comics #14 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 6100,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2522882",
+    "productName": "King Comics #15 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 8795,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2522889",
+    "productName": "King Comics #16 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 13913,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522894",
+    "productName": "King Comics #20 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 8999,
+    "gradedPrice": 0,
+    "salesVolume": 4
+  },
+  {
+    "id": "2522895",
+    "productName": "King Comics #21 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 6075,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522890",
+    "productName": "King Comics #17 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 15470,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522891",
+    "productName": "King Comics #18 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 16681,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2522892",
+    "productName": "King Comics #19 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 13726,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2522969",
+    "productName": "King Comics #9 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books King Comics",
+    "loosePrice": 16768,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "22882",
+    "productName": "Funnies #4 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 25000,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22928",
+    "productName": "Funnies #21 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 48000,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2385294",
+    "productName": "New Comics #7 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 37045,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2385287",
+    "productName": "New Comics #10 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 41645,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2385288",
+    "productName": "New Comics #11 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 14400,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385289",
+    "productName": "New Comics #2 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2385291",
+    "productName": "New Comics #4 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 187927,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385286",
+    "productName": "New Comics #1 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 687333,
+    "gradedPrice": 0,
+    "salesVolume": 4
+  },
+  {
+    "id": "2385292",
+    "productName": "New Comics #5 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 24750,
+    "gradedPrice": 750000,
+    "salesVolume": 3
+  },
+  {
+    "id": "2385293",
+    "productName": "New Comics #6 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 92375,
+    "gradedPrice": 100000,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385295",
+    "productName": "New Comics #8 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 19999,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2385296",
+    "productName": "New Comics #9 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books New Comics",
+    "loosePrice": 136678,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "9081467",
+    "productName": "Funny Picture Stories #1 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Funny Picture Stories",
+    "loosePrice": 169500,
+    "gradedPrice": 0,
+    "salesVolume": 4
+  },
+  {
+    "id": "9081465",
+    "productName": "Funny Picture Stories #4 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funny Picture Stories",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "9081466",
+    "productName": "Funny Picture Stories #2 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Funny Picture Stories",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2528763",
+    "productName": "Ace Comics #4 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Ace Comics",
+    "loosePrice": 62900,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2528741",
+    "productName": "Ace Comics #2 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Ace Comics",
+    "loosePrice": 72504,
+    "gradedPrice": 102000,
+    "salesVolume": 2
+  },
+  {
+    "id": "2528752",
+    "productName": "Ace Comics #3 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Ace Comics",
+    "loosePrice": 45930,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2528817",
+    "productName": "Ace Comics #9 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Ace Comics",
+    "loosePrice": 9400,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2528774",
+    "productName": "Ace Comics #5 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Ace Comics",
+    "loosePrice": 12595,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22954",
+    "productName": "Funnies #8 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 14250,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22933",
+    "productName": "Funnies #27 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 87500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22927",
+    "productName": "Funnies #20 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 13500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22916",
+    "productName": "Funnies #10 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22871",
+    "productName": "Funnies #3 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 28127,
+    "gradedPrice": 252000,
+    "salesVolume": 3
+  },
+  {
+    "id": "22930",
+    "productName": "Funnies #23 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22931",
+    "productName": "Funnies #25 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22932",
+    "productName": "Funnies #26 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22944",
+    "productName": "Funnies #6 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22945",
+    "productName": "Funnies #7 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22934",
+    "productName": "Funnies #28 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22935",
+    "productName": "Funnies #29 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22937",
+    "productName": "Funnies #30 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22939",
+    "productName": "Funnies #33 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22936",
+    "productName": "Funnies #3 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22940",
+    "productName": "Funnies #35 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22941",
+    "productName": "Funnies #36 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22942",
+    "productName": "Funnies #4 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22943",
+    "productName": "Funnies #5 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22946",
+    "productName": "Funnies #8 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22947",
+    "productName": "Funnies #9 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22955",
+    "productName": "Funnies #32 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22948",
+    "productName": "Funnies #10 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 9995,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "22949",
+    "productName": "Funnies #12 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 13153,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22967",
+    "productName": "Funnies #2 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 46510,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "22855",
+    "productName": "Funnies #14 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 8932,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22856",
+    "productName": "Funnies #15 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 4499,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22852",
+    "productName": "Funnies #11 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 12445,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22854",
+    "productName": "Funnies #13 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 19050,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "22850",
+    "productName": "Funnies #1 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 52461,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "22902",
+    "productName": "Funnies #6 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 15000,
+    "gradedPrice": 99000,
+    "salesVolume": 3
+  },
+  {
+    "id": "22908",
+    "productName": "Funnies #7 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 31250,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "22911",
+    "productName": "Funnies #24 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22913",
+    "productName": "Funnies #31 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22914",
+    "productName": "Funnies #34 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22910",
+    "productName": "Funnies #9 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 12250,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "22917",
+    "productName": "Funnies #11 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22918",
+    "productName": "Funnies #12 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22919",
+    "productName": "Funnies #13 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22920",
+    "productName": "Funnies #14 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22921",
+    "productName": "Funnies #15 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22922",
+    "productName": "Funnies #16 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22923",
+    "productName": "Funnies #17 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22915",
+    "productName": "Funnies #1 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22929",
+    "productName": "Funnies #22 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22924",
+    "productName": "Funnies #18 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22925",
+    "productName": "Funnies #19 (1930)",
+    "year": 1930,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "22926",
+    "productName": "Funnies #2 (1929)",
+    "year": 1929,
+    "consoleName": "Comic Books Funnies",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2518345",
+    "productName": "Tip Top Comics #18 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 9605,
+    "gradedPrice": 180000,
+    "salesVolume": 4
+  },
+  {
+    "id": "2518352",
+    "productName": "Tip Top Comics #19 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 12659,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2518353",
+    "productName": "Tip Top Comics #2 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 34714,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2518326",
+    "productName": "Tip Top Comics #16 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 9749,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2518356",
+    "productName": "Tip Top Comics #3 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 7976,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2518312",
+    "productName": "Tip Top Comics #13 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 6250,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2518378",
+    "productName": "Tip Top Comics #12 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 12104,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2518379",
+    "productName": "Tip Top Comics #6 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 15000,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2518380",
+    "productName": "Tip Top Comics #7 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 20309,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2518381",
+    "productName": "Tip Top Comics #8 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 12664,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2518382",
+    "productName": "Tip Top Comics #9 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Tip Top Comics",
+    "loosePrice": 19931,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452414",
+    "productName": "Mickey Mouse Magazine #3 27 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 34311,
+    "gradedPrice": 0,
+    "salesVolume": 5
+  },
+  {
+    "id": "2452400",
+    "productName": "Mickey Mouse Magazine #12 24 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 10658,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452398",
+    "productName": "Mickey Mouse Magazine #10 22 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 13769,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2452399",
+    "productName": "Mickey Mouse Magazine #11 23 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 16501,
+    "gradedPrice": 0,
+    "salesVolume": 3
+  },
+  {
+    "id": "2452408",
+    "productName": "Mickey Mouse Magazine #8 20 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 6495,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3848532",
+    "productName": "Mickey Mouse Magazine [Dairy] #v1 (1934)",
+    "year": 1934,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452413",
+    "productName": "Mickey Mouse Magazine #2 26 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 44608,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452401",
+    "productName": "Mickey Mouse Magazine #13 25 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 15000,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452402",
+    "productName": "Mickey Mouse Magazine #2 14 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452404",
+    "productName": "Mickey Mouse Magazine #4 16 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 39500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452405",
+    "productName": "Mickey Mouse Magazine #5 17 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 13500,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452406",
+    "productName": "Mickey Mouse Magazine #6 18 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 15500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452388",
+    "productName": "Mickey Mouse Magazine #12 12 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 18705,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452386",
+    "productName": "Mickey Mouse Magazine #10 10 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 17244,
+    "gradedPrice": 0,
+    "salesVolume": 2
+  },
+  {
+    "id": "2452385",
+    "productName": "Mickey Mouse Magazine #1 1 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 95995,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452397",
+    "productName": "Mickey Mouse Magazine #1 13 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452394",
+    "productName": "Mickey Mouse Magazine #7 7 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 22750,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452389",
+    "productName": "Mickey Mouse Magazine #2 2 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 27292,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452390",
+    "productName": "Mickey Mouse Magazine #4 4 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 10750,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452391",
+    "productName": "Mickey Mouse Magazine #3 3 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 47500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452392",
+    "productName": "Mickey Mouse Magazine #5 5 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452393",
+    "productName": "Mickey Mouse Magazine #6 6 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452396",
+    "productName": "Mickey Mouse Magazine #9 9 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 15938,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3848533",
+    "productName": "Mickey Mouse Magazine [Haven] #v1 (1933)",
+    "year": 1933,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 66540,
+    "gradedPrice": 412072,
+    "salesVolume": 3
+  },
+  {
+    "id": "2452409",
+    "productName": "Mickey Mouse Magazine #9 21 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 15000,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "2452395",
+    "productName": "Mickey Mouse Magazine #8 8 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 11850,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3848531",
+    "productName": "Mickey Mouse Magazine [Bryant] #v1 (1934)",
+    "year": 1934,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 54500,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "3848530",
+    "productName": "Mickey Mouse Magazine [Lucky] #v2 (1935)",
+    "year": 1935,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452403",
+    "productName": "Mickey Mouse Magazine #3 15 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452407",
+    "productName": "Mickey Mouse Magazine #7 19 (1937)",
+    "year": 1937,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 0
+  },
+  {
+    "id": "2452387",
+    "productName": "Mickey Mouse Magazine #11 11 (1936)",
+    "year": 1936,
+    "consoleName": "Comic Books Mickey Mouse Magazine",
+    "loosePrice": 0,
+    "gradedPrice": 0,
+    "salesVolume": 1
+  },
+  {
+    "id": "7880878",
+    "productName": "Buck Rogers In The 25th Century (1933)",
+    "year": 1933,
+    "consoleName": "Comic Books Buck Rogers in the 25th Century",
+    "loosePrice": 1626,
+    "gradedPrice": 60100,
+    "salesVolume": 95
+  }
+]

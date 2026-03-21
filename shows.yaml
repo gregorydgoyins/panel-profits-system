@@ -1,0 +1,114 @@
+GlobalHandshake:
+  bots: [WorldClockDaemon, MarketStateAggregator]
+  tier: free
+  mode: AUTO
+
+CapitalWeather:
+  bots: [SentimentNormalizer]
+  tier: free
+  mode: AUTO
+
+PreMarketTension:
+  bots: [FuturesMonitor, SentimentNormalizer]
+  tier: pro
+  mode: AUTO
+
+FuturesAndFaultLines:
+  bots: [FuturesMonitor, CorrelationStressDaemon]
+  tier: pro
+  mode: AUTO
+
+PreMarketDrift:
+  bots: [MarketStateAggregator]
+  tier: free
+  mode: AUTO
+
+FirstBlood:
+  bots: [EarlyMoveDetector]
+  tier: pro
+  mode: AUTO
+
+TapeTalk:
+  bots: [OrderFlowAnalyzer]
+  tier: pro
+  mode: HYBRID
+
+MomentumDesk:
+  bots: [MomentumEngine]
+  tier: pro
+  mode: AUTO
+
+TrapOrTrend:
+  bots: [MomentumEngine]
+  tier: pro
+  mode: AUTO
+
+NarrativeShift:
+  bots: [NarrativeIndexer]
+  tier: elite
+  mode: HYBRID
+
+ArcWatch:
+  bots: [ArcMapper]
+  tier: elite
+  mode: AUTO
+
+ConvictionTrades:
+  bots: [RegimeShiftDetector]
+  tier: elite
+  mode: CONDITIONAL
+
+CannonPressure:
+  bots: [LiquidityStressTester]
+  tier: elite
+  mode: CONDITIONAL
+
+PowerHourLive:
+  bots: [MomentumEngine, LateFlowAnalyzer]
+  tier: pro
+  mode: AUTO
+
+RetailChasers:
+  bots: [LateFlowAnalyzer]
+  tier: pro
+  mode: AUTO
+
+ClosingBellLive:
+  bots: [MarketStateAggregator]
+  tier: free
+  mode: AUTO
+
+EndOfDayPulse:
+  bots: [DailySnapshotCompiler]
+  tier: free
+  mode: AUTO
+
+WinnersCircle:
+  bots: [RelativePerformanceRanker]
+  tier: free
+  mode: AUTO
+
+DamageReport:
+  bots: [LossMappingDaemon]
+  tier: pro
+  mode: AUTO
+
+VolatilityHangover:
+  bots: [VolPersistenceAnalyzer]
+  tier: pro
+  mode: AUTO
+
+StructuralCracks:
+  bots: [SystemicRiskScanner]
+  tier: elite
+  mode: CONDITIONAL
+
+TheAutopsy:
+  bots: [CausalChainAnalyzer]
+  tier: elite
+  mode: HYBRID
+
+WhatChanged:
+  bots: [DeltaSummaryDaemon]
+  tier: free
+  mode: AUTO

@@ -1,0 +1,21 @@
+.playfield {
+  padding: var(--spacing-xl);
+  background: var(--color-bg-primary);
+}
+
+.masonry {
+  column-count: 3;
+  column-gap: var(--spacing-md);
+}
+
+@media (min-width: 1600px) {
+  .masonry {
+    column-count: 4;
+  }
+}
+
+.widgets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}

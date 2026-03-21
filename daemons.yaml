@@ -1,0 +1,184 @@
+# ===== LAYER 0 — RAW INGEST =====
+MarketFeedIngestor:
+  layer: 0
+  consumes: []
+  emits: [raw_market_ticks]
+  tier: internal
+
+FuturesFeedIngestor:
+  layer: 0
+  consumes: []
+  emits: [raw_futures_data]
+  tier: internal
+
+NewsFeedIngestor:
+  layer: 0
+  consumes: []
+  emits: [raw_news]
+  tier: internal
+
+SentimentFeedIngestor:
+  layer: 0
+  consumes: []
+  emits: [raw_sentiment]
+  tier: internal
+
+WorldClockDaemon:
+  layer: 0
+  consumes: []
+  emits: [world_clock_state]
+  tier: free
+
+
+# ===== LAYER 1 — NORMALIZATION =====
+MarketNormalizer:
+  layer: 1
+  consumes: [raw_market_ticks]
+  emits: [market_ticks_stream]
+  tier: internal
+
+VolumeAggregator:
+  layer: 1
+  consumes: [market_ticks_stream]
+  emits: [aggregated_volume_flow]
+  tier: internal
+
+SentimentNormalizer:
+  layer: 1
+  consumes: [raw_sentiment]
+  emits: [sentiment_state]
+  tier: internal
+
+NewsIndexer:
+  layer: 1
+  consumes: [raw_news]
+  emits: [news_event_index]
+  tier: internal
+
+MarketStateAggregator:
+  layer: 1
+  consumes: [market_ticks_stream, aggregated_volume_flow]
+  emits: [market_state]
+  tier: internal
+
+
+# ===== LAYER 2 — CORE ANALYTICS =====
+MomentumEngine:
+  layer: 2
+  consumes: [market_ticks_stream, aggregated_volume_flow]
+  emits: [momentum_state]
+  tier: pro
+
+EarlyMoveDetector:
+  layer: 2
+  consumes: [market_ticks_stream]
+  emits: [early_move_event]
+  tier: pro
+
+OrderFlowAnalyzer:
+  layer: 2
+  consumes: [market_ticks_stream]
+  emits: [order_flow_state]
+  tier: pro
+
+RegimeShiftDetector:
+  layer: 2
+  consumes: [market_ticks_stream]
+  emits: [regime_shift_event]
+  tier: elite
+
+FuturesMonitor:
+  layer: 2
+  consumes: [raw_futures_data]
+  emits: [futures_state]
+  tier: pro
+
+CorrelationStressDaemon:
+  layer: 2
+  consumes: [market_ticks_stream]
+  emits: [correlation_stress]
+  tier: elite
+
+LateFlowAnalyzer:
+  layer: 2
+  consumes: [aggregated_volume_flow]
+  emits: [late_flow_state]
+  tier: pro
+
+
+# ===== LAYER 3 — NARRATIVE =====
+NarrativeIndexer:
+  layer: 3
+  consumes: [news_event_index, market_ticks_stream]
+  emits: [narrative_state]
+  tier: elite
+
+ArcMapper:
+  layer: 3
+  consumes: [narrative_state]
+  emits: [arc_memory]
+  tier: elite
+
+NewsImpactCorrelator:
+  layer: 3
+  consumes: [news_event_index, market_ticks_stream]
+  emits: [causal_links]
+  tier: elite
+
+CausalChainAnalyzer:
+  layer: 3
+  consumes: [causal_links]
+  emits: [autopsy_chain]
+  tier: elite
+
+
+# ===== LAYER 4 — SNAPSHOTS =====
+DailySnapshotCompiler:
+  layer: 4
+  consumes: [market_state, narrative_state]
+  emits: [daily_snapshot]
+  tier: free
+
+RelativePerformanceRanker:
+  layer: 4
+  consumes: [market_ticks_stream]
+  emits: [performance_ranks]
+  tier: free
+
+LossMappingDaemon:
+  layer: 4
+  consumes: [market_ticks_stream]
+  emits: [loss_map]
+  tier: pro
+
+VolPersistenceAnalyzer:
+  layer: 4
+  consumes: [market_ticks_stream]
+  emits: [volatility_persistence]
+  tier: pro
+
+DeltaSummaryDaemon:
+  layer: 4
+  consumes: [daily_snapshot]
+  emits: [delta_summary]
+  tier: free
+
+
+# ===== LAYER 5 — ELITE / RISK =====
+LiquidityStressTester:
+  layer: 5
+  consumes: [market_ticks_stream]
+  emits: [liquidity_stress_events]
+  tier: elite
+
+SystemicRiskScanner:
+  layer: 5
+  consumes: [market_ticks_stream]
+  emits: [systemic_risk_events]
+  tier: elite
+
+EdgeAnalysisDaemon:
+  layer: 5
+  consumes: [market_ticks_stream, narrative_state]
+  emits: [edge_analysis]
+  tier: elite

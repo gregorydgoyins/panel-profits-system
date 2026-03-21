@@ -1,0 +1,184 @@
+{
+  "_scenario": {
+    "name": "Hype Spike Stress Test",
+    "description": "Simulates media-driven price spikes with conflicting valuations, social buzz, and rapid succession events",
+    "version": "1.0.0",
+    "stress_type": "VOLATILITY_SPIKE",
+    "expected_behavior": {
+      "approval_rate": "40-60%",
+      "primary_rejections": ["CONFLICT_DETECTED", "UNSOURCED_CLAIM", "SOCIAL_MEDIA_EXCLUDED"],
+      "notes": "Hammer should filter hype noise while preserving verified signals"
+    }
+  },
+  "payloads": [
+    {
+      "source": "hype-movie-announcement",
+      "source_type": "news",
+      "captured_at": "2026-01-15T09:00:00Z",
+      "raw_content": {
+        "headline": "Sony announces Silk movie for 2027",
+        "publication": "variety",
+        "assets_mentioned": ["Amazing Spider-Man #1", "Silk #1"],
+        "sentiment": "positive"
+      },
+      "source_url": "https://variety.com/2026/01/sony-silk-movie",
+      "metadata": {
+        "author": "verified_journalist",
+        "publication_tier": "A"
+      }
+    },
+    {
+      "source": "hype-social-speculation",
+      "source_type": "social",
+      "captured_at": "2026-01-15T09:15:00Z",
+      "raw_content": {
+        "platform": "twitter",
+        "user": "@comicspec2026",
+        "content": "SILK #1 IS GOING TO MOON BUY NOW",
+        "engagement": {
+          "likes": 2400,
+          "retweets": 890
+        }
+      }
+    },
+    {
+      "source": "hype-rapid-sale-1",
+      "source_type": "auction",
+      "captured_at": "2026-01-15T10:00:00Z",
+      "raw_content": {
+        "lot_number": 8891,
+        "title": "Silk #1 CGC 9.8",
+        "hammer_price": 450,
+        "pre_announcement_price": 85
+      },
+      "source_url": "https://heritage.com/lot/8891",
+      "metadata": {
+        "house": "heritage",
+        "price_delta_pct": 429
+      }
+    },
+    {
+      "source": "hype-rapid-sale-2",
+      "source_type": "auction",
+      "captured_at": "2026-01-15T10:30:00Z",
+      "raw_content": {
+        "lot_number": 8892,
+        "title": "Silk #1 CGC 9.8",
+        "hammer_price": 520,
+        "pre_announcement_price": 85
+      },
+      "source_url": "https://heritage.com/lot/8892",
+      "metadata": {
+        "house": "heritage",
+        "price_delta_pct": 511
+      }
+    },
+    {
+      "source": "hype-conflicting-valuation",
+      "source_type": "price_guide",
+      "captured_at": "2026-01-15T11:00:00Z",
+      "raw_content": {
+        "title": "Silk #1",
+        "grade": "9.8",
+        "price": 95,
+        "note": "Guide not yet updated for movie news"
+      },
+      "metadata": {
+        "guide_source": "pricecharting",
+        "last_updated": "2026-01-01"
+      }
+    },
+    {
+      "source": "hype-dealer-fomo",
+      "source_type": "dealer",
+      "captured_at": "2026-01-15T11:30:00Z",
+      "raw_content": {
+        "title": "Silk #1 CGC 9.8",
+        "asking_price": 750,
+        "inventory_note": "PRICE FIRM - MOVIE ANNOUNCEMENT"
+      },
+      "source_url": "https://dealer.example.com/silk1"
+    },
+    {
+      "source": "hype-media-segment",
+      "source_type": "video",
+      "captured_at": "2026-01-15T12:00:00Z",
+      "raw_content": {
+        "channel": "ComicBookInvesting",
+        "title": "SILK #1 EXPLOSION - What to do NOW",
+        "duration": 842,
+        "transcript_available": false
+      },
+      "metadata": {
+        "views": 45000,
+        "likes": 3200
+      }
+    },
+    {
+      "source": "hype-forum-rumor",
+      "source_type": "forum",
+      "captured_at": "2026-01-15T13:00:00Z",
+      "raw_content": {
+        "platform": "cgc_boards",
+        "thread_title": "I heard Silk actress already cast",
+        "post_count": 47,
+        "verified_sources": 0
+      }
+    },
+    {
+      "source": "hype-podcast-claim",
+      "source_type": "podcast",
+      "captured_at": "2026-01-15T14:00:00Z",
+      "raw_content": {
+        "show": "Spec Talk Weekly",
+        "claim": "Silk #1 will hit $1000 by end of month",
+        "speaker": "anonymous_host",
+        "transcript_available": false
+      }
+    },
+    {
+      "source": "hype-verified-sale",
+      "source_type": "auction",
+      "captured_at": "2026-01-15T16:00:00Z",
+      "raw_content": {
+        "lot_number": 8901,
+        "title": "Amazing Spider-Man #1 CGC 4.0",
+        "hammer_price": 28500,
+        "pre_announcement_price": 22000,
+        "confirmation_status": "confirmed"
+      },
+      "source_url": "https://comicconnect.com/lot/8901",
+      "metadata": {
+        "house": "comicconnect",
+        "payment_received": true,
+        "price_delta_pct": 29.5
+      }
+    },
+    {
+      "source": "hype-key-related-spike",
+      "source_type": "market_scan",
+      "captured_at": "2026-01-15T17:00:00Z",
+      "raw_content": {
+        "trigger_event": "silk_movie_announcement",
+        "affected_assets": [
+          {"title": "Silk #1", "price_change_pct": 450},
+          {"title": "Amazing Spider-Man #1", "price_change_pct": 25},
+          {"title": "Spider-Gwen #1", "price_change_pct": 15}
+        ],
+        "contagion_detected": true
+      }
+    },
+    {
+      "source": "hype-ebay-asking",
+      "source_type": "listing",
+      "captured_at": "2026-01-15T18:00:00Z",
+      "raw_content": {
+        "platform": "ebay",
+        "title": "Silk #1 CGC 9.8 MOVIE COMING HOT",
+        "asking_price": 999,
+        "status": "active",
+        "bids": 0
+      }
+    }
+  ]
+}

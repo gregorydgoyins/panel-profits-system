@@ -1,0 +1,6 @@
+// DISABLED: import { createClient } from "@supabase/supabase-js";
+// DISABLED: 
+// DISABLED: export const supabase = createClient(
+// DISABLED:   import.meta.env.VITE_SUPABASE_URL!,
+// DISABLED:   import.meta.env.VITE_SUPABASE_ANON_KEY!
+// DISABLED: );

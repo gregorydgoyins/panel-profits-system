@@ -1,0 +1,25 @@
+{
+  "DebtInstrument": {
+    "asset_id": "UUID",
+    "debt_type": {
+      "enum": [
+        "PUBLISHER_BOND",
+        "MUNICIPAL_BOND",
+        "JUNK_BOND",
+        "ROYALTY_NOTE",
+        "ADAPTATION_NOTE",
+        "LICENSING_NOTE"
+      ]
+    },
+    "references": {
+      "allowed_layers": ["L2_COMPOSITE", "L3_FUND"],
+      "forbidden": ["L0_PRIMARY_EQUITY"]
+    },
+    "rules": {
+      "may_reference_equity_directly": false,
+      "claim_on_cashflow_stability_not_asset_value": true,
+      "does_not_touch_comic_math": true,
+      "references_already_valued_exposures": true
+    }
+  }
+}

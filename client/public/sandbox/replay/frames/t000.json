@@ -1,0 +1,32 @@
+{
+  "timestep": 0,
+  "timestamp": "2026-01-16T09:30:00Z",
+  "oracle_interpretations": [],
+  "oracle_narratives": [],
+  "oracle_signals": [],
+  "tickers": [
+    { "symbol": "ASM300", "price": 124.50, "change": 0.0, "volume": 120 },
+    { "symbol": "HULK181", "price": 892.00, "change": 0.0, "volume": 45 },
+    { "symbol": "XMEN94", "price": 53.75, "change": 0.0, "volume": 210 }
+  ],
+  "depth": {
+    "bids": [
+      { "price": 123.50, "size": 4 },
+      { "price": 123.00, "size": 6 },
+      { "price": 122.50, "size": 8 }
+    ],
+    "asks": [
+      { "price": 125.00, "size": 3 },
+      { "price": 126.00, "size": 5 },
+      { "price": 127.00, "size": 7 }
+    ]
+  },
+  "covers": [
+    {
+      "issue_id": "ASM-300",
+      "image_path": "/sandbox/assets/covers/placeholder/asm300.svg",
+      "confidence": 0.92
+    }
+  ],
+  "annotations": ["Baseline — no signals, low volume"]
+}

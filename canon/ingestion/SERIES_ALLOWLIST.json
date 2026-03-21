@@ -1,0 +1,1098 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-02-26T22:57:30.394Z",
+  "series": [
+    {
+      "slug": "amazing-spider-man",
+      "name": "Amazing Spider-Man",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "avengers",
+      "name": "Avengers",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "captain-america",
+      "name": "Captain America",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "daredevil",
+      "name": "Daredevil",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "deadpool",
+      "name": "Deadpool",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "defenders",
+      "name": "Defenders",
+      "publisher": "Marvel",
+      "priority": 3
+    },
+    {
+      "slug": "doctor-strange",
+      "name": "Doctor Strange",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "edge-of-spider-verse",
+      "name": "Edge of Spider-Verse",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "eternals",
+      "name": "Eternals",
+      "publisher": "Marvel",
+      "priority": 3
+    },
+    {
+      "slug": "excalibur",
+      "name": "Excalibur",
+      "publisher": "Marvel",
+      "priority": 3
+    },
+    {
+      "slug": "fantastic-four",
+      "name": "Fantastic Four",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "gambit",
+      "name": "Gambit",
+      "publisher": "Marvel",
+      "priority": 3
+    },
+    {
+      "slug": "ghost-rider",
+      "name": "Ghost Rider",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "guardians-of-the-galaxy",
+      "name": "Guardians of the Galaxy",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "hulk",
+      "name": "Hulk",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "immortal-hulk",
+      "name": "Immortal Hulk",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "incredible-hulk",
+      "name": "Incredible Hulk",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "invincible-iron-man",
+      "name": "Invincible Iron Man",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "iron-man",
+      "name": "Iron Man",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "journey-into-mystery",
+      "name": "Journey into Mystery",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "moon-knight",
+      "name": "Moon Knight",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "new-mutants",
+      "name": "New Mutants",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "punisher",
+      "name": "Punisher",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "silver-surfer",
+      "name": "Silver Surfer",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "spider-man",
+      "name": "Spider-Man",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "star-wars",
+      "name": "Star Wars",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "tales-of-suspense",
+      "name": "Tales of Suspense",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "tales-to-astonish",
+      "name": "Tales to Astonish",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "thor",
+      "name": "Thor",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "uncanny-x-men",
+      "name": "Uncanny X-Men",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "venom",
+      "name": "Venom",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "wolverine",
+      "name": "Wolverine",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "x-factor",
+      "name": "X-Factor",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "x-force",
+      "name": "X-Force",
+      "publisher": "Marvel",
+      "priority": 2
+    },
+    {
+      "slug": "x-men",
+      "name": "X-Men",
+      "publisher": "Marvel",
+      "priority": 1
+    },
+    {
+      "slug": "action-comics",
+      "name": "Action Comics",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "aquaman",
+      "name": "Aquaman",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "batgirl",
+      "name": "Batgirl",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "batman",
+      "name": "Batman",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "batman-adventures",
+      "name": "Batman Adventures",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "batman-and-robin",
+      "name": "Batman and Robin",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "batman-beyond",
+      "name": "Batman Beyond",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "batman-legends-of-the-dark-knight",
+      "name": "Batman: Legends of the Dark Knight",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "batman-superman-worlds-finest",
+      "name": "Batman/Superman: World's Finest",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "birds-of-prey",
+      "name": "Birds of Prey",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "blue-beetle",
+      "name": "Blue Beetle",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "brave-and-the-bold",
+      "name": "Brave and the Bold",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "catwoman",
+      "name": "Catwoman",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "dc-comics-presents",
+      "name": "DC Comics Presents",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "detective-comics",
+      "name": "Detective Comics",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "doom-patrol",
+      "name": "Doom Patrol",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "flash",
+      "name": "Flash",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "green-arrow",
+      "name": "Green Arrow",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "green-lantern",
+      "name": "Green Lantern",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "green-lantern-corps",
+      "name": "Green Lantern Corps",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "harley-quinn",
+      "name": "Harley Quinn",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "hellblazer",
+      "name": "Hellblazer",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "house-of-mystery",
+      "name": "House of Mystery",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "house-of-secrets",
+      "name": "House of Secrets",
+      "publisher": "DC Comics",
+      "priority": 3
+    },
+    {
+      "slug": "joker",
+      "name": "Joker",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "justice-league",
+      "name": "Justice League",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "nightwing",
+      "name": "Nightwing",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "superman",
+      "name": "Superman",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "swamp-thing",
+      "name": "Swamp Thing",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "teen-titans",
+      "name": "Teen Titans",
+      "publisher": "DC Comics",
+      "priority": 2
+    },
+    {
+      "slug": "wonder-woman",
+      "name": "Wonder Woman",
+      "publisher": "DC Comics",
+      "priority": 1
+    },
+    {
+      "slug": "invincible-image",
+      "name": "Invincible",
+      "publisher": "Image Comics",
+      "priority": 1
+    },
+    {
+      "slug": "saga",
+      "name": "Saga",
+      "publisher": "Image Comics",
+      "priority": 1
+    },
+    {
+      "slug": "savage-dragon",
+      "name": "Savage Dragon",
+      "publisher": "Image Comics",
+      "priority": 2
+    },
+    {
+      "slug": "spawn",
+      "name": "Spawn",
+      "publisher": "Image Comics",
+      "priority": 1
+    },
+    {
+      "slug": "walking-dead",
+      "name": "Walking Dead",
+      "publisher": "Image Comics",
+      "priority": 1
+    },
+    {
+      "slug": "ice-cream-man",
+      "name": "Ice Cream Man",
+      "publisher": "Image Comics",
+      "priority": 2
+    },
+    {
+      "slug": "deadly-class",
+      "name": "Deadly Class",
+      "publisher": "Image Comics",
+      "priority": 3
+    },
+    {
+      "slug": "department-of-truth",
+      "name": "Department of Truth",
+      "publisher": "Image Comics",
+      "priority": 2
+    },
+    {
+      "slug": "conan-the-barbarian",
+      "name": "Conan the Barbarian",
+      "publisher": "Dark Horse",
+      "priority": 2
+    },
+    {
+      "slug": "dark-horse-presents",
+      "name": "Dark Horse Presents",
+      "publisher": "Dark Horse",
+      "priority": 3
+    },
+    {
+      "slug": "hellboy",
+      "name": "Hellboy",
+      "publisher": "Dark Horse",
+      "priority": 1
+    },
+    {
+      "slug": "sin-city",
+      "name": "Sin City",
+      "publisher": "Dark Horse",
+      "priority": 2
+    },
+    {
+      "slug": "alien",
+      "name": "Alien",
+      "publisher": "Dark Horse",
+      "priority": 2
+    },
+    {
+      "slug": "gi-joe",
+      "name": "G.I. Joe",
+      "publisher": "IDW Publishing",
+      "priority": 2
+    },
+    {
+      "slug": "gi-joe-a-real-american-hero",
+      "name": "G.I. Joe: A Real American Hero",
+      "publisher": "IDW Publishing",
+      "priority": 2
+    },
+    {
+      "slug": "teenage-mutant-ninja-turtles",
+      "name": "Teenage Mutant Ninja Turtles",
+      "publisher": "IDW Publishing",
+      "priority": 1
+    },
+    {
+      "slug": "transformers",
+      "name": "Transformers",
+      "publisher": "IDW Publishing",
+      "priority": 1
+    },
+    {
+      "slug": "sonic-the-hedgehog",
+      "name": "Sonic the Hedgehog",
+      "publisher": "IDW Publishing",
+      "priority": 2
+    },
+    {
+      "slug": "house-of-slaughter",
+      "name": "House of Slaughter",
+      "publisher": "Boom! Studios",
+      "priority": 2
+    },
+    {
+      "slug": "grim",
+      "name": "Grim",
+      "publisher": "Boom! Studios",
+      "priority": 2
+    },
+    {
+      "slug": "red-sonja",
+      "name": "Red Sonja",
+      "publisher": "Dynamite Entertainment",
+      "priority": 2
+    },
+    {
+      "slug": "barbarella",
+      "name": "Barbarella",
+      "publisher": "Dynamite Entertainment",
+      "priority": 3
+    },
+    {
+      "slug": "action-comics-annual",
+      "name": "Action Comics Annual",
+      "publisher": "DC",
+      "priority": 4
+    },
+    {
+      "slug": "action-comics-facsimile",
+      "name": "Action Comics Facsimile",
+      "publisher": "DC",
+      "priority": 5
+    },
+    {
+      "slug": "action-comics-presents-doomsday-special",
+      "name": "Action Comics Presents: Doomsday Special",
+      "publisher": "DC",
+      "priority": 6
+    },
+    {
+      "slug": "adventure-time-comics",
+      "name": "Adventure Time Comics",
+      "publisher": "BOOM!",
+      "priority": 7
+    },
+    {
+      "slug": "adventure-comics",
+      "name": "Adventure Comics",
+      "publisher": "DC",
+      "priority": 8
+    },
+    {
+      "slug": "adventures-of-superman",
+      "name": "Adventures of Superman",
+      "publisher": "DC",
+      "priority": 9
+    },
+    {
+      "slug": "amazing-spider-man-annual",
+      "name": "Amazing Spider-Man Annual",
+      "publisher": "Marvel",
+      "priority": 10
+    },
+    {
+      "slug": "amazing-spider-man-gang-war-first-strike",
+      "name": "Amazing Spider-Man Gang War: First Strike",
+      "publisher": "Marvel",
+      "priority": 11
+    },
+    {
+      "slug": "amazing-spider-man-facsimile-edition",
+      "name": "Amazing Spider-Man Facsimile Edition",
+      "publisher": "Marvel",
+      "priority": 12
+    },
+    {
+      "slug": "amazing-spider-man-skating-on-thin-ice",
+      "name": "Amazing Spider-Man: Skating on Thin Ice",
+      "publisher": "Marvel",
+      "priority": 13
+    },
+    {
+      "slug": "amazing-fantasy",
+      "name": "Amazing Fantasy",
+      "publisher": "Marvel",
+      "priority": 14
+    },
+    {
+      "slug": "amazing-adult-fantasy",
+      "name": "Amazing Adult Fantasy",
+      "publisher": "Marvel",
+      "priority": 15
+    },
+    {
+      "slug": "amazing-fantasy-facsimile-edition",
+      "name": "Amazing Fantasy Facsimile Edition",
+      "publisher": "Marvel",
+      "priority": 16
+    },
+    {
+      "slug": "amazing-adventures",
+      "name": "Amazing Adventures",
+      "publisher": "Marvel",
+      "priority": 17
+    },
+    {
+      "slug": "adventures-in-reading",
+      "name": "Adventures in Reading",
+      "publisher": "Marvel",
+      "priority": 18
+    },
+    {
+      "slug": "amazing-adventures-of-duke",
+      "name": "Amazing Adventures of Duke",
+      "publisher": "Marvel",
+      "priority": 19
+    },
+    {
+      "slug": "amazing-spider-man-epic-collection",
+      "name": "Amazing Spider-Man Epic Collection",
+      "publisher": "Marvel",
+      "priority": 20
+    },
+    {
+      "slug": "amazing-mystery-funnies",
+      "name": "Amazing Mystery Funnies",
+      "publisher": "Centaur",
+      "priority": 21
+    },
+    {
+      "slug": "avengers-annual",
+      "name": "Avengers Annual",
+      "publisher": "Marvel",
+      "priority": 22
+    },
+    {
+      "slug": "avengers-twilight",
+      "name": "Avengers: Twilight",
+      "publisher": "Marvel",
+      "priority": 23
+    },
+    {
+      "slug": "aliens-vs-avengers",
+      "name": "Aliens vs. Avengers",
+      "publisher": "Marvel",
+      "priority": 24
+    },
+    {
+      "slug": "all-new-all-different-avengers",
+      "name": "All-New, All-Different Avengers",
+      "publisher": "Marvel",
+      "priority": 25
+    },
+    {
+      "slug": "avengers-forever",
+      "name": "Avengers Forever",
+      "publisher": "Marvel",
+      "priority": 26
+    },
+    {
+      "slug": "avengers-war-across-time",
+      "name": "Avengers: War Across Time",
+      "publisher": "Marvel",
+      "priority": 27
+    },
+    {
+      "slug": "alpha-flight",
+      "name": "Alpha Flight",
+      "publisher": "Marvel",
+      "priority": 28
+    },
+    {
+      "slug": "alias",
+      "name": "Alias",
+      "publisher": "Marvel",
+      "priority": 29
+    },
+    {
+      "slug": "alias-black-white",
+      "name": "Alias: Black & White",
+      "publisher": "Marvel",
+      "priority": 30
+    },
+    {
+      "slug": "angela",
+      "name": "Angela",
+      "publisher": "Marvel",
+      "priority": 31
+    },
+    {
+      "slug": "angela-queen-of-hel",
+      "name": "Angela: Queen of Hel",
+      "publisher": "Marvel",
+      "priority": 32
+    },
+    {
+      "slug": "angela-asgard-s-assassin",
+      "name": "Angela: Asgard's Assassin",
+      "publisher": "Marvel",
+      "priority": 33
+    },
+    {
+      "slug": "angel",
+      "name": "Angel",
+      "publisher": "IDW",
+      "priority": 34
+    },
+    {
+      "slug": "angel-and-the-ape",
+      "name": "Angel and the Ape",
+      "publisher": "DC",
+      "priority": 35
+    },
+    {
+      "slug": "alita-last-order",
+      "name": "Alita: Last Order",
+      "publisher": "Dark Horse",
+      "priority": 36
+    },
+    {
+      "slug": "azrael",
+      "name": "Azrael",
+      "publisher": "DC",
+      "priority": 37
+    },
+    {
+      "slug": "ant-man",
+      "name": "Ant-Man",
+      "publisher": "Marvel",
+      "priority": 38
+    },
+    {
+      "slug": "amazing-spider-man-presents-anti-venom-new-ways-to-live",
+      "name": "Amazing Spider-Man Presents: Anti-Venom - New Ways to Live",
+      "publisher": "Marvel",
+      "priority": 39
+    },
+    {
+      "slug": "ant-man-and-the-wasp",
+      "name": "Ant-Man and the Wasp",
+      "publisher": "Marvel",
+      "priority": 40
+    },
+    {
+      "slug": "ant-man-giant-man",
+      "name": "Ant-Man / Giant-Man",
+      "publisher": "Marvel",
+      "priority": 41
+    },
+    {
+      "slug": "astonishing-ant-man",
+      "name": "Astonishing Ant-Man",
+      "publisher": "Marvel",
+      "priority": 42
+    },
+    {
+      "slug": "aquaman-special",
+      "name": "Aquaman Special",
+      "publisher": "DC",
+      "priority": 43
+    },
+    {
+      "slug": "aquaman-time-and-tide",
+      "name": "Aquaman: Time and Tide",
+      "publisher": "DC",
+      "priority": 44
+    },
+    {
+      "slug": "aquaman-andromeda",
+      "name": "Aquaman: Andromeda",
+      "publisher": "DC",
+      "priority": 45
+    },
+    {
+      "slug": "aquaman-and-the-lost-kingdom-special",
+      "name": "Aquaman and the Lost Kingdom Special",
+      "publisher": "DC",
+      "priority": 46
+    },
+    {
+      "slug": "aquaman-sword-of-atlantis",
+      "name": "Aquaman: Sword of Atlantis",
+      "publisher": "DC",
+      "priority": 47
+    },
+    {
+      "slug": "aquaman-the-flash-voidsong",
+      "name": "Aquaman & The Flash: Voidsong",
+      "publisher": "DC",
+      "priority": 48
+    },
+    {
+      "slug": "all-star-comics",
+      "name": "All-Star Comics",
+      "publisher": "DC",
+      "priority": 49
+    },
+    {
+      "slug": "all-star-batman-robin-the-boy-wonder",
+      "name": "All Star Batman & Robin, the Boy Wonder",
+      "publisher": "DC",
+      "priority": 50
+    },
+    {
+      "slug": "all-star-squadron",
+      "name": "All-Star Squadron",
+      "publisher": "DC",
+      "priority": 51
+    },
+    {
+      "slug": "all-star-superman",
+      "name": "All-Star Superman",
+      "publisher": "DC",
+      "priority": 52
+    },
+    {
+      "slug": "all-star-western",
+      "name": "All Star Western",
+      "publisher": "DC",
+      "priority": 53
+    },
+    {
+      "slug": "atom",
+      "name": "Atom",
+      "publisher": "DC",
+      "priority": 54
+    },
+    {
+      "slug": "arak-son-of-thunder",
+      "name": "Arak / Son of Thunder",
+      "publisher": "DC",
+      "priority": 55
+    },
+    {
+      "slug": "armor-wars",
+      "name": "Armor Wars",
+      "publisher": "Marvel",
+      "priority": 56
+    },
+    {
+      "slug": "arion-lord-of-atlantis",
+      "name": "Arion, Lord of Atlantis",
+      "publisher": "DC",
+      "priority": 57
+    },
+    {
+      "slug": "arion-the-immortal",
+      "name": "Arion the Immortal",
+      "publisher": "DC",
+      "priority": 58
+    },
+    {
+      "slug": "aliens",
+      "name": "Aliens",
+      "publisher": "Dark Horse",
+      "priority": 59
+    },
+    {
+      "slug": "alien-worlds",
+      "name": "Alien Worlds",
+      "publisher": "Dark Horse",
+      "priority": 60
+    },
+    {
+      "slug": "aliens-the-original-years-omnibus",
+      "name": "Aliens: The Original Years Omnibus",
+      "publisher": "Dark Horse",
+      "priority": 61
+    },
+    {
+      "slug": "aliens-vs-predator",
+      "name": "Aliens vs. Predator",
+      "publisher": "Dark Horse",
+      "priority": 62
+    },
+    {
+      "slug": "alien-legion",
+      "name": "Alien Legion",
+      "publisher": "Dark Horse",
+      "priority": 63
+    },
+    {
+      "slug": "aliens-predator-deadliest-of-the-species",
+      "name": "Aliens / Predator: Deadliest of the Species",
+      "publisher": "Dark Horse",
+      "priority": 64
+    },
+    {
+      "slug": "aliens-earth-war",
+      "name": "Aliens: Earth War",
+      "publisher": "Dark Horse",
+      "priority": 65
+    },
+    {
+      "slug": "aliens-colonial-marines",
+      "name": "Aliens: Colonial Marines",
+      "publisher": "Dark Horse",
+      "priority": 66
+    },
+    {
+      "slug": "aliens-music-of-the-spears",
+      "name": "Aliens: Music of the Spears",
+      "publisher": "Dark Horse",
+      "priority": 67
+    },
+    {
+      "slug": "aliens-salvation",
+      "name": "Aliens: Salvation",
+      "publisher": "Dark Horse",
+      "priority": 68
+    },
+    {
+      "slug": "aliens-vs-predator-vs-terminator",
+      "name": "Aliens vs. Predator vs. Terminator",
+      "publisher": "Dark Horse",
+      "priority": 69
+    },
+    {
+      "slug": "aliens-labyrinth",
+      "name": "Aliens: Labyrinth",
+      "publisher": "Dark Horse",
+      "priority": 70
+    },
+    {
+      "slug": "aliens-genocide",
+      "name": "Aliens: Genocide",
+      "publisher": "Dark Horse",
+      "priority": 71
+    },
+    {
+      "slug": "aliens-vampirella",
+      "name": "Aliens / Vampirella",
+      "publisher": "Dark Horse",
+      "priority": 72
+    },
+    {
+      "slug": "aliens-aftermath",
+      "name": "Aliens: Aftermath",
+      "publisher": "Dark Horse",
+      "priority": 73
+    },
+    {
+      "slug": "aliens-vs-predator-war",
+      "name": "Aliens vs. Predator: War",
+      "publisher": "Dark Horse",
+      "priority": 74
+    },
+    {
+      "slug": "aliens-vs-predator-three-world-war",
+      "name": "Aliens vs. Predator: Three World War",
+      "publisher": "Dark Horse",
+      "priority": 75
+    },
+    {
+      "slug": "aliens-what-if",
+      "name": "Aliens: What If",
+      "publisher": "Dark Horse",
+      "priority": 76
+    },
+    {
+      "slug": "aliens-predator-prometheus-avp-the-complete-life-and-death",
+      "name": "Aliens Predator Prometheus AVP: The Complete Life and Death",
+      "publisher": "Dark Horse",
+      "priority": 77
+    },
+    {
+      "slug": "aliens-dust-to-dust",
+      "name": "Aliens: Dust to Dust",
+      "publisher": "Dark Horse",
+      "priority": 78
+    },
+    {
+      "slug": "aliens-rogue",
+      "name": "Aliens: Rogue",
+      "publisher": "Dark Horse",
+      "priority": 79
+    },
+    {
+      "slug": "aliens-newt-s-tale",
+      "name": "Aliens: Newt's Tale",
+      "publisher": "Dark Horse",
+      "priority": 80
+    },
+    {
+      "slug": "aliens-hive",
+      "name": "Aliens: Hive",
+      "publisher": "Dark Horse",
+      "priority": 81
+    },
+    {
+      "slug": "aliens-life-and-death",
+      "name": "Aliens: Life and Death",
+      "publisher": "Dark Horse",
+      "priority": 82
+    },
+    {
+      "slug": "aliens-vs-predator-omnibus",
+      "name": "Aliens vs. Predator Omnibus",
+      "publisher": "Dark Horse",
+      "priority": 83
+    },
+    {
+      "slug": "alf",
+      "name": "Alf",
+      "publisher": "Marvel",
+      "priority": 84
+    },
+    {
+      "slug": "amazing-spider-man-venom-inc-alpha",
+      "name": "Amazing Spider-Man: Venom Inc. Alpha",
+      "publisher": "Marvel",
+      "priority": 85
+    },
+    {
+      "slug": "avengers-assemble-alpha",
+      "name": "Avengers Assemble: Alpha",
+      "publisher": "Marvel",
+      "priority": 86
+    },
+    {
+      "slug": "all-select-comics",
+      "name": "All Select Comics",
+      "publisher": "Marvel",
+      "priority": 87
+    },
+    {
+      "slug": "amazing-high-adventure",
+      "name": "Amazing High Adventure",
+      "publisher": "Marvel",
+      "priority": 88
+    },
+    {
+      "slug": "american-splendor",
+      "name": "American Splendor",
+      "publisher": "Marvel",
+      "priority": 89
+    },
+    {
+      "slug": "american-flagg",
+      "name": "American Flagg",
+      "publisher": "Image",
+      "priority": 90
+    },
+    {
+      "slug": "american-gods",
+      "name": "American Gods",
+      "publisher": "Image",
+      "priority": 91
+    },
+    {
+      "slug": "all-american-comics",
+      "name": "All-American Comics",
+      "publisher": "DC",
+      "priority": 92
+    },
+    {
+      "slug": "all-american-sports",
+      "name": "All-American Sports",
+      "publisher": "Charlton",
+      "priority": 93
+    },
+    {
+      "slug": "american-ronin",
+      "name": "American Ronin",
+      "publisher": "Image",
+      "priority": 94
+    },
+    {
+      "slug": "american-caper",
+      "name": "American Caper",
+      "publisher": "Image",
+      "priority": 95
+    },
+    {
+      "slug": "american-carnage",
+      "name": "American Carnage",
+      "publisher": "Image",
+      "priority": 96
+    },
+    {
+      "slug": "all-american-western",
+      "name": "All-American Western",
+      "publisher": "DC",
+      "priority": 97
+    }
+  ]
+}

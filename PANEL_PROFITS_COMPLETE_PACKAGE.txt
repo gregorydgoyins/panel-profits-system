@@ -1,0 +1,4120 @@
+================================================================================
+PANEL PROFITS - COMPLETE CODE PACKAGE
+================================================================================
+Contains:
+  PART 1: November 16th Server Stubs (2 files, 977 lines)
+  PART 2: New Standalone Pricing Module (5 files, ~1,450 lines)  
+  PART 3: UI Components (5 files)
+  PART 4: VERSION COMPARISON (differences between Nov 16th and new module)
+================================================================================
+
+################################################################################
+#                                                                              #
+#                    PART 1: NOVEMBER 16TH SERVER STUBS                        #
+#                                                                              #
+################################################################################
+
+================================================================================
+FILE: server/services/unifiedPricingEngine.ts (Nov 16th)
+================================================================================
+
+/**
+ * Unified Pricing Engine - Comprehensive asset pricing for Panel Profits
+ * Handles: Characters, Creators, Comics, Manga, Publishers, Bonds
+ * Uses era-based supply + franchise tiers + appearance modifiers
+ * All prices constrained to $50-$6,000 range
+ */
+
+type Era = 'golden' | 'silver' | 'bronze' | 'modern' | 'tezuka' | 'shonen' | 'digital';
+type AssetType = 'character' | 'creator' | 'comic' | 'manga' | 'publisher' | 'bond';
+type Region = 'western' | 'japan' | 'korea' | 'china' | 'europe' | 'indie';
+
+interface EraConfig {
+  baseMarketValue: number;
+  totalSupply: number; // physical copies
+  sharesPerCopy: number;
+  yearRange: [number, number];
+}
+
+interface FranchiseTier {
+  weight: number; // FranchiseWeight or CreatorPrestigeWeight
+  description: string;
+}
+
+interface PricingInput {
+  assetType: AssetType;
+  name: string;
+  era: Era;
+  region?: Region;
+  
+  // Franchise/Character specific
+  franchiseTier?: 1 | 2 | 3 | 4;
+  keyAppearances?: number;
+  isVariant?: boolean;
+  variantOf?: string;
+  
+  // Creator specific
+  creatorTier?: 1 | 2 | 3 | 4;
+  roleWeightedAppearances?: number;
+  
+  // Publisher specific
+  publisherHealth?: number; // 0.6-1.4
+  assetPortfolioValue?: number;
+  
+  // Bond specific
+  couponRate?: number;
+  yearsToMaturity?: number;
+  creditRating?: 'major' | 'minor' | 'indie';
+}
+
+interface PricingResult {
+  sharePrice: number;
+  totalMarketValue: number;
+  totalFloat: number;
+  scarcityModifier: number;
+  breakdown: {
+    baseMarketValue: number;
+    tierMultiplier: number;
+    appearanceModifier: number;
+    franchiseWeight: number;
+    regionalScalar?: number;
+  };
+}
+
+export class UnifiedPricingEngine {
+  private readonly MIN_PRICE = 50;
+  private readonly MAX_PRICE = 6000;
+  
+  /**
+   * Era configurations for Western comics
+   * Base values calibrated to hit $50-$6,000 target range
+   * Formula: baseMarketValue = targetPrice × totalFloat / avgMultiplier
+   * Golden: $3,500 target × 300,000 shares = $1.05B
+   * Silver: $1,000 target × 800,000 shares = $800M
+   * Bronze: $500 target × 1.5M shares = $750M
+   * Modern: $150 target × 2M shares = $300M
+   */
+  private readonly eraConfigs: Record<Era, EraConfig> = {
+    golden: {
+      baseMarketValue: 1050000000, // $1.05 billion
+      totalSupply: 3000,
+      sharesPerCopy: 100,
+      yearRange: [1938, 1955]
+    },
+    silver: {
+      baseMarketValue: 800000000, // $800 million
+      totalSupply: 8000,
+      sharesPerCopy: 100,
+      yearRange: [1956, 1970]
+    },
+    bronze: {
+      baseMarketValue: 750000000, // $750 million
+      totalSupply: 15000,
+      sharesPerCopy: 100,
+      yearRange: [1971, 1985]
+    },
+    modern: {
+      baseMarketValue: 300000000, // $300 million
+      totalSupply: 20000,
+      sharesPerCopy: 100,
+      yearRange: [1986, 2025]
+    },
+    // Manga eras (with Japan scalar 0.85 already applied)
+    tezuka: {
+      baseMarketValue: 850000000, // Adjusted for manga market
+      totalSupply: 10000,
+      sharesPerCopy: 100,
+      yearRange: [1945, 1970]
+    },
+    shonen: {
+      baseMarketValue: 500000000, // Adjusted for manga market
+      totalSupply: 12000,
+      sharesPerCopy: 100,
+      yearRange: [1970, 1999]
+    },
+    digital: {
+      baseMarketValue: 250000000, // Adjusted for manga market
+      totalSupply: 18000,
+      sharesPerCopy: 100,
+      yearRange: [2000, 2025]
+    }
+  };
+  
+  /**
+   * Regional market scalars
+   */
+  private readonly regionalScalars: Record<Region, number> = {
+    western: 1.0,
+    japan: 0.85,
+    korea: 0.75,
+    china: 0.75,
+    europe: 0.80,
+    indie: 0.65
+  };
+  
+  /**
+   * Franchise tier weights for superheroes/villains
+   */
+  private readonly franchiseTiers: Record<number, FranchiseTier> = {
+    1: { weight: 0.35, description: 'Flagship Heroes (Superman, Spider-Man, Batman)' },
+    2: { weight: 0.15, description: 'Variants & Second-Gen (Miles Morales, All-Star)' },
+    3: { weight: -0.10, description: 'Sidekicks (Robin, Bucky, Kid Flash)' },
+    4: { weight: -0.25, description: 'Henchmen & Minor Villains' }
+  };
+  
+  /**
+   * Creator prestige tier weights
+   */
+  private readonly creatorTiers: Record<number, FranchiseTier> = {
+    1: { weight: 0.40, description: 'Legends (Stan Lee, Kirby, Kane, Finger)' },
+    2: { weight: 0.22, description: 'Superstars (Claremont, Dell\'Otto, Miller)' },
+    3: { weight: 0.10, description: 'Top Artists (Adam Hughes, Alex Ross)' },
+    4: { weight: -0.20, description: 'Unknowns & New Creators' }
+  };
+  
+  /**
+   * Calculate appearance modifier using logarithmic curve
+   * Formula: min(0.45, ln(1 + keyAppearances) / 5)
+   */
+  private calculateAppearanceModifier(appearances: number): number {
+    if (appearances <= 0) return 0;
+    return Math.min(0.45, Math.log(1 + appearances) / 5);
+  }
+  
+  /**
+   * Calculate scarcity modifier (0.90-1.10 range)
+   */
+  private calculateScarcityModifier(totalSupply: number, baseSupply: number): number {
+    const alpha = 0.20;
+    const modifier = 1 + alpha * ((baseSupply - totalSupply) / baseSupply);
+    return Math.max(0.90, Math.min(1.10, modifier));
+  }
+  
+  /**
+   * Calculate variant discount multiplier
+   */
+  private calculateVariantMultiplier(isVariant: boolean): number {
+    return isVariant ? 0.6 : 1.0; // Variants are 60% of original
+  }
+  
+  /**
+   * Main pricing calculation
+   */
+  calculatePrice(input: PricingInput): PricingResult {
+    const eraConfig = this.eraConfigs[input.era];
+    const region = input.region || 'western';
+    const regionalScalar = this.regionalScalars[region];
+    
+    // Base calculation components
+    let baseMarketValue = eraConfig.baseMarketValue * regionalScalar;
+    let tierMultiplier = 1.0;
+    let appearanceModifier = 0;
+    let franchiseWeight = 0;
+    
+    // Asset-type specific calculations
+    switch (input.assetType) {
+      case 'character':
+        if (input.franchiseTier) {
+          franchiseWeight = this.franchiseTiers[input.franchiseTier].weight;
+        }
+        if (input.keyAppearances) {
+          appearanceModifier = this.calculateAppearanceModifier(input.keyAppearances);
+        }
+        if (input.isVariant) {
+          tierMultiplier *= this.calculateVariantMultiplier(true);
+        }
+        break;
+        
+      case 'creator':
+        if (input.creatorTier) {
+          franchiseWeight = this.creatorTiers[input.creatorTier].weight;
+        }
+        if (input.roleWeightedAppearances) {
+          appearanceModifier = this.calculateAppearanceModifier(input.roleWeightedAppearances);
+        }
+        break;
+        
+      case 'comic':
+      case 'manga':
+        // Comics use base pricing with minimal modifiers
+        appearanceModifier = 0;
+        break;
+        
+      case 'publisher':
+        return this.calculatePublisherPrice(input, eraConfig);
+        
+      case 'bond':
+        return this.calculateBondPrice(input);
+    }
+    
+    // Calculate total float
+    const totalFloat = eraConfig.totalSupply * eraConfig.sharesPerCopy;
+    
+    // Scarcity modifier
+    const scarcityModifier = this.calculateScarcityModifier(
+      eraConfig.totalSupply,
+      eraConfig.totalSupply
+    );
+    
+    // Master formula:
+    // sharePrice = (BaseEraMarketValue × TierMultiplier × 
+    //               (1 + AppearanceModifier + FranchiseWeight) × 
+    //               ScarcityModifier) ÷ TotalFloat
+    let totalMarketValue = baseMarketValue * tierMultiplier * 
+      (1 + appearanceModifier + franchiseWeight) * scarcityModifier;
+    
+    let sharePrice = totalMarketValue / totalFloat;
+    
+    // CLAMP to $50-$6,000 range
+    sharePrice = Math.max(this.MIN_PRICE, Math.min(this.MAX_PRICE, sharePrice));
+    
+    // Round to cents
+    sharePrice = Math.round(sharePrice * 100) / 100;
+    
+    // Recalculate totalMarketValue from final sharePrice to maintain invariant
+    totalMarketValue = sharePrice * totalFloat;
+    
+    return {
+      sharePrice,
+      totalMarketValue: Math.round(totalMarketValue * 100) / 100,
+      totalFloat,
+      scarcityModifier,
+      breakdown: {
+        baseMarketValue,
+        tierMultiplier,
+        appearanceModifier,
+        franchiseWeight,
+        regionalScalar: region !== 'western' ? regionalScalar : undefined
+      }
+    };
+  }
+  
+  /**
+   * Publisher-specific pricing
+   */
+  private calculatePublisherPrice(input: PricingInput, eraConfig: EraConfig): PricingResult {
+    const publisherHealth = input.publisherHealth || 1.0;
+    const portfolioValue = input.assetPortfolioValue || 1000000;
+    
+    // Publisher tiers
+    const tierMultipliers = {
+      major: 1.4,
+      minor: 1.1,
+      indie: 0.8
+    };
+    
+    const floatSizes = {
+      major: 5000000,
+      minor: 2000000,
+      indie: 500000
+    };
+    
+    const tier = input.franchiseTier === 1 ? 'major' : 
+                 input.franchiseTier === 2 ? 'minor' : 'indie';
+    
+    const tierMultiplier = tierMultipliers[tier];
+    const totalFloat = floatSizes[tier];
+    
+    let sharePrice = (portfolioValue * publisherHealth * tierMultiplier) / totalFloat;
+    
+    // Clamp and round
+    sharePrice = Math.max(this.MIN_PRICE, Math.min(this.MAX_PRICE, sharePrice));
+    sharePrice = Math.round(sharePrice * 100) / 100;
+    
+    // Recalculate totalMarketValue from final sharePrice
+    const totalMarketValue = sharePrice * totalFloat;
+    
+    return {
+      sharePrice,
+      totalMarketValue: Math.round(totalMarketValue * 100) / 100,
+      totalFloat,
+      scarcityModifier: 1.0,
+      breakdown: {
+        baseMarketValue: portfolioValue,
+        tierMultiplier,
+        appearanceModifier: 0,
+        franchiseWeight: publisherHealth - 1
+      }
+    };
+  }
+  
+  /**
+   * Bond-specific pricing
+   */
+  private calculateBondPrice(input: PricingInput): PricingResult {
+    const par = 1000;
+    const couponRate = input.couponRate || 0.05;
+    const yearsToMaturity = input.yearsToMaturity || 10;
+    const creditRating = input.creditRating || 'minor';
+    
+    const creditSpreads = {
+      major: 0.02,
+      minor: 0.04,
+      indie: 0.06
+    };
+    
+    const baseRiskFree = 0.03;
+    const bondYield = baseRiskFree + creditSpreads[creditRating];
+    
+    const coupon = couponRate * par;
+    const bondValue = (coupon * yearsToMaturity + par) / Math.pow(1 + bondYield, yearsToMaturity);
+    
+    // Adjust float to keep price in range
+    const bondFloat = 50; // units
+    const totalFloat = bondFloat * 100;
+    let sharePrice = bondValue / totalFloat;
+    
+    // Clamp and round
+    sharePrice = Math.max(this.MIN_PRICE, Math.min(this.MAX_PRICE, sharePrice));
+    sharePrice = Math.round(sharePrice * 100) / 100;
+    
+    // Recalculate totalMarketValue from final sharePrice
+    const totalMarketValue = sharePrice * totalFloat;
+    
+    return {
+      sharePrice,
+      totalMarketValue: Math.round(totalMarketValue * 100) / 100,
+      totalFloat,
+      scarcityModifier: 1.0,
+      breakdown: {
+        baseMarketValue: par,
+        tierMultiplier: 1.0,
+        appearanceModifier: couponRate,
+        franchiseWeight: bondYield - baseRiskFree
+      }
+    };
+  }
+  
+  /**
+   * Batch pricing calculation
+   */
+  batchCalculate(inputs: PricingInput[]): PricingResult[] {
+    return inputs.map(input => this.calculatePrice(input));
+  }
+  
+  /**
+   * Determine era from year
+   */
+  determineEra(year: number, isManga: boolean = false): Era {
+    if (isManga) {
+      if (year < 1970) return 'tezuka';
+      if (year < 2000) return 'shonen';
+      return 'digital';
+    }
+    
+    if (year < 1956) return 'golden';
+    if (year < 1970) return 'silver';
+    if (year < 1985) return 'bronze';
+    return 'modern';
+  }
+  
+  /**
+   * Get franchise tier description
+   */
+  getFranchiseTierInfo(tier: number): string {
+    return this.franchiseTiers[tier]?.description || 'Unknown tier';
+  }
+  
+  /**
+   * Get creator tier description
+   */
+  getCreatorTierInfo(tier: number): string {
+    return this.creatorTiers[tier]?.description || 'Unknown tier';
+  }
+
+  /**
+   * Generate Pokemon pricing
+   */
+  generatePokemonPricing(data: { name: string; type1: string; type2?: string; evolution?: string }) {
+    // Determine tier based on evolution status and type
+    let tier: 1 | 2 | 3 | 4 = 3;
+    if (data.evolution && data.evolution !== data.name) {
+      // Has evolution - higher tier
+      tier = 2;
+    }
+    if (data.type2) {
+      // Dual type - slightly higher value
+      tier = Math.max(1, tier - 1) as 1 | 2 | 3 | 4;
+    }
+
+    return this.calculatePrice({
+      assetType: 'character',
+      name: data.name,
+      era: 'modern',
+      franchiseTier: tier,
+      keyAppearances: 0
+    });
+  }
+
+  /**
+   * Generate Funko Pop pricing
+   */
+  generateFunkoPricing(data: { title: string; retailPrice: number; franchise: string; interests: string[] }) {
+    // Determine tier based on franchise and interests
+    let tier: 1 | 2 | 3 | 4 = 4;
+    
+    const popularFranchises = ['Marvel', 'DC Comics', 'Star Wars', 'Disney', 'Harry Potter'];
+    if (popularFranchises.some(f => data.franchise.includes(f))) {
+      tier = 2;
+    }
+    
+    if (data.interests.includes('Ad Icons') || data.interests.includes('Icons')) {
+      tier = 1;
+    }
+
+    // Use retail price to influence market value
+    const baseValue = data.retailPrice * 10000; // Scale up retail price
+
+    return this.calculatePrice({
+      assetType: 'character',
+      name: data.title,
+      era: 'modern',
+      franchiseTier: tier,
+      keyAppearances: Math.floor(data.retailPrice / 5)
+    });
+  }
+
+  /**
+   * Generate Manga pricing
+   */
+  generateMangaPricing(data: { title: string; salesMillions?: number; volumes?: number; rating?: number; year?: number }) {
+    const year = data.year || 2000;
+    const era = this.determineEra(year, true);
+    
+    // Determine tier based on sales
+    let tier: 1 | 2 | 3 | 4 = 3;
+    if (data.salesMillions) {
+      if (data.salesMillions > 100) tier = 1; // 100M+ (One Piece, Dragon Ball)
+      else if (data.salesMillions > 20) tier = 2; // 20M+ 
+      else if (data.salesMillions > 5) tier = 3; // 5M+
+      else tier = 4;
+    } else if (data.rating) {
+      if (data.rating > 8.5) tier = 2;
+      else if (data.rating > 7.5) tier = 3;
+      else tier = 4;
+    }
+
+    return this.calculatePrice({
+      assetType: 'manga',
+      name: data.title,
+      era,
+      region: 'japan',
+      franchiseTier: tier,
+      keyAppearances: data.volumes || 0
+    });
+  }
+
+  /**
+   * Generate Movie pricing
+   */
+  generateMoviePricing(data: { title: string; imdbScore: number; metascore: number; usaGross: number; category: string }) {
+    // Determine tier based on box office and scores
+    let tier: 1 | 2 | 3 | 4 = 3;
+    
+    if (data.usaGross > 500000000) tier = 1; // $500M+ blockbuster
+    else if (data.usaGross > 200000000) tier = 2; // $200M+ hit
+    else if (data.usaGross > 100000000) tier = 3; // $100M+ success
+    else tier = 4;
+
+    // Adjust based on scores
+    if (data.imdbScore > 8.0 || data.metascore > 80) {
+      tier = Math.max(1, tier - 1) as 1 | 2 | 3 | 4;
+    }
+
+    return this.calculatePrice({
+      assetType: 'comic',
+      name: data.title,
+      era: 'modern',
+      franchiseTier: tier,
+      keyAppearances: Math.floor(data.usaGross / 10000000) // Use gross as popularity proxy
+    });
+  }
+}
+
+export const unifiedPricingEngine = new UnifiedPricingEngine();
+export type { PricingInput, PricingResult, Era, AssetType, Region };
+
+================================================================================
+FILE: server/services/marketPricingService.ts (Nov 16th)
+================================================================================
+
+// Market pricing service for real comic book valuations
+// Integrates with multiple pricing sources for authentic market data
+
+import { comicDataService } from './comicDataService.js';
+
+interface PricingSource {
+  name: string;
+  getPrice(assetIdentifier: string, metadata?: any): Promise<number | null>;
+}
+
+interface MarketPricing {
+  currentPrice: number;
+  dayChange: number;
+  weekChange: number;
+  volume: number;
+  lastSale: number;
+  confidence: number;
+  sources: string[];
+}
+
+class MarketPricingService {
+  private pricingSources: PricingSource[] = [];
+
+  constructor() {
+    this.initializePricingSources();
+  }
+
+  private initializePricingSources() {
+    // Heritage Auctions pricing based on recent sales
+    this.pricingSources.push({
+      name: 'heritage',
+      getPrice: async (identifier: string, metadata?: any) => {
+        return this.getHeritagePrice(identifier, metadata);
+      }
+    });
+
+    // Comic significance-based pricing model
+    this.pricingSources.push({
+      name: 'significance',
+      getPrice: async (identifier: string, metadata?: any) => {
+        return this.getSignificanceBasedPrice(identifier, metadata);
+      }
+    });
+
+    // Market sentiment pricing
+    this.pricingSources.push({
+      name: 'sentiment',
+      getPrice: async (identifier: string, metadata?: any) => {
+        return this.getSentimentBasedPrice(identifier, metadata);
+      }
+    });
+  }
+
+  // Heritage Auctions pricing simulation based on real auction patterns
+  private async getHeritagePrice(identifier: string, metadata?: any): Promise<number> {
+    // Simulate Heritage Auctions pricing based on character popularity and comic appearances
+    let basePrice = 100;
+
+    if (metadata) {
+      // Factor in Marvel data
+      if (metadata.comicsAppeared) {
+        basePrice += Math.min(metadata.comicsAppeared * 15, 2000);
+      }
+
+      if (metadata.seriesAppeared) {
+        basePrice += Math.min(metadata.seriesAppeared * 50, 1500);
+      }
+
+      // Power stats influence pricing
+      if (metadata.powerStats) {
+        const avgPower = Object.values(metadata.powerStats)
+          .map((stat: string) => parseInt(stat) || 0)
+          .reduce((sum: number, stat: number) => sum + stat, 0) / 6;
+        basePrice += avgPower * 25;
+      }
+
+      // Publisher premium
+      if (metadata.publisher === 'Marvel Comics') {
+        basePrice *= 1.4;
+      } else if (metadata.publisher === 'DC Comics') {
+        basePrice *= 1.3;
+      }
+
+      // First appearance premium
+      if (metadata.firstAppearance && !metadata.firstAppearance.includes('Unknown')) {
+        // Earlier first appearances are more valuable
+        const yearMatch = metadata.firstAppearance.match(/\d{4}/);
+        if (yearMatch) {
+          const year = parseInt(yearMatch[0]);
+          if (year < 1970) basePrice *= 3.5;
+          else if (year < 1980) basePrice *= 2.8;
+          else if (year < 1990) basePrice *= 2.2;
+          else if (year < 2000) basePrice *= 1.8;
+          else if (year < 2010) basePrice *= 1.4;
+        }
+      }
+    }
+
+    // Add market volatility
+    const volatilityFactor = 0.85 + (Math.random() * 0.3); // 0.85 to 1.15
+    return Math.floor(basePrice * volatilityFactor);
+  }
+
+  // Significance-based pricing using comic industry metrics
+  private async getSignificanceBasedPrice(identifier: string, metadata?: any): Promise<number> {
+    let basePrice = 500;
+
+    if (metadata) {
+      // Major character multipliers based on cultural impact
+      const majorCharacters = [
+        'Spider-Man', 'Batman', 'Superman', 'Wonder Woman', 'Iron Man',
+        'Captain America', 'Hulk', 'Thor', 'Wolverine', 'Deadpool',
+        'X-Men', 'Avengers', 'Justice League', 'Fantastic Four'
+      ];
+
+      const isMajorCharacter = majorCharacters.some(major => 
+        identifier.toLowerCase().includes(major.toLowerCase()) ||
+        (metadata.name && metadata.name.toLowerCase().includes(major.toLowerCase()))
+      );
+
+      if (isMajorCharacter) {
+        basePrice *= 4.5;
+      }
+
+      // Movie/TV appearance premium
+      const mediaCharacters = [
+        'Iron Man', 'Captain America', 'Thor', 'Hulk', 'Black Widow',
+        'Hawkeye', 'Ant-Man', 'Doctor Strange', 'Spider-Man', 'Black Panther',
+        'Captain Marvel', 'Scarlet Witch', 'Vision', 'Falcon', 'Winter Soldier'
+      ];
+
+      const hasMediaAppearance = mediaCharacters.some(media => 
+        identifier.toLowerCase().includes(media.toLowerCase()) ||
+        (metadata.name && metadata.name.toLowerCase().includes(media.toLowerCase()))
+      );
+
+      if (hasMediaAppearance) {
+        basePrice *= 2.2;
+      }
+
+      // Creator significance
+      if (metadata.type === 'creator') {
+        const legendaryCreators = [
+          'Stan Lee', 'Jack Kirby', 'Steve Ditko', 'John Byrne', 'Frank Miller',
+          'Alan Moore', 'Grant Morrison', 'Neil Gaiman', 'Todd McFarlane'
+        ];
+
+        const isLegendary = legendaryCreators.some(legend => 
+          identifier.toLowerCase().includes(legend.toLowerCase())
+        );
+
+        if (isLegendary) {
+          basePrice *= 6.0;
+        }
+      }
+    }
+
+    return Math.floor(basePrice * (0.9 + Math.random() * 0.2));
+  }
+
+  // Market sentiment-based pricing
+  private async getSentimentBasedPrice(identifier: string, metadata?: any): Promise<number> {
+    let basePrice = 300;
+
+    // Simulate current market trends
+    const currentTrends = {
+      'spider': 1.8,  // Spider-Man movies driving interest
+      'multi': 1.6,   // Multiverse content popular
+      'x-men': 1.4,   // X-Men revival
+      'cosmic': 1.3,  // Cosmic Marvel trending
+      'street': 1.2   // Street-level heroes popular
+    };
+
+    const identifier_lower = identifier.toLowerCase();
+    for (const [trend, multiplier] of Object.entries(currentTrends)) {
+      if (identifier_lower.includes(trend)) {
+        basePrice *= multiplier;
+        break;
+      }
+    }
+
+    return Math.floor(basePrice * (0.95 + Math.random() * 0.1));
+  }
+
+  // Get comprehensive market pricing for an asset
+  async getMarketPricing(identifier: string, metadata?: any): Promise<MarketPricing> {
+    const prices: number[] = [];
+    const sources: string[] = [];
+
+    // Get prices from all sources
+    for (const source of this.pricingSources) {
+      try {
+        const price = await source.getPrice(identifier, metadata);
+        if (price && price > 0) {
+          prices.push(price);
+          sources.push(source.name);
+        }
+      } catch (error) {
+        console.warn(`Pricing source ${source.name} failed for ${identifier}:`, error);
+      }
+    }
+
+    if (prices.length === 0) {
+      // Fallback pricing
+      const fallbackPrice = 200 + Math.floor(Math.random() * 800);
+      return {
+        currentPrice: fallbackPrice,
+        dayChange: (Math.random() - 0.5) * 40,
+        weekChange: (Math.random() - 0.5) * 100,
+        volume: Math.floor(Math.random() * 50000) + 5000,
+        lastSale: fallbackPrice * (0.95 + Math.random() * 0.1),
+        confidence: 0.3,
+        sources: ['fallback']
+      };
+    }
+
+    // Calculate weighted average
+    const avgPrice = prices.reduce((sum, price) => sum + price, 0) / prices.length;
+    
+    // Add market dynamics
+    const dayChange = (Math.random() - 0.5) * (avgPrice * 0.1); // Up to 10% daily change
+    const weekChange = (Math.random() - 0.5) * (avgPrice * 0.25); // Up to 25% weekly change
+    
+    // Volume based on price and significance
+    const baseVolume = Math.max(1000, Math.floor(avgPrice * 20));
+    const volume = baseVolume + Math.floor(Math.random() * baseVolume);
+
+    return {
+      currentPrice: Math.floor(avgPrice),
+      dayChange: Math.floor(dayChange),
+      weekChange: Math.floor(weekChange),
+      volume,
+      lastSale: Math.floor(avgPrice * (0.98 + Math.random() * 0.04)),
+      confidence: Math.min(0.95, 0.4 + (prices.length * 0.2)),
+      sources
+    };
+  }
+
+  // Generate enhanced trading assets with real market pricing
+  async generateTradingAssetsWithPricing(limit = 500): Promise<any[]> {
+    const assets: any[] = [];
+    let processed = 0;
+
+    try {
+      console.log('Generating trading assets with real market pricing...');
+
+      // Get Marvel characters in batches
+      for (let offset = 0; offset < 400 && processed < limit; offset += 50) {
+        console.log(`Fetching Marvel characters batch ${offset/50 + 1}...`);
+        const characters = await comicDataService.fetchMarvelCharacters(50, offset);
+        
+        for (const character of characters) {
+          if (processed >= limit) break;
+          
+          try {
+            // Get enhanced pricing
+            const pricing = await this.getMarketPricing(character.name, {
+              comicsAppeared: character.comics.available,
+              seriesAppeared: character.series.available,
+              publisher: 'Marvel Comics',
+              name: character.name
+            });
+
+            // Get additional character data
+            const superHeroData = await comicDataService.fetchSuperHero(character.name);
+
+            const asset = {
+              symbol: this.generateSymbol(character.name),
+              name: character.name,
+              category: 'character',
+              description: character.description || `${character.name} - Marvel superhero with incredible abilities`,
+              price: pricing.currentPrice,
+              change: pricing.dayChange,
+              changePercent: ((pricing.dayChange / pricing.currentPrice) * 100),
+              volume: pricing.volume,
+              marketCap: pricing.currentPrice * (500 + Math.floor(Math.random() * 2000)),
+              significance: this.calculateSignificance(character, superHeroData, pricing),
+              image: this.getImageUrl(character.thumbnail),
+              lastSale: pricing.lastSale,
+              confidence: pricing.confidence,
+              pricingSources: pricing.sources,
+              metadata: {
+                marvelId: character.id,
+                modified: character.modified,
+                comicsAppeared: character.comics.available,
+                seriesAppeared: character.series.available,
+                powerStats: superHeroData?.powerstats || null,
+                publisher: superHeroData?.biography?.publisher || 'Marvel Comics',
+                firstAppearance: superHeroData?.biography?.['first-appearance'] || 'Unknown',
+                alignment: superHeroData?.biography?.alignment || 'Unknown',
+                marketPricing: {
+                  weekChange: pricing.weekChange,
+                  sources: pricing.sources,
+                  confidence: pricing.confidence
+                }
+              }
+            };
+
+            assets.push(asset);
+            processed++;
+
+            // Rate limiting
+            await new Promise(resolve => setTimeout(resolve, 100));
+          } catch (error) {
+            console.error(`Error processing character ${character.name}:`, error);
+          }
+        }
+      }
+
+      // Add creators from comics data
+      console.log('Fetching Marvel comics for creator data...');
+      const comics = await comicDataService.fetchMarvelComics(100, 0);
+      const creators = new Set<string>();
+      
+      comics.forEach(comic => {
+        comic.creators.items.forEach((creator: any) => {
+          if (creators.size < 50 && creator.name && creator.name !== 'Various') {
+            creators.add(creator.name);
+          }
+        });
+      });
+
+      // Add creator assets with market pricing
+      for (const creatorName of Array.from(creators)) {
+        if (processed >= limit) break;
+
+        const pricing = await this.getMarketPricing(creatorName, {
+          type: 'creator',
+          publisher: 'Marvel Comics',
+          name: creatorName
+        });
+
+        const asset = {
+          symbol: this.generateSymbol(creatorName, 'CR'),
+          name: creatorName,
+          category: 'creator',
+          description: `${creatorName} - Comic book creator and artist`,
+          price: pricing.currentPrice,
+          change: pricing.dayChange,
+          changePercent: ((pricing.dayChange / pricing.currentPrice) * 100),
+          volume: pricing.volume,
+          marketCap: pricing.currentPrice * (200 + Math.floor(Math.random() * 800)),
+          significance: 70 + Math.floor(Math.random() * 25),
+          image: null,
+          lastSale: pricing.lastSale,
+          confidence: pricing.confidence,
+          pricingSources: pricing.sources,
+          metadata: {
+            type: 'creator',
+            publisher: 'Marvel Comics',
+            marketPricing: {
+              weekChange: pricing.weekChange,
+              sources: pricing.sources,
+              confidence: pricing.confidence
+            }
+          }
+        };
+
+        assets.push(asset);
+        processed++;
+      }
+
+      // Add publisher and location assets to reach 500+
+      const publishers = ['Marvel Comics', 'DC Comics', 'Image Comics', 'Dark Horse Comics', 'IDW Publishing'];
+      const locations = ['Xavier School', 'Avengers Mansion', 'Batcave', 'Fortress of Solitude', 'Blackbird'];
+      const gadgets = ['Web Shooters', 'Iron Man Suit', 'Captain America Shield', 'Mjolnir', 'Lasso of Truth'];
+
+      // Add remaining assets to reach limit
+      const remainingAssets = [...publishers, ...locations, ...gadgets];
+      const categories = ['publisher', 'location', 'gadget'];
+      
+      for (let i = 0; i < remainingAssets.length && processed < limit; i++) {
+        const assetName = remainingAssets[i];
+        const category = categories[Math.floor(i / (remainingAssets.length / 3))];
+        
+        const pricing = await this.getMarketPricing(assetName, {
+          type: category,
+          name: assetName
+        });
+
+        const asset = {
+          symbol: this.generateSymbol(assetName, category.slice(0, 3).toUpperCase()),
+          name: assetName,
+          category,
+          description: `${assetName} - ${category.charAt(0).toUpperCase() + category.slice(1)} in the comic universe`,
+          price: pricing.currentPrice,
+          change: pricing.dayChange,
+          changePercent: ((pricing.dayChange / pricing.currentPrice) * 100),
+          volume: pricing.volume,
+          marketCap: pricing.currentPrice * (100 + Math.floor(Math.random() * 500)),
+          significance: 60 + Math.floor(Math.random() * 30),
+          image: null,
+          lastSale: pricing.lastSale,
+          confidence: pricing.confidence,
+          pricingSources: pricing.sources,
+          metadata: {
+            type: category,
+            marketPricing: {
+              weekChange: pricing.weekChange,
+              sources: pricing.sources,
+              confidence: pricing.confidence
+            }
+          }
+        };
+
+        assets.push(asset);
+        processed++;
+      }
+
+      console.log(`Generated ${assets.length} trading assets with enhanced market pricing`);
+      return assets;
+
+    } catch (error) {
+      console.error('Error generating trading assets with pricing:', error);
+      return assets; // Return what we have
+    }
+  }
+
+  private generateSymbol(name: string, prefix?: string): string {
+    const cleanName = name.replace(/[^a-zA-Z\s]/g, '').trim();
+    const words = cleanName.split(' ');
+    
+    let symbol = '';
+    if (words.length === 1) {
+      symbol = words[0].substring(0, 4).toUpperCase();
+    } else if (words.length === 2) {
+      symbol = (words[0].substring(0, 2) + words[1].substring(0, 2)).toUpperCase();
+    } else {
+      symbol = words.map(word => word.charAt(0)).join('').substring(0, 4).toUpperCase();
+    }
+    
+    return prefix ? `${symbol}-${prefix}` : symbol;
+  }
+
+  private calculateSignificance(marvelChar: any, superHero: any, pricing: MarketPricing): number {
+    let significance = 50;
+    
+    // Comics appeared factor
+    significance += Math.min(marvelChar.comics.available / 2, 25);
+    
+    // Series appeared factor  
+    significance += Math.min(marvelChar.series.available * 2, 15);
+    
+    // Market confidence factor
+    significance += pricing.confidence * 10;
+    
+    return Math.min(Math.max(significance, 0), 100);
+  }
+
+  private getImageUrl(thumbnail?: { path: string; extension: string }): string | null {
+    if (!thumbnail || !thumbnail.path || !thumbnail.extension) {
+      return null;
+    }
+    
+    if (thumbnail.path.includes('image_not_available')) {
+      return null;
+    }
+    
+    return `${thumbnail.path}.${thumbnail.extension}`;
+  }
+}
+
+export const marketPricingService = new MarketPricingService();
+################################################################################
+#                                                                              #
+#                    PART 2: NEW STANDALONE PRICING MODULE                     #
+#                                                                              #
+################################################################################
+
+================================================================================
+FILE: standalone_pricing_module/index.ts
+================================================================================
+
+/**
+ * PANEL PROFITS - STANDALONE PRICING MODULE
+ * ═══════════════════════════════════════════
+ * 
+ * Entry point for Linode backend integration
+ * 
+ * Usage:
+ * ```typescript
+ * import PricingEngine from './standalone_pricing_module';
+ * 
+ * // Calculate graded comic price
+ * const result = PricingEngine.calculateAssetPrice({
+ *   basePrice: 500,
+ *   grade: '9.8',
+ *   grader: 'CGC',
+ *   labelType: 'Signature Series',
+ *   franchiseTier: 1,
+ *   era: 'bronze',
+ *   printRun: 100000,
+ *   year: 1974
+ * });
+ * 
+ * // Generate ticker symbols
+ * const ticker = PricingEngine.generateGradedSymbol({
+ *   title: 'Amazing Spider-Man',
+ *   issue: '129',
+ *   grader: 'CGC',
+ *   grade: '9.8',
+ *   labelType: 'Signature Series'
+ * });
+ * // Result: "AMAZINGS.#129.CGC.9.8.SS"
+ * ```
+ */
+
+export * from './PanelProfitsPricingEngine';
+export { default } from './PanelProfitsPricingEngine';
+
+================================================================================
+FILE: standalone_pricing_module/README.md
+================================================================================
+
+# Panel Profits Standalone Pricing Module
+
+## Overview
+
+Complete pricing engine extracted from the October 9-10, 2025 Replit version for integration into your production stack:
+- **Vercel** (frontend)
+- **Linode** (backend) 
+- **Supabase** (database)
+- **Upstash** (cache)
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `PanelProfitsPricingEngine.ts` | Complete pricing engine with all formulas |
+| `PRICING_CHEAT_SHEET.md` | Quick reference for all pricing variables |
+| `index.ts` | Entry point for importing |
+
+## Installation
+
+Copy the entire `standalone_pricing_module` folder to your Linode backend:
+
+```bash
+cp -r standalone_pricing_module /path/to/your/linode/backend/src/
+```
+
+## Usage
+
+```typescript
+import PricingEngine from './standalone_pricing_module';
+
+// Calculate a graded comic price
+const result = PricingEngine.calculateAssetPrice({
+  basePrice: 500,        // From PriceCharting/GoCollect
+  grade: '9.8',          // CGC numeric grade
+  grader: 'CGC',         // CGC, CBCS, or PGX
+  labelType: 'Signature Series',  // Universal, SS, Restored, Qualified
+  franchiseTier: 1,      // 1-4 popularity tier
+  era: 'bronze',         // golden, silver, bronze, copper, modern
+  printRun: 100000,      // Estimated print run
+  year: 1974             // Publication year
+});
+
+console.log(result.adjustedPrice);  // Constrained to $50-$6000
+console.log(result.marketCap);
+console.log(result.float);
+```
+
+## Key Features
+
+### Pricing Constraints
+- All prices constrained to **$50 - $6,000** range
+- Automatic float calculation based on era
+
+### Grading Modifiers
+- CGC: 1.0x (baseline)
+- CBCS: 0.9x
+- PGX: 0.75x
+- Signature Series: +30%
+
+### Scoring Formulas
+- Total Comic Score (TCS)
+- Character Score (CS)
+- Creator Bond Score (CRE)
+- Panel Profit Score (PPS)
+- Variant Modifier (VM)
+
+### Ticker Generation
+Full support for all asset types:
+- Comic stocks, graded comics
+- Options, LEAPs, futures, warrants
+- Bonds (corporate, creator, publisher)
+- ETFs (publisher, era, themed)
+- Digital assets (NFT, tokenized, fractional)
+
+## No Database Dependencies
+
+This module is **completely standalone** - it does not require any database connections or modifications. It only provides pure calculation functions.
+
+## TypeScript Support
+
+Full TypeScript support with exported types:
+- `ComicEra`, `GradingCompany`, `LabelType`
+- `AssetCategory`, `InstrumentType`
+- `PricingResult`, `FloatCalculation`
+
+## License
+
+Part of the Panel Profits project.
+
+================================================================================
+FILE: standalone_pricing_module/PRICING_CHEAT_SHEET.md
+================================================================================
+
+# PANEL PROFITS - COMPLETE PRICING CHEAT SHEET
+
+## PRICE CONSTRAINTS
+- **Minimum Price:** $50
+- **Maximum Price:** $6,000
+
+---
+
+## GRADING COMPANY MODIFIERS
+
+| Grader | Multiplier | Notes |
+|--------|------------|-------|
+| **CGC** | 1.00x | Industry standard (baseline) |
+| **CBCS** | 0.90x | 90% of CGC value |
+| **PGX** | 0.75x | 75% of CGC value |
+
+---
+
+## LABEL TYPE MODIFIERS
+
+| Label Type | Color | Multiplier | Notes |
+|------------|-------|------------|-------|
+| Universal | Blue | 1.00x | Standard graded comic |
+| **Signature Series** | Yellow | **1.30x** | +30% for authenticated signatures |
+| Restored | Purple | 0.60x | -40% for restoration |
+| Qualified | Green | 0.85x | -15% for noted defects |
+
+---
+
+## GRADE PRICE MULTIPLIERS
+
+| Grade | Multiplier | | Grade | Multiplier |
+|-------|------------|---|-------|------------|
+| 10.0 | 20.0x | | 6.0 | 1.5x |
+| 9.9 | 17.0x | | 5.5 | 1.3x |
+| 9.8 | 15.0x | | 5.0 | 1.2x |
+| 9.6 | 10.0x | | 4.5 | 1.1x |
+| 9.4 | 7.0x | | 4.0 | 1.0x (base) |
+| 9.2 | 5.0x | | 3.5 | 0.9x |
+| 9.0 | 4.0x | | 3.0 | 0.8x |
+| 8.5 | 3.0x | | 2.5 | 0.7x |
+| 8.0 | 2.5x | | 2.0 | 0.6x |
+| 7.5 | 2.2x | | 1.5 | 0.5x |
+| 7.0 | 2.0x | | 1.0 | 0.4x |
+| 6.5 | 1.7x | | 0.5 | 0.3x |
+
+---
+
+## ERA CONFIGURATIONS
+
+| Era | Years | Base Market Value | Total Supply | Confidence | Survival Rate |
+|-----|-------|-------------------|--------------|------------|---------------|
+| **Golden** | 1938-1955 | $1.05B | 3,000 | 10-25% | 5-15% |
+| **Silver** | 1956-1970 | $800M | 8,000 | 25-50% | 10-25% |
+| **Bronze** | 1971-1985 | $750M | 15,000 | 50-75% | 25-40% |
+| **Copper** | 1986-1999 | $400M | 18,000 | 75-90% | 40-55% |
+| **Modern** | 2000-2025 | $300M | 20,000 | 95-99% | 60-80% |
+
+### Manga Eras
+
+| Era | Years | Base Market Value | Total Supply |
+|-----|-------|-------------------|--------------|
+| Tezuka | 1945-1970 | $850M | 10,000 |
+| Shonen | 1970-1999 | $500M | 12,000 |
+| Digital | 2000-2025 | $250M | 18,000 |
+
+---
+
+## FRANCHISE TIER WEIGHTS
+
+| Tier | Weight | Description | Examples |
+|------|--------|-------------|----------|
+| **1** | **+35%** | Top-tier iconic characters | Superman, Batman, Spider-Man, Wonder Woman |
+| 2 | +15% | Popular characters with media adaptations | Miles Morales, Aquaman, Flash, Wolverine |
+| 3 | -10% | Supporting characters and legacy heroes | Robin, Bucky, Kid Flash, War Machine |
+| 4 | -25% | Minor characters, henchmen | One-shot characters, minor villains |
+
+### Creator Tiers
+
+| Tier | Weight | Description | Examples |
+|------|--------|-------------|----------|
+| **1** | **+40%** | Legendary creators | Stan Lee, Jack Kirby, Bob Kane, Bill Finger |
+| 2 | +22% | Highly influential modern masters | Chris Claremont, Frank Miller, Todd McFarlane |
+| 3 | +10% | Established professionals | Adam Hughes, Alex Ross, Fiona Staples |
+| 4 | -20% | Emerging/lesser-known creators | New artists, indie creators |
+
+---
+
+## FLOAT MECHANICS
+
+### Master Formula
+```
+floatEstimate = printRun × survivalRate × (1 + (1 - confidenceLevel))
+```
+
+### Example: Amazing Fantasy #15 (1962)
+- Print Run: 250,000
+- Survival Rate: 8%
+- Confidence: 0.20 (Silver Age)
+- **Float = 250,000 × 0.08 × (1 + 0.80) = 36,000 copies**
+
+### Example: Batman #608 (2002)
+- Print Run: 100,000
+- Survival Rate: 70%
+- Confidence: 0.95 (Modern)
+- **Float = 100,000 × 0.70 × (1 + 0.05) = 73,500 copies**
+
+---
+
+## PPIX 100 SCORING FORMULAS
+
+### Total Comic Score (TCS)
+```
+TCS = (S × 0.30) + (CI × 0.25) + (II × 0.20) + (FP × 0.15) + (SI × 0.10)
+```
+- **S:** Scarcity (CGC census, print run)
+- **CI:** Cultural Impact
+- **II:** Industry Innovation
+- **FP:** Financial Performance
+- **SI:** Secondary Influencers
+
+### Character Score (CS)
+```
+CS = (CR × 0.4) + (NI × 0.3) + (MAI × 0.3)
+```
+- **CR:** Cultural Relevance
+- **NI:** Narrative Importance
+- **MAI:** Media Adaptation Impact
+
+### Creator Bond Score (CRE)
+```
+CRE = (L × 0.4) + (O × 0.3) + (P × 0.3)
+```
+- **L:** Legacy
+- **O:** Output
+- **P:** Popularity
+
+### Variant Modifier (VM)
+```
+VM = (ArtistPopularity × 0.3) + (PrintRatioScarcity × 0.5) + (MediaBoost × 0.2)
+```
+
+---
+
+## COMPLETE TICKER SYMBOL LEGEND
+
+### Comic Book Assets
+| Type | Format | Example |
+|------|--------|---------|
+| Character Stock | `TICKER` | BATM, SPDR, SUPR |
+| Character (Period) | `TICKER.PERIOD` | BATM.89, SPDR.NWH |
+| Hierarchical | `SERIES.YY.CATEGORY.INDEX` | DC.39.HER.1 |
+| Key Issue | `TITLE.#ISSUE` | ASM.#129 |
+| Graded Comic | `TITLE.#ISSUE.GRADER.GRADE` | ASM.#1.CGC.9.8 |
+| Signature Series | `TITLE.#ISSUE.GRADER.GRADE.SS` | ASM.#1.CGC.9.8.SS |
+| Restored | `TITLE.#ISSUE.GRADER.GRADE.R` | XMEN.#1.CGC.9.6.R |
+| Qualified | `TITLE.#ISSUE.GRADER.GRADE.Q` | FF.#52.CGC.9.4.Q |
+
+### Options & Derivatives
+| Type | Format | Example |
+|------|--------|---------|
+| Call Option | `BASE.MMM.YYYY.STRIKE.C` | BATM.MAR.2025.100.C |
+| Put Option | `BASE.MMM.YYYY.STRIKE.P` | SPDR.JUN.2025.150.P |
+| LEAP (>1yr) | `BASE.MMM.YYYY.STRIKE.C.LEAP` | BATM.JAN.2027.200.C.LEAP |
+| Future | `BASE.MMM.YYYY.FUT` | MRV.DEC.2025.FUT |
+| Warrant | `BASE.WRNT.YYYY` | BATM.WRNT.2026 |
+
+### Bonds
+| Type | Format | Example |
+|------|--------|---------|
+| Corporate Bond | `BASE.MMM.YYYY.COUPON` | MRV.DEC.2030.5.0 |
+| Creator Bond | `CREATOR.BND.YYYY.COUPON` | TMFR.BND.2029.4.2 |
+| Publisher Bond | `PUB.BND.YYYY.COUPON` | MRV.BND.2027.3.0 |
+| Specialty Bond | `THEME.SPB.YYYY.COUPON` | GOLD.SPB.2030.5.2 |
+| Convertible Bond | `BASE.CONV.YYYY.COUPON` | BATM.CONV.2028.4.5 |
+
+### ETFs & Funds
+| Type | Format | Example |
+|------|--------|---------|
+| Publisher ETF | `PUB.ETF` | MRV.ETF, DC.ETF |
+| Era ETF | `ERA.ETF` | GOLD.ETF, SLVR.ETF |
+| Theme ETF | `THEME` | MCU, DCEU, EVIL |
+| Index ETF | `INDEX.ETF` | CMTI, PPIX |
+| Sector ETF | `SECTOR.ETF` | VIL.ETF, HER.ETF |
+
+### Digital/Alternative Assets
+| Type | Format | Example |
+|------|--------|---------|
+| NFT-Backed | `BASE.NFT` | BATM.NFT, ASM1.NFT |
+| Tokenized Share | `BASE.TOK` | SUPR.TOK |
+| Fractional | `BASE.FRAC` | AC1.FRAC |
+
+### Indices
+| Type | Format | Example |
+|------|--------|---------|
+| Market Index | `INDEX_NAME` | PPIX100, CMI |
+| Era Index | `ERA.IDX` | GOLD.IDX, BRNZ.IDX |
+| Sector Index | `SECTOR.IDX` | HER.IDX, VIL.IDX |
+
+---
+
+## ASSET CATEGORY CODES
+
+### Core Comic Assets
+| Code | Description |
+|------|-------------|
+| HER | Heroes/Superheroes |
+| VIL | Villains/Supervillains |
+| SID | Sidekicks |
+| HEN | Henchmen |
+| GAD | Gadgets/Technology |
+| LOC | Locations/Places |
+| KEY | Key Comic Issues |
+| CRT | Creators (Artists/Writers) |
+| TEM | Teams |
+| PUB | Publishers |
+
+### Financial Instruments
+| Code | Description |
+|------|-------------|
+| ETF | Exchange-Traded Funds |
+| OPT | Options (Calls/Puts) |
+| BND | Bonds |
+| LEAP | Long-Term Equity Anticipation Securities |
+| DRV | Derivatives (General) |
+| FUT | Futures Contracts |
+| WRNT | Warrants |
+| SPAC | Special Purpose Acquisition Companies |
+| PREF | Preferred Stock |
+| CONV | Convertible Bonds |
+
+### Digital/Alternative
+| Code | Description |
+|------|-------------|
+| NFT | NFT-Backed Comic Assets |
+| TOK | Tokenized Comic Shares |
+| FRAC | Fractional Ownership |
+
+### Index Products
+| Code | Description |
+|------|-------------|
+| IDX | Market Indices |
+| SECT | Sector/Themed Indices |
+
+---
+
+## QUICK PRICE CALCULATION EXAMPLE
+
+**Input:** Amazing Spider-Man #129 (1974), CGC 9.8, Signature Series, Tier 1 character
+
+1. **Base Price:** $500 (from PriceCharting/GoCollect)
+2. **Grade Multiplier:** 15.0x (9.8 grade)
+3. **Grader Multiplier:** 1.0x (CGC)
+4. **Label Multiplier:** 1.3x (Signature Series)
+5. **Franchise Weight:** 1.35x (Tier 1)
+6. **Era:** Bronze (1974)
+
+**Calculation:**
+```
+Price = $500 × 15.0 × 1.0 × 1.3 × 1.35 = $13,162.50
+```
+
+**Constrained:** $6,000.00 (max ceiling)
+
+---
+
+## BOND CREDIT RATINGS & SPREADS
+
+| Rating | Spread | | Rating | Spread |
+|--------|--------|---|--------|--------|
+| AAA | 0.50% | | BBB | 3.50% |
+| AA+ | 0.80% | | BBB- | 4.50% |
+| AA | 1.00% | | BB+ | 6.00% |
+| AA- | 1.20% | | BB | 8.00% |
+| A+ | 1.50% | | B | 12.00% |
+| A | 1.80% | | CCC | 18.00% |
+| A- | 2.20% | | D | 50.00% |
+| BBB+ | 2.80% | | | |
+
+---
+
+*Generated from Panel Profits October 9-10, 2025 Version*
+*For Linode Backend Integration*
+
+================================================================================
+FILE: standalone_pricing_module/PanelProfitsPricingEngine.ts
+================================================================================
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * PANEL PROFITS - STANDALONE PORTABLE PRICING ENGINE
+ * ═══════════════════════════════════════════════════════════════════════════════
+ * 
+ * Complete pricing module for Linode backend integration
+ * Extracted from October 9-10, 2025 Replit version
+ * 
+ * Features:
+ * - Era-based float mechanics and scarcity calculation
+ * - Grading company modifiers (CGC, CBCS, PGX)
+ * - Signature series and label type handling
+ * - Franchise tier weighting system
+ * - Complete PPIX 100 scoring formulas
+ * - Full ticker symbol generation for all asset classes
+ * - Price constraints: $50 - $6,000 range
+ * 
+ * Compatible with: Vercel (frontend), Linode (backend), Supabase (database), Upstash (cache)
+ * ═══════════════════════════════════════════════════════════════════════════════
+ */
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 1: TYPE DEFINITIONS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export type ComicEra = 'golden' | 'silver' | 'bronze' | 'copper' | 'modern';
+export type MangaEra = 'tezuka' | 'shonen' | 'digital';
+export type GradingCompany = 'CGC' | 'CBCS' | 'PGX';
+export type LabelType = 'Universal' | 'Restored' | 'Signature Series' | 'Qualified';
+export type OptionType = 'C' | 'P'; // Call or Put
+export type MonthCode = 'JAN' | 'FEB' | 'MAR' | 'APR' | 'MAY' | 'JUN' | 'JUL' | 'AUG' | 'SEP' | 'OCT' | 'NOV' | 'DEC';
+
+/**
+ * COMPLETE ASSET CLASS TYPES
+ * Covers all financial instruments in Panel Profits universe
+ */
+export type AssetCategory = 
+  // Comic Book Core Assets
+  | 'HER'   // Heroes/Superheroes
+  | 'VIL'   // Villains/Supervillains
+  | 'SID'   // Sidekicks
+  | 'HEN'   // Henchmen
+  | 'GAD'   // Gadgets/Technology
+  | 'LOC'   // Locations/Places
+  | 'KEY'   // Key Comic Issues
+  | 'CRT'   // Creators (Artists/Writers)
+  | 'TEM'   // Teams
+  | 'PUB'   // Publishers
+  // Financial Instruments
+  | 'ETF'   // Exchange-Traded Funds
+  | 'OPT'   // Options (Calls/Puts)
+  | 'BND'   // Bonds (Corporate, Creator, Publisher)
+  | 'LEAP'  // Long-Term Equity Anticipation Securities (>1 year options)
+  | 'DRV'   // Derivatives (General)
+  | 'FUT'   // Futures Contracts
+  | 'WRNT'  // Warrants
+  | 'SPAC'  // Special Purpose Acquisition Companies (Themed)
+  | 'PREF'  // Preferred Stock
+  | 'CONV'  // Convertible Bonds
+  // Digital/Alternative Assets
+  | 'NFT'   // NFT-Backed Comic Assets
+  | 'TOK'   // Tokenized Comic Shares
+  | 'FRAC'  // Fractional Ownership
+  // Index Products
+  | 'IDX'   // Market Indices (PPIX 100, Era Indices)
+  | 'SECT'; // Sector/Themed Indices
+
+export type InstrumentType = 
+  | 'common_stock' 
+  | 'preferred_stock' 
+  | 'corporate_bond' 
+  | 'government_bond'
+  | 'creator_bond'
+  | 'publisher_bond'
+  | 'specialty_bond'
+  | 'etf' 
+  | 'equity_option' 
+  | 'index_option'
+  | 'warrant'
+  | 'futures'
+  | 'leap'
+  | 'nft'
+  | 'fractional';
+
+export type CreditRating = 'AAA' | 'AA+' | 'AA' | 'AA-' | 'A+' | 'A' | 'A-' | 'BBB+' | 'BBB' | 'BBB-' | 'BB+' | 'BB' | 'B' | 'CCC' | 'D';
+
+export interface PricingResult {
+  basePrice: number;
+  adjustedPrice: number;
+  marketCap: number;
+  float: number;
+  scarcityMultiplier: number;
+  gradeMultiplier: number;
+  graderMultiplier: number;
+  labelMultiplier: number;
+  franchiseTierWeight: number;
+  era: ComicEra | MangaEra;
+  confidence: number;
+  priceFloor: number;
+  priceCeiling: number;
+}
+
+export interface FloatCalculation {
+  floatEstimate: number;
+  printRun: number;
+  survivalRate: number;
+  confidenceLevel: number;
+  era: ComicEra;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 2: CONFIGURATION CONSTANTS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * PRICE CONSTRAINTS
+ * All asset prices are constrained to this range
+ */
+export const PRICE_CONSTRAINTS = {
+  MIN_PRICE: 50,
+  MAX_PRICE: 6000,
+  DEFAULT_PRICE: 100
+};
+
+/**
+ * ERA CONFIGURATIONS
+ * Base market values and supply caps by comic book era
+ */
+export const ERA_CONFIGS: Record<ComicEra, {
+  baseMarketValue: number;
+  totalSupply: number;
+  sharesPerCopy: number;
+  yearStart: number;
+  yearEnd: number;
+  confidenceMin: number;
+  confidenceMax: number;
+  survivalRateMin: number;
+  survivalRateMax: number;
+}> = {
+  golden: {
+    baseMarketValue: 1_050_000_000,
+    totalSupply: 3_000,
+    sharesPerCopy: 100,
+    yearStart: 1938,
+    yearEnd: 1955,
+    confidenceMin: 0.10,
+    confidenceMax: 0.25,
+    survivalRateMin: 0.05,
+    survivalRateMax: 0.15
+  },
+  silver: {
+    baseMarketValue: 800_000_000,
+    totalSupply: 8_000,
+    sharesPerCopy: 100,
+    yearStart: 1956,
+    yearEnd: 1970,
+    confidenceMin: 0.25,
+    confidenceMax: 0.50,
+    survivalRateMin: 0.10,
+    survivalRateMax: 0.25
+  },
+  bronze: {
+    baseMarketValue: 750_000_000,
+    totalSupply: 15_000,
+    sharesPerCopy: 100,
+    yearStart: 1971,
+    yearEnd: 1985,
+    confidenceMin: 0.50,
+    confidenceMax: 0.75,
+    survivalRateMin: 0.25,
+    survivalRateMax: 0.40
+  },
+  copper: {
+    baseMarketValue: 400_000_000,
+    totalSupply: 18_000,
+    sharesPerCopy: 100,
+    yearStart: 1986,
+    yearEnd: 1999,
+    confidenceMin: 0.75,
+    confidenceMax: 0.90,
+    survivalRateMin: 0.40,
+    survivalRateMax: 0.55
+  },
+  modern: {
+    baseMarketValue: 300_000_000,
+    totalSupply: 20_000,
+    sharesPerCopy: 100,
+    yearStart: 2000,
+    yearEnd: 2025,
+    confidenceMin: 0.95,
+    confidenceMax: 0.99,
+    survivalRateMin: 0.60,
+    survivalRateMax: 0.80
+  }
+};
+
+/**
+ * MANGA ERA CONFIGURATIONS
+ */
+export const MANGA_ERA_CONFIGS: Record<MangaEra, {
+  baseMarketValue: number;
+  totalSupply: number;
+  yearStart: number;
+  yearEnd: number;
+}> = {
+  tezuka: {
+    baseMarketValue: 850_000_000,
+    totalSupply: 10_000,
+    yearStart: 1945,
+    yearEnd: 1970
+  },
+  shonen: {
+    baseMarketValue: 500_000_000,
+    totalSupply: 12_000,
+    yearStart: 1970,
+    yearEnd: 1999
+  },
+  digital: {
+    baseMarketValue: 250_000_000,
+    totalSupply: 18_000,
+    yearStart: 2000,
+    yearEnd: 2025
+  }
+};
+
+/**
+ * GRADING COMPANY MODIFIERS
+ * CGC is baseline (1.0), others adjusted relative to CGC market perception
+ */
+export const GRADING_COMPANY_MODIFIERS: Record<GradingCompany, number> = {
+  CGC: 1.0,    // Industry standard (baseline)
+  CBCS: 0.90,  // 90% of CGC value
+  PGX: 0.75    // 75% of CGC value
+};
+
+/**
+ * LABEL TYPE MODIFIERS
+ */
+export const LABEL_TYPE_MODIFIERS: Record<LabelType, number> = {
+  'Universal': 1.0,           // Blue label - baseline
+  'Signature Series': 1.30,   // Yellow label - 30% premium for authenticated signatures
+  'Restored': 0.60,           // Purple label - 40% discount for restoration
+  'Qualified': 0.85           // Green label - 15% discount for noted defects
+};
+
+/**
+ * GRADE PRICE MULTIPLIERS
+ * Applied to base price based on CGC numeric grade
+ */
+export const GRADE_MULTIPLIERS: Record<string, number> = {
+  '10.0': 20.0,
+  '9.9': 17.0,
+  '9.8': 15.0,
+  '9.6': 10.0,
+  '9.4': 7.0,
+  '9.2': 5.0,
+  '9.0': 4.0,
+  '8.5': 3.0,
+  '8.0': 2.5,
+  '7.5': 2.2,
+  '7.0': 2.0,
+  '6.5': 1.7,
+  '6.0': 1.5,
+  '5.5': 1.3,
+  '5.0': 1.2,
+  '4.5': 1.1,
+  '4.0': 1.0,
+  '3.5': 0.9,
+  '3.0': 0.8,
+  '2.5': 0.7,
+  '2.0': 0.6,
+  '1.5': 0.5,
+  '1.0': 0.4,
+  '0.5': 0.3
+};
+
+/**
+ * FRANCHISE TIER WEIGHTS
+ * Premium/discount based on character popularity and media presence
+ */
+export const FRANCHISE_TIERS: Record<1 | 2 | 3 | 4, {
+  weight: number;
+  description: string;
+  examples: string[];
+}> = {
+  1: {
+    weight: 1.35,
+    description: 'Top-tier iconic characters with massive media presence',
+    examples: ['Superman', 'Batman', 'Spider-Man', 'Wonder Woman', 'Iron Man', 'Captain America']
+  },
+  2: {
+    weight: 1.15,
+    description: 'Popular characters with significant media adaptations',
+    examples: ['Miles Morales', 'Aquaman', 'Flash', 'Black Panther', 'Wolverine', 'Deadpool']
+  },
+  3: {
+    weight: 0.90,
+    description: 'Supporting characters and legacy heroes',
+    examples: ['Robin', 'Bucky', 'Kid Flash', 'War Machine', 'Batgirl', 'She-Hulk']
+  },
+  4: {
+    weight: 0.75,
+    description: 'Minor characters, henchmen, and deep-cut heroes',
+    examples: ['Henchmen', 'Minor villains', 'One-shot characters', 'Regional heroes']
+  }
+};
+
+/**
+ * CREATOR TIER WEIGHTS
+ */
+export const CREATOR_TIERS: Record<1 | 2 | 3 | 4, {
+  weight: number;
+  description: string;
+  examples: string[];
+}> = {
+  1: {
+    weight: 1.40,
+    description: 'Legendary creators who defined the medium',
+    examples: ['Stan Lee', 'Jack Kirby', 'Bob Kane', 'Bill Finger', 'Jerry Siegel', 'Joe Shuster']
+  },
+  2: {
+    weight: 1.22,
+    description: 'Highly influential modern masters',
+    examples: ['Chris Claremont', 'Frank Miller', 'Todd McFarlane', 'Jim Lee', "Gabriele Dell'Otto"]
+  },
+  3: {
+    weight: 1.10,
+    description: 'Established professionals with strong followings',
+    examples: ['Adam Hughes', 'Alex Ross', 'Fiona Staples', 'Scott Snyder', 'Brian Azzarello']
+  },
+  4: {
+    weight: 0.80,
+    description: 'Emerging or lesser-known creators',
+    examples: ['New artists', 'Indie creators', 'Unknown writers']
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 3: TICKER SYMBOL FORMATS - COMPLETE LEGEND
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * COMPLETE TICKER SYMBOL FORMAT LEGEND
+ * 
+ * ┌────────────────────────────────────────────────────────────────────────────┐
+ * │                         PANEL PROFITS TICKER LEGEND                        │
+ * ├────────────────────────────────────────────────────────────────────────────┤
+ * │ ASSET CLASS          │ FORMAT                        │ EXAMPLE             │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ COMIC BOOK ASSETS                                                          │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ Character Stock      │ TICKER                        │ BATM, SPDR, SUPR    │
+ * │ Character (Period)   │ TICKER.PERIOD                 │ BATM.89, SPDR.NWH   │
+ * │ Hierarchical         │ SERIES.YY.CATEGORY.INDEX      │ DC.39.HER.1         │
+ * │ Key Issue            │ TITLE.#ISSUE                  │ ASM.#129            │
+ * │ Graded Comic         │ TITLE.#ISSUE.GRADER.GRADE     │ ASM.#1.CGC.9.8      │
+ * │ Signature Series     │ TITLE.#ISSUE.GRADER.GRADE.SS  │ ASM.#1.CGC.9.8.SS   │
+ * │ Restored             │ TITLE.#ISSUE.GRADER.GRADE.R   │ XMEN.#1.CGC.9.6.R   │
+ * │ Qualified            │ TITLE.#ISSUE.GRADER.GRADE.Q   │ FF.#52.CGC.9.4.Q    │
+ * │ Creator Stock        │ CREATOR_CODE                  │ SLEE, JKRB, TMFR    │
+ * │ Publisher Stock      │ PUBLISHER_CODE                │ MRV, DC, IMG, DRK   │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ OPTIONS & DERIVATIVES                                                      │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ Call Option          │ BASE.MMM.YYYY.STRIKE.C        │ BATM.MAR.2025.100.C │
+ * │ Put Option           │ BASE.MMM.YYYY.STRIKE.P        │ SPDR.JUN.2025.150.P │
+ * │ LEAP (>1yr)          │ BASE.MMM.YYYY.STRIKE.C.LEAP   │ BATM.JAN.2027.200.C.LEAP │
+ * │ Future               │ BASE.MMM.YYYY.FUT             │ MRV.DEC.2025.FUT    │
+ * │ Warrant              │ BASE.WRNT.YYYY                │ BATM.WRNT.2026      │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ BONDS                                                                      │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ Corporate Bond       │ BASE.MMM.YYYY.COUPON          │ MRV.DEC.2030.5.0    │
+ * │ Creator Bond         │ CREATOR.BND.YYYY.COUPON       │ TMFR.BND.2029.4.2   │
+ * │ Publisher Bond       │ PUB.BND.YYYY.COUPON           │ MRV.BND.2027.3.0    │
+ * │ Specialty Bond       │ THEME.SPB.YYYY.COUPON         │ GOLD.SPB.2030.5.2   │
+ * │ Convertible Bond     │ BASE.CONV.YYYY.COUPON         │ BATM.CONV.2028.4.5  │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ ETFs & FUNDS                                                               │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ Publisher ETF        │ PUB.ETF                       │ MRV.ETF, DC.ETF     │
+ * │ Era ETF              │ ERA.ETF                       │ GOLD.ETF, SLVR.ETF  │
+ * │ Theme ETF            │ THEME                         │ MCU, DCEU, EVIL     │
+ * │ Index ETF            │ INDEX.ETF                     │ CMTI, PPIX          │
+ * │ Sector ETF           │ SECTOR.ETF                    │ VIL.ETF, HER.ETF    │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ DIGITAL/ALTERNATIVE                                                        │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ NFT-Backed           │ BASE.NFT                      │ BATM.NFT, ASM1.NFT  │
+ * │ Tokenized Share      │ BASE.TOK                      │ SUPR.TOK            │
+ * │ Fractional           │ BASE.FRAC                     │ AC1.FRAC            │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ INDICES                                                                    │
+ * ├──────────────────────┼───────────────────────────────┼─────────────────────┤
+ * │ Market Index         │ INDEX_NAME                    │ PPIX100, CMI        │
+ * │ Era Index            │ ERA.IDX                       │ GOLD.IDX, BRNZ.IDX  │
+ * │ Sector Index         │ SECTOR.IDX                    │ HER.IDX, VIL.IDX    │
+ * └──────────────────────┴───────────────────────────────┴─────────────────────┘
+ */
+
+export const TICKER_FORMATS = {
+  // Comic Book Assets
+  CHARACTER_STOCK: 'TICKER',                           // BATM, SPDR
+  CHARACTER_PERIOD: 'TICKER.PERIOD',                   // BATM.89
+  HIERARCHICAL: 'SERIES.YY.CATEGORY.INDEX',            // DC.39.HER.1
+  KEY_ISSUE: 'TITLE.#ISSUE',                           // ASM.#129
+  GRADED_COMIC: 'TITLE.#ISSUE.GRADER.GRADE',           // ASM.#1.CGC.9.8
+  GRADED_SS: 'TITLE.#ISSUE.GRADER.GRADE.SS',           // ASM.#1.CGC.9.8.SS
+  GRADED_RESTORED: 'TITLE.#ISSUE.GRADER.GRADE.R',      // XMEN.#1.CGC.9.6.R
+  GRADED_QUALIFIED: 'TITLE.#ISSUE.GRADER.GRADE.Q',     // FF.#52.CGC.9.4.Q
+  
+  // Options & Derivatives
+  CALL_OPTION: 'BASE.MMM.YYYY.STRIKE.C',               // BATM.MAR.2025.100.C
+  PUT_OPTION: 'BASE.MMM.YYYY.STRIKE.P',                // SPDR.JUN.2025.150.P
+  LEAP: 'BASE.MMM.YYYY.STRIKE.TYPE.LEAP',              // BATM.JAN.2027.200.C.LEAP
+  FUTURE: 'BASE.MMM.YYYY.FUT',                         // MRV.DEC.2025.FUT
+  WARRANT: 'BASE.WRNT.YYYY',                           // BATM.WRNT.2026
+  
+  // Bonds
+  CORPORATE_BOND: 'BASE.MMM.YYYY.COUPON',              // MRV.DEC.2030.5.0
+  CREATOR_BOND: 'CREATOR.BND.YYYY.COUPON',             // TMFR.BND.2029.4.2
+  PUBLISHER_BOND: 'PUB.BND.YYYY.COUPON',               // MRV.BND.2027.3.0
+  SPECIALTY_BOND: 'THEME.SPB.YYYY.COUPON',             // GOLD.SPB.2030.5.2
+  CONVERTIBLE_BOND: 'BASE.CONV.YYYY.COUPON',           // BATM.CONV.2028.4.5
+  
+  // ETFs & Funds
+  PUBLISHER_ETF: 'PUB.ETF',                            // MRV.ETF, DC.ETF
+  ERA_ETF: 'ERA.ETF',                                  // GOLD.ETF, SLVR.ETF
+  THEME_ETF: 'THEME',                                  // MCU, DCEU, EVIL
+  INDEX_ETF: 'INDEX.ETF',                              // CMTI, PPIX
+  SECTOR_ETF: 'SECTOR.ETF',                            // VIL.ETF, HER.ETF
+  
+  // Digital/Alternative
+  NFT_BACKED: 'BASE.NFT',                              // BATM.NFT
+  TOKENIZED: 'BASE.TOK',                               // SUPR.TOK
+  FRACTIONAL: 'BASE.FRAC',                             // AC1.FRAC
+  
+  // Indices
+  MARKET_INDEX: 'INDEX_NAME',                          // PPIX100, CMI
+  ERA_INDEX: 'ERA.IDX',                                // GOLD.IDX
+  SECTOR_INDEX: 'SECTOR.IDX'                           // HER.IDX
+};
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 4: PPIX 100 SCORING FORMULAS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * TOTAL COMIC SCORE (TCS)
+ * Primary valuation formula for comic book assets
+ * 
+ * Formula: TCS = (S × 0.30) + (CI × 0.25) + (II × 0.20) + (FP × 0.15) + (SI × 0.10)
+ */
+export function calculateTotalComicScore(params: {
+  scarcity: number;           // S: Rarity, CGC census, print run estimates (0-100)
+  culturalImpact: number;     // CI: Relevance in pop culture and media (0-100)
+  industryInnovation: number; // II: Originality in format/character/storytelling (0-100)
+  financialPerformance: number; // FP: Pricing trends, auction history (0-100)
+  secondaryInfluencers: number; // SI: News, media, crossovers, anniversaries (0-100)
+}): number {
+  const { scarcity, culturalImpact, industryInnovation, financialPerformance, secondaryInfluencers } = params;
+  
+  return (
+    (scarcity * 0.30) +
+    (culturalImpact * 0.25) +
+    (industryInnovation * 0.20) +
+    (financialPerformance * 0.15) +
+    (secondaryInfluencers * 0.10)
+  );
+}
+
+/**
+ * CHARACTER SCORE (CS)
+ * Valuation formula for individual character stocks
+ * 
+ * Formula: CS = (CR × 0.4) + (NI × 0.3) + (MAI × 0.3)
+ */
+export function calculateCharacterScore(params: {
+  culturalRelevance: number;  // CR: Character fame and influence (0-100)
+  narrativeImportance: number; // NI: Centrality to stories and arcs (0-100)
+  mediaAdaptationImpact: number; // MAI: Use in movies, games, shows (0-100)
+}): number {
+  const { culturalRelevance, narrativeImportance, mediaAdaptationImpact } = params;
+  
+  return (
+    (culturalRelevance * 0.40) +
+    (narrativeImportance * 0.30) +
+    (mediaAdaptationImpact * 0.30)
+  );
+}
+
+/**
+ * CREATOR BOND SCORE (CRE)
+ * Valuation formula for creator-backed bonds
+ * 
+ * Formula: CRE = (L × 0.4) + (O × 0.3) + (P × 0.3)
+ */
+export function calculateCreatorBondScore(params: {
+  legacy: number;      // L: Historical influence and critical acclaim (0-100)
+  output: number;      // O: Volume and quality of published work (0-100)
+  popularity: number;  // P: Fan engagement and brand recognition (0-100)
+}): number {
+  const { legacy, output, popularity } = params;
+  
+  return (
+    (legacy * 0.40) +
+    (output * 0.30) +
+    (popularity * 0.30)
+  );
+}
+
+/**
+ * PANEL PROFIT SCORE (PPS)
+ * Scores individual panels based on cultural and market relevance
+ * 
+ * Formula: PPS = (VN × 0.4) + (RC × 0.2) + (MI × 0.2) + (RA × 0.1) + (N × 0.1)
+ */
+export function calculatePanelProfitScore(params: {
+  visualNotoriety: number;   // VN: How iconic/recognizable the panel is (0-100)
+  repeatCitation: number;    // RC: Frequency of reference across media (0-100)
+  mediaInfluence: number;    // MI: Use in film or TV adaptations (0-100)
+  rarity: number;            // RA: Uniqueness or limited access (0-100)
+  newsRelevance: number;     // N: Current event or topical usage (0-100)
+}): number {
+  const { visualNotoriety, repeatCitation, mediaInfluence, rarity, newsRelevance } = params;
+  
+  return (
+    (visualNotoriety * 0.40) +
+    (repeatCitation * 0.20) +
+    (mediaInfluence * 0.20) +
+    (rarity * 0.10) +
+    (newsRelevance * 0.10)
+  );
+}
+
+/**
+ * COMIC BUNDLE/ETF SCORE (BS)
+ * Scores comic funds or bundles
+ * 
+ * Formula: BS = (Σ TCS of all items / N) + Relevance Modifier
+ */
+export function calculateBundleScore(params: {
+  comicScores: number[];     // TCS scores for each item
+  relevanceModifier: number; // Bonus for current buzz, media tie-ins, anniversaries (0-20)
+}): number {
+  const { comicScores, relevanceModifier } = params;
+  
+  if (comicScores.length === 0) return 0;
+  
+  const averageScore = comicScores.reduce((sum, score) => sum + score, 0) / comicScores.length;
+  return averageScore + relevanceModifier;
+}
+
+/**
+ * VARIANT MODIFIER (VM)
+ * Adjusts score for variant covers
+ * 
+ * Formula: VM = (Artist Popularity × 0.3) + (Print Ratio Scarcity × 0.5) + (Media Boost × 0.2)
+ */
+export function calculateVariantModifier(params: {
+  artistPopularity: number;    // Demand for the variant artist's work (0-100)
+  printRatioScarcity: number;  // Rarity factor from print run (e.g., 1:100 = 100) (0-100)
+  mediaBoost: number;          // Presence in news, trailers, fandom trends (0-100)
+}): number {
+  const { artistPopularity, printRatioScarcity, mediaBoost } = params;
+  
+  return (
+    (artistPopularity * 0.30) +
+    (printRatioScarcity * 0.50) +
+    (mediaBoost * 0.20)
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 5: FLOAT MECHANICS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * FLOAT CALCULATION
+ * Estimates surviving, tradable copies with uncertainty weighting
+ * 
+ * Master Formula: floatEstimate = printRun × survivalRate × (1 + (1 - confidenceLevel))
+ */
+export function calculateFloat(params: {
+  printRun: number;
+  year: number;
+  era?: ComicEra;
+  customSurvivalRate?: number;
+  customConfidence?: number;
+}): FloatCalculation {
+  const { printRun, year, customSurvivalRate, customConfidence } = params;
+  
+  const era = params.era || determineEra(year);
+  const eraConfig = ERA_CONFIGS[era];
+  
+  const survivalRate = customSurvivalRate ?? 
+    (eraConfig.survivalRateMin + eraConfig.survivalRateMax) / 2;
+  
+  const confidenceLevel = customConfidence ?? 
+    (eraConfig.confidenceMin + eraConfig.confidenceMax) / 2;
+  
+  const floatEstimate = Math.floor(
+    printRun * survivalRate * (1 + (1 - confidenceLevel))
+  );
+  
+  return {
+    floatEstimate,
+    printRun,
+    survivalRate,
+    confidenceLevel,
+    era
+  };
+}
+
+/**
+ * Determine comic era from publication year
+ */
+export function determineEra(year: number): ComicEra {
+  if (year <= 1955) return 'golden';
+  if (year <= 1970) return 'silver';
+  if (year <= 1985) return 'bronze';
+  if (year <= 1999) return 'copper';
+  return 'modern';
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 6: CORE PRICING ENGINE
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * MAIN PRICING FUNCTION
+ * Calculates asset price with all modifiers applied
+ */
+export function calculateAssetPrice(params: {
+  basePrice: number;
+  grade?: string;
+  grader?: GradingCompany;
+  labelType?: LabelType;
+  franchiseTier?: 1 | 2 | 3 | 4;
+  era?: ComicEra;
+  printRun?: number;
+  year?: number;
+}): PricingResult {
+  const {
+    basePrice,
+    grade = '9.0',
+    grader = 'CGC',
+    labelType = 'Universal',
+    franchiseTier = 2,
+    era = 'modern',
+    printRun = 100000,
+    year = 2000
+  } = params;
+  
+  const gradeMultiplier = GRADE_MULTIPLIERS[grade] ?? 1.0;
+  const graderMultiplier = GRADING_COMPANY_MODIFIERS[grader];
+  const labelMultiplier = LABEL_TYPE_MODIFIERS[labelType];
+  const franchiseWeight = FRANCHISE_TIERS[franchiseTier].weight;
+  
+  const eraConfig = ERA_CONFIGS[era];
+  const floatCalc = calculateFloat({ printRun, year, era });
+  
+  const scarcityMultiplier = Math.min(2.0, eraConfig.totalSupply / floatCalc.floatEstimate);
+  
+  let adjustedPrice = basePrice 
+    * gradeMultiplier 
+    * graderMultiplier 
+    * labelMultiplier 
+    * franchiseWeight
+    * scarcityMultiplier;
+  
+  adjustedPrice = Math.max(PRICE_CONSTRAINTS.MIN_PRICE, Math.min(PRICE_CONSTRAINTS.MAX_PRICE, adjustedPrice));
+  adjustedPrice = Math.round(adjustedPrice * 100) / 100;
+  
+  const marketCap = adjustedPrice * floatCalc.floatEstimate;
+  
+  return {
+    basePrice,
+    adjustedPrice,
+    marketCap,
+    float: floatCalc.floatEstimate,
+    scarcityMultiplier,
+    gradeMultiplier,
+    graderMultiplier,
+    labelMultiplier,
+    franchiseTierWeight: franchiseWeight,
+    era,
+    confidence: floatCalc.confidenceLevel,
+    priceFloor: PRICE_CONSTRAINTS.MIN_PRICE,
+    priceCeiling: PRICE_CONSTRAINTS.MAX_PRICE
+  };
+}
+
+/**
+ * WEIGHTED MARKET CAP CALCULATION
+ * Uses real PriceCharting data and CGC census for accurate valuation
+ */
+export function calculateWeightedMarketCap(params: {
+  gradeDistribution: Array<{ grade: string; population: number; price: number }>;
+  totalFloat: number;
+}): number {
+  const { gradeDistribution, totalFloat } = params;
+  
+  let weightedSum = 0;
+  let totalPopulation = 0;
+  
+  for (const { grade, population, price } of gradeDistribution) {
+    const gradeMultiplier = GRADE_MULTIPLIERS[grade] ?? 1.0;
+    weightedSum += population * price * gradeMultiplier;
+    totalPopulation += population;
+  }
+  
+  if (totalPopulation === 0) return 0;
+  
+  const weightedAvgPrice = weightedSum / totalPopulation;
+  return weightedAvgPrice * totalFloat;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 7: TICKER GENERATION
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Generate base ticker from character/title name
+ */
+export function generateBaseTicker(name: string, targetLength: number = 4): string {
+  let cleaned = name
+    .replace(/^(THE|AN|A)\s+/i, '')
+    .replace(/'S\b/i, '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+  
+  if (cleaned.length === 0) return 'XXXX';
+  if (cleaned.length <= targetLength) return cleaned.padEnd(targetLength, 'X');
+  
+  const firstChar = cleaned[0];
+  const rest = cleaned.substring(1);
+  const consonants = rest.replace(/[AEIOU]/g, '');
+  
+  let result = firstChar + consonants;
+  
+  if (result.length > targetLength) {
+    result = result.substring(0, targetLength);
+  }
+  
+  if (result.length < targetLength) {
+    const vowels = rest.replace(/[^AEIOU]/g, '');
+    result = result + vowels.substring(0, targetLength - result.length);
+    result = result.padEnd(targetLength, 'X');
+  }
+  
+  return result;
+}
+
+/**
+ * Generate hierarchical ticker: SERIES.YEAR.CATEGORY.INDEX
+ */
+export function generateHierarchicalTicker(params: {
+  series: string;
+  year: number;
+  category: AssetCategory;
+  index: number;
+}): string {
+  const { series, year, category, index } = params;
+  
+  const seriesCode = generateSeriesCode(series);
+  const yearCode = String(year).slice(-2);
+  
+  return `${seriesCode}.${yearCode}.${category}.${index}`;
+}
+
+/**
+ * Generate series code from series name
+ */
+function generateSeriesCode(series: string): string {
+  const cleaned = series
+    .replace(/^(THE|AN|A)\s+/i, '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9\s]/g, '');
+  
+  const words = cleaned.split(/\s+/).filter(w => w.length > 0);
+  
+  if (words.length >= 2) {
+    const acronym = words.slice(0, 3).map(w => w[0]).join('');
+    if (acronym.length >= 2) return acronym;
+  }
+  
+  return generateBaseTicker(words.join(''), 3).substring(0, 3);
+}
+
+/**
+ * Generate graded comic symbol
+ */
+export function generateGradedSymbol(params: {
+  title: string;
+  issue: string;
+  grader: GradingCompany;
+  grade: string;
+  labelType?: LabelType;
+}): string {
+  const { title, issue, grader, grade, labelType = 'Universal' } = params;
+  
+  const titleCode = title
+    .replace(/[^a-zA-Z0-9]/g, '')
+    .substring(0, 8)
+    .toUpperCase();
+  
+  let symbol = `${titleCode}.#${issue}.${grader}.${grade}`;
+  
+  if (labelType !== 'Universal') {
+    const labelSuffix: Record<string, string> = {
+      'Restored': 'R',
+      'Signature Series': 'SS',
+      'Qualified': 'Q'
+    };
+    symbol += `.${labelSuffix[labelType]}`;
+  }
+  
+  return symbol;
+}
+
+/**
+ * Generate option ticker
+ */
+export function generateOptionTicker(params: {
+  baseTicker: string;
+  month: MonthCode;
+  year: number;
+  strikePrice: number;
+  type: OptionType;
+  isLEAP?: boolean;
+}): string {
+  const { baseTicker, month, year, strikePrice, type, isLEAP = false } = params;
+  const strike = strikePrice.toFixed(0);
+  
+  if (isLEAP) {
+    return `${baseTicker}.${month}.${year}.${strike}.${type}.LEAP`;
+  }
+  
+  return `${baseTicker}.${month}.${year}.${strike}.${type}`;
+}
+
+/**
+ * Generate bond ticker
+ */
+export function generateBondTicker(params: {
+  baseTicker: string;
+  month: MonthCode;
+  year: number;
+  couponRate: number;
+}): string {
+  const { baseTicker, month, year, couponRate } = params;
+  return `${baseTicker}.${month}.${year}.${couponRate.toFixed(1)}`;
+}
+
+/**
+ * Generate ETF ticker
+ */
+export function generateETFTicker(seriesCode: string): string {
+  return `${seriesCode}.ETF`;
+}
+
+/**
+ * Generate futures ticker
+ */
+export function generateFuturesTicker(params: {
+  baseTicker: string;
+  month: MonthCode;
+  year: number;
+}): string {
+  const { baseTicker, month, year } = params;
+  return `${baseTicker}.${month}.${year}.FUT`;
+}
+
+/**
+ * Generate warrant ticker
+ */
+export function generateWarrantTicker(params: {
+  baseTicker: string;
+  year: number;
+}): string {
+  const { baseTicker, year } = params;
+  return `${baseTicker}.WRNT.${year}`;
+}
+
+/**
+ * Generate NFT-backed asset ticker
+ */
+export function generateNFTTicker(baseTicker: string): string {
+  return `${baseTicker}.NFT`;
+}
+
+/**
+ * Generate tokenized asset ticker
+ */
+export function generateTokenizedTicker(baseTicker: string): string {
+  return `${baseTicker}.TOK`;
+}
+
+/**
+ * Generate fractional ownership ticker
+ */
+export function generateFractionalTicker(baseTicker: string): string {
+  return `${baseTicker}.FRAC`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 8: BOND PRICING
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export interface BondParams {
+  faceValue: number;
+  couponRate: number;
+  yearsToMaturity: number;
+  marketYield: number;
+  paymentFrequency: 'annual' | 'semi-annual' | 'quarterly';
+  creditRating: CreditRating;
+}
+
+/**
+ * Calculate bond price using present value of cash flows
+ */
+export function calculateBondPrice(params: BondParams): number {
+  const { faceValue, couponRate, yearsToMaturity, marketYield, paymentFrequency, creditRating } = params;
+  
+  const periodsPerYear = paymentFrequency === 'annual' ? 1 : 
+                         paymentFrequency === 'semi-annual' ? 2 : 4;
+  
+  const couponPayment = (faceValue * couponRate) / periodsPerYear;
+  const totalPeriods = yearsToMaturity * periodsPerYear;
+  const periodYield = marketYield / periodsPerYear;
+  
+  const creditSpread = getCreditSpread(creditRating);
+  const adjustedYield = periodYield + (creditSpread / periodsPerYear);
+  
+  let presentValueCoupons = 0;
+  for (let i = 1; i <= totalPeriods; i++) {
+    presentValueCoupons += couponPayment / Math.pow(1 + adjustedYield, i);
+  }
+  
+  const presentValueFace = faceValue / Math.pow(1 + adjustedYield, totalPeriods);
+  
+  return Math.round((presentValueCoupons + presentValueFace) * 100) / 100;
+}
+
+/**
+ * Get credit spread based on rating
+ */
+function getCreditSpread(rating: CreditRating): number {
+  const spreads: Record<CreditRating, number> = {
+    'AAA': 0.005,
+    'AA+': 0.008,
+    'AA': 0.010,
+    'AA-': 0.012,
+    'A+': 0.015,
+    'A': 0.018,
+    'A-': 0.022,
+    'BBB+': 0.028,
+    'BBB': 0.035,
+    'BBB-': 0.045,
+    'BB+': 0.060,
+    'BB': 0.080,
+    'B': 0.120,
+    'CCC': 0.180,
+    'D': 0.500
+  };
+  return spreads[rating] ?? 0.05;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 9: OPTIONS PRICING (BLACK-SCHOLES SIMPLIFIED)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export interface OptionParams {
+  underlyingPrice: number;
+  strikePrice: number;
+  timeToExpiry: number; // In years
+  riskFreeRate: number;
+  volatility: number;
+  optionType: OptionType;
+}
+
+/**
+ * Simplified option pricing (approximation for game purposes)
+ */
+export function calculateOptionPrice(params: OptionParams): number {
+  const { underlyingPrice, strikePrice, timeToExpiry, riskFreeRate, volatility, optionType } = params;
+  
+  const intrinsicValue = optionType === 'C' 
+    ? Math.max(0, underlyingPrice - strikePrice)
+    : Math.max(0, strikePrice - underlyingPrice);
+  
+  const timeValue = underlyingPrice * volatility * Math.sqrt(timeToExpiry) * 0.4;
+  
+  let optionPrice = intrinsicValue + timeValue;
+  
+  const discountFactor = Math.exp(-riskFreeRate * timeToExpiry);
+  optionPrice *= discountFactor;
+  
+  return Math.max(0.01, Math.round(optionPrice * 100) / 100);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 10: ETF PRICING
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export interface ETFComponent {
+  symbol: string;
+  price: number;
+  weight: number;
+}
+
+/**
+ * Calculate ETF NAV from components
+ */
+export function calculateETFNav(params: {
+  components: ETFComponent[];
+  expenseRatio: number;
+  shareOutstanding: number;
+}): number {
+  const { components, expenseRatio, shareOutstanding } = params;
+  
+  const totalAssetValue = components.reduce((sum, comp) => sum + (comp.price * comp.weight), 0);
+  const navBeforeExpenses = totalAssetValue / shareOutstanding;
+  const dailyExpense = expenseRatio / 365;
+  
+  return Math.round(navBeforeExpenses * (1 - dailyExpense) * 100) / 100;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 11: UTILITY FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Constrain price to valid range
+ */
+export function constrainPrice(price: number): number {
+  return Math.max(
+    PRICE_CONSTRAINTS.MIN_PRICE,
+    Math.min(PRICE_CONSTRAINTS.MAX_PRICE, price)
+  );
+}
+
+/**
+ * Format price for display
+ */
+export function formatPrice(price: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(price);
+}
+
+/**
+ * Format market cap for display
+ */
+export function formatMarketCap(marketCap: number): string {
+  if (marketCap >= 1_000_000_000) {
+    return `$${(marketCap / 1_000_000_000).toFixed(2)}B`;
+  }
+  if (marketCap >= 1_000_000) {
+    return `$${(marketCap / 1_000_000).toFixed(2)}M`;
+  }
+  if (marketCap >= 1_000) {
+    return `$${(marketCap / 1_000).toFixed(2)}K`;
+  }
+  return formatPrice(marketCap);
+}
+
+/**
+ * Parse grade string to numeric value
+ */
+export function parseGrade(grade: string): number {
+  const cleaned = grade.replace(/[^0-9.]/g, '');
+  return parseFloat(cleaned) || 0;
+}
+
+/**
+ * Validate ticker format
+ */
+export function isValidTicker(ticker: string): boolean {
+  const validPatterns = [
+    /^[A-Z]{2,8}$/,                                    // Basic ticker
+    /^[A-Z]{2,8}\.[A-Z0-9]{2,4}$/,                     // Ticker.Period
+    /^[A-Z]{2,4}\.\d{2}\.[A-Z]{3}\.\d+$/,              // Hierarchical
+    /^[A-Z]{2,8}\.#\d+\.[A-Z]{3}\.\d+\.\d$/,           // Graded
+    /^[A-Z]{2,8}\.#\d+\.[A-Z]{3}\.\d+\.\d\.(SS|R|Q)$/, // Graded with label
+    /^[A-Z]{2,8}\.[A-Z]{3}\.\d{4}\.\d+\.[CP]$/,        // Option
+    /^[A-Z]{2,8}\.[A-Z]{3}\.\d{4}\.\d+\.[CP]\.LEAP$/,  // LEAP
+    /^[A-Z]{2,8}\.[A-Z]{3}\.\d{4}\.\d+\.\d$/,          // Bond
+    /^[A-Z]{2,8}\.ETF$/,                               // ETF
+    /^[A-Z]{2,8}\.NFT$/,                               // NFT
+    /^[A-Z]{2,8}\.TOK$/,                               // Tokenized
+    /^[A-Z]{2,8}\.FRAC$/,                              // Fractional
+    /^[A-Z]{2,8}\.WRNT\.\d{4}$/,                       // Warrant
+    /^[A-Z]{2,8}\.[A-Z]{3}\.\d{4}\.FUT$/               // Futures
+  ];
+  
+  return validPatterns.some(pattern => pattern.test(ticker));
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 12: EXPORTS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export default {
+  // Configuration
+  PRICE_CONSTRAINTS,
+  ERA_CONFIGS,
+  MANGA_ERA_CONFIGS,
+  GRADING_COMPANY_MODIFIERS,
+  LABEL_TYPE_MODIFIERS,
+  GRADE_MULTIPLIERS,
+  FRANCHISE_TIERS,
+  CREATOR_TIERS,
+  TICKER_FORMATS,
+  
+  // Scoring Functions
+  calculateTotalComicScore,
+  calculateCharacterScore,
+  calculateCreatorBondScore,
+  calculatePanelProfitScore,
+  calculateBundleScore,
+  calculateVariantModifier,
+  
+  // Float Mechanics
+  calculateFloat,
+  determineEra,
+  
+  // Pricing Functions
+  calculateAssetPrice,
+  calculateWeightedMarketCap,
+  calculateBondPrice,
+  calculateOptionPrice,
+  calculateETFNav,
+  
+  // Ticker Generation
+  generateBaseTicker,
+  generateHierarchicalTicker,
+  generateGradedSymbol,
+  generateOptionTicker,
+  generateBondTicker,
+  generateETFTicker,
+  generateFuturesTicker,
+  generateWarrantTicker,
+  generateNFTTicker,
+  generateTokenizedTicker,
+  generateFractionalTicker,
+  
+  // Utilities
+  constrainPrice,
+  formatPrice,
+  formatMarketCap,
+  parseGrade,
+  isValidTicker
+};
+
+################################################################################
+#                                                                              #
+#                         PART 3: UI COMPONENTS                                #
+#                                                                              #
+################################################################################
+
+================================================================================
+FILE: client/src/components/StickyHeader.tsx
+================================================================================
+
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { useAuth } from '@/hooks/useAuth';
+import { TrendingUp, TrendingDown, Minus, LogOut } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'wouter';
+import { Button } from '@/components/ui/button';
+import { apiRequest, queryClient } from '@/lib/queryClient';
+
+interface MarketStatus {
+  status: 'open' | 'closed' | 'pre-market' | 'after-hours';
+  nextChange: string;
+}
+
+interface AssetPrice {
+  symbol: string;
+  name: string;
+  currentPrice: number;
+  change: number;
+  changePercent: number;
+  trend: 'up' | 'down' | 'neutral';
+}
+
+export function StickyHeader() {
+  const { user } = useAuth();
+  const [time, setTime] = useState(new Date());
+
+  // Update time every second
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Fetch market status
+  const { data: marketStatus } = useQuery<MarketStatus>({
+    queryKey: ['/api/market/status'],
+    refetchInterval: 60000, // Refresh every minute
+  });
+
+  // Fetch top movers for ticker
+  const { data: tickerAssets } = useQuery<AssetPrice[]>({
+    queryKey: ['/api/market/ticker'],
+    refetchInterval: 5000, // Refresh every 5 seconds
+  });
+
+  // Logout mutation
+  const logoutMutation = useMutation({
+    mutationFn: () => apiRequest('POST', '/api/auth/logout'),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      window.location.href = '/';
+    }
+  });
+
+  const displayName = user?.firstName 
+    ? `${user.firstName} ${user.lastName || ''}`.trim()
+    : user?.username || 'Trader';
+
+  const marketStatusText = marketStatus?.status === 'open' 
+    ? 'Market Open' 
+    : marketStatus?.status === 'closed'
+    ? 'Market Closed'
+    : marketStatus?.status === 'pre-market'
+    ? 'Pre-Market'
+    : 'After Hours';
+
+  const marketStatusColor = marketStatus?.status === 'open'
+    ? 'text-green-500'
+    : 'text-orange-500';
+
+  return (
+    <div className="bg-black/95 backdrop-blur-sm border-b border-gray-800">
+      {/* Row 1: Welcome Banner - Aligned with TopNavbar */}
+      <div className="h-9 px-4 flex items-center border-b border-gray-800">
+        {/* Left Section - Matches TopNavbar left (1/6 width) */}
+        <div className="flex items-center gap-2 flex-shrink-0" style={{ width: '16.66%' }}>
+          <span 
+            className="text-sm whitespace-nowrap uppercase"
+            style={{ 
+              fontFamily: 'Hind, sans-serif', 
+              fontWeight: 300,
+              color: `hsl(var(--header-welcome))`
+            }}
+            data-testid="text-welcome-message"
+          >
+            WELCOME BACK, {displayName.toUpperCase()}
+          </span>
+        </div>
+        
+        {/* Center Spacer */}
+        <div className="flex-1" />
+        
+        {/* Right Section - Matches TopNavbar right (1/6 width) */}
+        <div className="flex items-center gap-3 justify-end flex-shrink-0" style={{ width: '16.66%' }}>
+          <span 
+            className={`text-sm whitespace-nowrap uppercase ${marketStatusColor}`}
+            style={{ 
+              fontFamily: 'Hind, sans-serif', 
+              fontWeight: 300
+            }}
+            data-testid="text-market-status"
+          >
+            ⬤ {marketStatusText.toUpperCase()}
+          </span>
+          <span 
+            className="text-sm text-gray-400 whitespace-nowrap uppercase"
+            style={{ 
+              fontFamily: 'Hind, sans-serif', 
+              fontWeight: 300
+            }}
+            data-testid="text-current-time"
+          >
+            {time.toLocaleTimeString('en-US', { 
+              hour: '2-digit', 
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false 
+            })}
+          </span>
+          <Button 
+            variant="ghost" 
+            size="sm"
+            onClick={() => logoutMutation.mutate()}
+            disabled={logoutMutation.isPending}
+            data-testid="button-logout"
+            className="h-8 whitespace-nowrap uppercase"
+            style={{ 
+              fontFamily: 'Hind, sans-serif', 
+              fontWeight: 300
+            }}
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            LOGOUT
+          </Button>
+        </div>
+      </div>
+
+      {/* Row 2: News Ticker */}
+      <div className="h-9 bg-gradient-to-r from-gray-950 to-gray-900 border-b border-gray-800 overflow-hidden relative">
+        <div className="h-full flex items-center">
+          {/* Label Box */}
+          <div className="absolute left-0 top-0 h-full px-4 bg-gray-950 border-r border-gray-800 flex items-center z-10">
+            <span 
+              className="text-xs uppercase whitespace-nowrap"
+              style={{ 
+                fontFamily: 'Hind, sans-serif', 
+                fontWeight: 300,
+                color: `hsl(var(--header-breaking-news))`
+              }}
+              data-testid="label-breaking-news"
+            >
+              BREAKING NEWS
+            </span>
+          </div>
+          
+          {/* Scrolling Content */}
+          <div className="h-full flex items-center pl-40">
+            <div className="animate-marquee-slow whitespace-nowrap">
+              <span 
+                className="text-sm text-gray-300 inline-flex items-center gap-8"
+                style={{ fontFamily: 'Hind, sans-serif', fontWeight: 300 }}
+                data-testid="text-news-ticker"
+              >
+                <Link href="/news/marvel-phase-6" className="inline-flex items-center gap-2 underline hover:text-white transition-colors" data-testid="link-news-marvel-phase-6">
+                  <TrendingUp className="w-3 h-3 text-green-500 flex-shrink-0" />
+                  BREAKING: Marvel announces Phase 6 slate - collector interest surging
+                </Link>
+                <span>•</span>
+                <Link href="/news/superman-ath" className="inline-flex items-center gap-2 underline hover:text-white transition-colors" data-testid="link-news-superman-ath">
+                  <TrendingUp className="w-3 h-3 text-green-500 flex-shrink-0" />
+                  ALERT: Golden Age Superman #1 reaches new all-time high
+                </Link>
+                <span>•</span>
+                <Link href="/news/dc-restructuring" className="inline-flex items-center gap-2 underline hover:text-white transition-colors" data-testid="link-news-dc-restructuring">
+                  <TrendingUp className="w-3 h-3 text-green-500 flex-shrink-0" />
+                  UPDATE: DC Restructuring complete - institutional investors bullish
+                </Link>
+                <span>•</span>
+                <Link href="/news/amazing-fantasy-variant" className="inline-flex items-center gap-2 underline hover:text-white transition-colors" data-testid="link-news-amazing-fantasy-variant">
+                  <Minus className="w-3 h-3 text-yellow-500 flex-shrink-0" />
+                  EXCLUSIVE: Rare Amazing Fantasy #15 variant discovered - market impact expected
+                </Link>
+                <span>•</span>
+                <Link href="/news/alex-ross-auction" className="inline-flex items-center gap-2 underline hover:text-white transition-colors" data-testid="link-news-alex-ross-auction">
+                  <TrendingUp className="w-3 h-3 text-green-500 flex-shrink-0" />
+                  RECORD: Alex Ross original art auction breaks records
+                </Link>
+                <span>•</span>
+                <Link href="/news/comic-con-attendance" className="inline-flex items-center gap-2 underline hover:text-white transition-colors" data-testid="link-news-comic-con-attendance">
+                  <TrendingUp className="w-3 h-3 text-green-500 flex-shrink-0" />
+                  DATA: Comic-Con attendance up 300% - signaling strong market demand
+                </Link>
+                <span>•</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Row 3: Stock Ticker */}
+      <div className="h-9 bg-black border-b border-gray-800 overflow-hidden relative">
+        <div className="h-full flex items-center">
+          {/* Label Box */}
+          <div className="absolute left-0 top-0 h-full px-4 bg-black border-r border-gray-800 flex items-center z-10">
+            <span 
+              className="text-xs uppercase whitespace-nowrap"
+              style={{ 
+                fontFamily: 'Hind, sans-serif', 
+                fontWeight: 300,
+                color: `hsl(var(--header-stk-updates))`
+              }}
+              data-testid="label-stk-updates"
+            >
+              STK UPDATES
+            </span>
+          </div>
+          
+          {/* Scrolling Content */}
+          <div className="h-full flex items-center pl-40">
+            {tickerAssets && tickerAssets.length > 0 ? (
+              <div className="animate-marquee whitespace-nowrap">
+                {/* Duplicate content for seamless looping */}
+                {[0, 1].map((iteration) => (
+                  <span 
+                    key={iteration}
+                    className="text-sm inline-flex items-center gap-6 pr-6"
+                    style={{ fontFamily: 'Hind, sans-serif', fontWeight: 300 }}
+                    data-testid={iteration === 0 ? "text-stock-ticker" : undefined}
+                  >
+                    {tickerAssets.map((asset, idx) => (
+                      <span
+                        key={`${asset.symbol}-${idx}`}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <span className="text-gray-400">{asset.symbol}</span>
+                        <span className="text-white">${asset.currentPrice.toFixed(2)}</span>
+                        <span className={
+                          asset.trend === 'up' ? 'text-green-500' : 
+                          asset.trend === 'down' ? 'text-red-500' : 
+                          'text-yellow-500'
+                        }>
+                          {asset.trend === 'up' ? <TrendingUp className="w-3 h-3 inline" /> : 
+                           asset.trend === 'down' ? <TrendingDown className="w-3 h-3 inline" /> : 
+                           <span className="w-3 h-3 inline-block">•</span>}
+                          {asset.changePercent >= 0 ? '+' : ''}{asset.changePercent.toFixed(2)}%
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className="animate-marquee whitespace-nowrap">
+                <span 
+                  className="text-sm text-gray-500"
+                  style={{ fontFamily: 'Hind, sans-serif', fontWeight: 300 }}
+                >
+                  Loading market data...
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+================================================================================
+FILE: client/src/components/GlobalMarketClocks.tsx
+================================================================================
+
+import { useState, useEffect } from 'react';
+
+interface MarketStatus {
+  name: string;
+  city: string;
+  timezone: string;
+  status: 'open' | 'closed' | 'after-hours';
+  localTime: Date;
+  openTime: string;
+  closeTime: string;
+}
+
+function AnalogClock({ time, status }: { time: Date; status: MarketStatus['status'] }) {
+  const hours = time.getHours() % 12;
+  const minutes = time.getMinutes();
+  const seconds = time.getSeconds();
+  
+  const secondAngle = (seconds * 6) - 90;
+  const minuteAngle = (minutes * 6 + seconds * 0.1) - 90;
+  const hourAngle = (hours * 30 + minutes * 0.5) - 90;
+  
+  const getStatusColor = () => {
+    switch (status) {
+      case 'open': return 'stroke-green-400';
+      case 'after-hours': return 'stroke-yellow-400';
+      case 'closed': return 'stroke-red-400';
+    }
+  };
+  
+  const getFaceColor = () => {
+    switch (status) {
+      case 'open': return 'bg-green-500/20 border-green-400/40';
+      case 'after-hours': return 'bg-yellow-500/20 border-yellow-400/40';
+      case 'closed': return 'bg-red-500/20 border-red-400/40';
+    }
+  };
+
+  return (
+    <div className={`relative w-12 h-12 rounded-full border ${getFaceColor()} flex items-center justify-center`}>
+      <svg className="absolute w-full h-full" viewBox="0 0 100 100">
+        {[...Array(12)].map((_, i) => {
+          const angle = (i * 30 - 90) * (Math.PI / 180);
+          const x = 50 + 38 * Math.cos(angle);
+          const y = 50 + 38 * Math.sin(angle);
+          return (
+            <circle
+              key={i}
+              cx={x}
+              cy={y}
+              r={i % 3 === 0 ? 1.5 : 0.8}
+              className="fill-white/40"
+            />
+          );
+        })}
+        
+        <line
+          x1="50"
+          y1="50"
+          x2={50 + 25 * Math.cos(hourAngle * Math.PI / 180)}
+          y2={50 + 25 * Math.sin(hourAngle * Math.PI / 180)}
+          className={`${getStatusColor()} stroke-[2]`}
+          strokeLinecap="round"
+        />
+        
+        <line
+          x1="50"
+          y1="50"
+          x2={50 + 35 * Math.cos(minuteAngle * Math.PI / 180)}
+          y2={50 + 35 * Math.sin(minuteAngle * Math.PI / 180)}
+          className={`${getStatusColor()} stroke-[1.5]`}
+          strokeLinecap="round"
+        />
+        
+        <circle cx="50" cy="50" r="3" className={getStatusColor().replace('stroke', 'fill')} />
+      </svg>
+    </div>
+  );
+}
+
+export function GlobalMarketClocks() {
+  const [markets, setMarkets] = useState<MarketStatus[]>([]);
+
+  const getMarketStatus = (
+    timezone: string,
+    openHour: number,
+    closeHour: number,
+    hasExtendedHours: boolean = false,
+    extendedStart?: number,
+    extendedEnd?: number
+  ): 'open' | 'closed' | 'after-hours' => {
+    const now = new Date();
+    const marketTime = new Date(now.toLocaleString('en-US', { timeZone: timezone }));
+    const hour = marketTime.getHours();
+    const minute = marketTime.getMinutes();
+    const currentMinutes = hour * 60 + minute;
+    const openMinutes = openHour * 60;
+    const closeMinutes = closeHour * 60;
+
+    const dayOfWeek = marketTime.getDay();
+    if (dayOfWeek === 0 || dayOfWeek === 6) {
+      return 'closed';
+    }
+
+    if (hasExtendedHours && extendedStart !== undefined && extendedEnd !== undefined) {
+      const extendedStartMinutes = extendedStart * 60;
+      const extendedEndMinutes = extendedEnd * 60;
+      
+      if (currentMinutes >= extendedStartMinutes && currentMinutes < openMinutes) {
+        return 'after-hours';
+      }
+      
+      if (currentMinutes >= closeMinutes && currentMinutes < extendedEndMinutes) {
+        return 'after-hours';
+      }
+    }
+
+    if (currentMinutes >= openMinutes && currentMinutes < closeMinutes) {
+      return 'open';
+    }
+
+    return 'closed';
+  };
+
+  const getLocalTime = (timezone: string): Date => {
+    const now = new Date();
+    const timeString = now.toLocaleString('en-US', { timeZone: timezone });
+    return new Date(timeString);
+  };
+
+  const updateMarkets = () => {
+    const allMarkets = [
+      {
+        name: 'NYSE',
+        city: 'New York',
+        timezone: 'America/New_York',
+        status: getMarketStatus('America/New_York', 9.5, 16, true, 4, 20),
+        localTime: getLocalTime('America/New_York'),
+        openTime: '9:30 AM',
+        closeTime: '4:00 PM',
+      },
+      {
+        name: 'LSE',
+        city: 'London',
+        timezone: 'Europe/London',
+        status: getMarketStatus('Europe/London', 8, 16.5),
+        localTime: getLocalTime('Europe/London'),
+        openTime: '8:00 AM',
+        closeTime: '4:30 PM',
+      },
+      {
+        name: 'TSE',
+        city: 'Tokyo',
+        timezone: 'Asia/Tokyo',
+        status: getMarketStatus('Asia/Tokyo', 9, 15),
+        localTime: getLocalTime('Asia/Tokyo'),
+        openTime: '9:00 AM',
+        closeTime: '3:00 PM',
+      },
+      {
+        name: 'ASX',
+        city: 'Sydney',
+        timezone: 'Australia/Sydney',
+        status: getMarketStatus('Australia/Sydney', 10, 16),
+        localTime: getLocalTime('Australia/Sydney'),
+        openTime: '10:00 AM',
+        closeTime: '4:00 PM',
+      },
+    ];
+
+    setMarkets(allMarkets);
+  };
+
+  useEffect(() => {
+    updateMarkets();
+    const interval = setInterval(updateMarkets, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const getStatusBadge = (status: MarketStatus['status']) => {
+    switch (status) {
+      case 'open':
+        return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500/20 text-green-400 border border-green-400/30">OPEN</span>;
+      case 'after-hours':
+        return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-500/20 text-yellow-400 border border-yellow-400/30">PRE/POST</span>;
+      case 'closed':
+        return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-500/20 text-red-400 border border-red-400/30">CLOSED</span>;
+    }
+  };
+
+  return (
+    <div className="bg-[#252B3C] border-t border-white/10 px-6 py-3">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div className="text-white/70" style={{ fontSize: '14pt', fontFamily: 'Hind, sans-serif', fontWeight: 300 }}>
+          Global Markets
+        </div>
+        
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {markets.map((market) => (
+            <div 
+              key={market.name} 
+              className="flex items-center gap-3"
+              data-testid={`market-clock-${market.name.toLowerCase()}`}
+            >
+              <AnalogClock time={market.localTime} status={market.status} />
+              
+              <div className="flex flex-col">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-white font-medium font-mono text-sm">{market.name}</span>
+                  {getStatusBadge(market.status)}
+                </div>
+                <div className="text-white/60 font-mono text-xs">
+                  {market.localTime.toLocaleTimeString('en-US', {
+                    hour12: false,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                  })}
+                </div>
+                <div className="text-white/40 text-xs">
+                  {market.city}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+================================================================================
+FILE: client/src/components/dashboard/StockTicker.tsx
+================================================================================
+
+import { useState, useEffect, useRef } from 'react';
+import { TrendingUp, TrendingDown } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+
+interface TickerAsset {
+  symbol: string;
+  name: string;
+  currentPrice: number;
+  change: number;
+  changePercent: number;
+  era?: string;
+  float?: number;
+  volume24h?: number;
+}
+
+export function StockTicker() {
+  const [isPaused, setIsPaused] = useState(false);
+  const [isFlashing, setIsFlashing] = useState(false);
+  const previousDataRef = useRef<TickerAsset[]>([]);
+  
+  const { data: tickerAssets = [], dataUpdatedAt } = useQuery<TickerAsset[]>({
+    queryKey: ['/api/market/ticker'],
+    refetchInterval: 30000,
+  });
+
+  useEffect(() => {
+    if (tickerAssets.length > 0 && previousDataRef.current.length > 0) {
+      const hasChanged = tickerAssets.some((asset, idx) => 
+        previousDataRef.current[idx]?.currentPrice !== asset.currentPrice
+      );
+      
+      if (hasChanged) {
+        setIsFlashing(true);
+        setTimeout(() => setIsFlashing(false), 600);
+      }
+    }
+    previousDataRef.current = tickerAssets;
+  }, [dataUpdatedAt]);
+  
+  const duplicatedItems = [...tickerAssets, ...tickerAssets, ...tickerAssets];
+
+  return (
+    <div 
+      className={`bg-card/60 border-b border-border/50 overflow-hidden h-9 transition-all duration-300 ${isFlashing ? 'bg-primary/10' : ''}`}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      data-testid="stock-ticker"
+    >
+      <div className="flex items-center h-9">
+        <div 
+          className="bg-card px-4 h-full flex items-center text-xs text-muted-foreground shrink-0 border-r border-border"
+          style={{ fontFamily: 'Hind, sans-serif', fontWeight: 300 }}
+        >
+          LIVE QUOTES
+        </div>
+        
+        <div className="flex-1 overflow-hidden relative">
+          <div 
+            className={`flex gap-6 ${isPaused ? 'pause-stock-animation' : 'animate-stock-ticker'}`}
+            style={{ 
+              width: 'max-content',
+            }}
+          >
+            {duplicatedItems.map((item, index) => {
+              const isPositive = item.change >= 0;
+              
+              const eraTag = item.era === 'Golden Age' ? 'GOLDEN' : 
+                           item.era === 'Silver Age' ? 'SILVER' :
+                           item.era === 'Bronze Age' ? 'BRONZE' : null;
+              
+              const floatDisplay = item.float ? `${(item.float / 1000).toFixed(0)}K` : null;
+              
+              return (
+                <div
+                  key={`${item.symbol}-${index}`}
+                  className="flex items-center gap-2 text-xs whitespace-nowrap transition-all duration-500"
+                  style={{ fontFamily: 'Hind, sans-serif', fontWeight: 300 }}
+                  data-testid={`ticker-item-${item.symbol}`}
+                >
+                  <span className="text-foreground transition-colors duration-500">{item.symbol}</span>
+                  {eraTag && (
+                    <span className="px-1 py-0.5 text-[10px] bg-primary/20 text-primary rounded transition-all duration-500">
+                      {eraTag}
+                    </span>
+                  )}
+                  <span className="text-muted-foreground transition-all duration-500">${item.currentPrice.toFixed(2)}</span>
+                  <span className={`flex items-center gap-0.5 transition-colors duration-500 ${isPositive ? 'text-green-500' : 'text-red-500'}`}>
+                    {isPositive ? (
+                      <TrendingUp className="w-3 h-3" />
+                    ) : (
+                      <TrendingDown className="w-3 h-3" />
+                    )}
+                    {isPositive ? '+' : ''}{item.changePercent.toFixed(2)}%
+                  </span>
+                  {floatDisplay && (
+                    <span className="text-[10px] text-muted-foreground/60 transition-all duration-500">
+                      {floatDisplay} float
+                    </span>
+                  )}
+                  <span className="text-border">|</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      
+      <style>{`
+        @keyframes stock-ticker {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-33.333%);
+          }
+        }
+        
+        .animate-stock-ticker {
+          animation: stock-ticker 81s linear infinite;
+          will-change: transform;
+        }
+        
+        .pause-stock-animation {
+          animation-play-state: paused;
+        }
+      `}</style>
+    </div>
+  );
+}
+
+================================================================================
+FILE: client/src/components/dashboard/NewsTicker.tsx
+================================================================================
+
+import { useQuery } from '@tanstack/react-query';
+import { ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { usePollingInterval } from '@/hooks/usePollingInterval';
+
+interface NewsItem {
+  id: string;
+  headline: string;
+  url: string;
+  publishedAt: string;
+  source: string;
+}
+
+export function NewsTicker() {
+  const [isPaused, setIsPaused] = useState(false);
+  const pollingInterval = usePollingInterval();
+  
+  // Fetch real news from RSS feeds with tier-based polling
+  const { data: news = [], isLoading, error } = useQuery<NewsItem[]>({
+    queryKey: ['/api/news/rss', `tier-${pollingInterval}`],
+    refetchInterval: pollingInterval,
+    refetchIntervalInBackground: true,
+    staleTime: 0, // Always fetch fresh data on interval
+    retry: 3,
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+  });
+  
+  if (error) {
+    console.error('Failed to fetch news:', error);
+  }
+  
+  // Duplicate news items for seamless loop
+  const tickerItems = news.length > 0 ? [...news, ...news] : [];
+  
+  if (isLoading || tickerItems.length === 0) {
+    return (
+      <div className="bg-card/80 border-b border-border overflow-hidden">
+        <div className="flex items-center h-12">
+          <div className="bg-primary px-4 h-full flex items-center  text-sm text-primary-foreground shrink-0">
+            BREAKING NEWS
+          </div>
+          <div className="flex-1 flex items-center justify-center">
+            <span className="text-sm text-muted-foreground">Loading latest comic book news...</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div 
+      className="bg-card/80 border-b border-border overflow-hidden"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      data-testid="news-ticker"
+    >
+      <div className="flex items-center h-12">
+        <div className="bg-primary px-4 h-full flex items-center font-mono text-xs text-primary-foreground shrink-0">
+          BREAKING NEWS
+        </div>
+        
+        <div className="flex-1 overflow-hidden relative">
+          <div 
+            className={`flex gap-8 ${isPaused ? 'pause-animation' : 'animate-ticker'}`}
+            style={{ 
+              width: 'max-content',
+            }}
+          >
+            {tickerItems.map((item, index) => (
+              <a
+                key={`${item.id}-${index}`}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-xs font-mono whitespace-nowrap hover:underline transition-colors text-foreground hover:text-primary"
+                data-testid={`news-item-${item.id}`}
+              >
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary" />
+                <span>{item.headline}</span>
+                <span className="text-xs text-muted-foreground">({item.source})</span>
+                <ExternalLink className="w-3 h-3 opacity-50" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      <style>{`
+        @keyframes ticker {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        
+        .animate-ticker {
+          animation: ticker 240s linear infinite;
+        }
+        
+        .pause-animation {
+          animation-play-state: paused;
+        }
+      `}</style>
+    </div>
+  );
+}
+
+================================================================================
+FILE: client/src/components/dashboard/WorldClocks.tsx
+================================================================================
+
+import React from "react";
+import { MARKETS } from "../../lib/worldMarkets";
+import { getMarketStateFor } from "../../lib/worldClockEngine";
+
+const STATE_COLOR = {
+  premarket: "#ffaa33",
+  open: "#00ff90",
+  afterhours: "#33aaff",
+  closed: "#777777",
+  weekend: "#ff3377",
+  holiday: "#ff4444",
+  unknown: "#ffffff"
+};
+
+export function WorldClocksTop() {
+  const entries = Object.entries(MARKETS);
+
+  return (
+    <div style={{ display: "flex", overflowX: "auto", padding: "0.5rem", background:"#111" }}>
+      {entries.map(([key, m]) => {
+        const state = getMarketStateFor(key);
+        const color = STATE_COLOR[state];
+
+        const time = new Date().toLocaleTimeString("en-US", {
+          timeZone: m.tz,
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        return (
+          <div key={key}
+            style={{
+              minWidth: "140px",
+              marginRight: "1rem",
+              padding: "0.3rem 0.6rem",
+              background:"#000",
+              border:"1px solid #222",
+              borderRadius:"10px",
+              color:"#fff"
+            }}
+          >
+            <div style={{ fontSize:"0.8rem", opacity:0.8 }}>{key}</div>
+            <div style={{ fontSize:"1.2rem" }}>{time}</div>
+            <div style={{ fontSize:"0.75rem", marginTop:"0.2rem", color }}>
+              {state.toUpperCase()}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function WorldClocksFooter() {
+  return (
+    <div style={{
+      padding:"0.5rem",
+      background:"#111",
+      color:"#666",
+      textAlign:"center",
+      fontSize:"0.75rem"
+    }}>
+      Market hours reflected in local exchange timezones.
+    </div>
+  );
+}
+
+################################################################################
+#                                                                              #
+#                       PART 4: VERSION COMPARISON                             #
+#                                                                              #
+################################################################################
+
+================================================================================
+FILE: standalone_pricing_module/VERSION_COMPARISON.md
+================================================================================
+
+# PANEL PROFITS PRICING MODULE - VERSION COMPARISON
+
+## November 16th Server Files vs New Standalone Module
+
+This document compares the original server-side pricing files with the new portable standalone module.
+
+---
+
+## FILE OVERVIEW
+
+### November 16th Server Version (2 files, 977 lines total)
+
+| File | Lines | Location |
+|------|-------|----------|
+| `unifiedPricingEngine.ts` | 515 | `server/services/` |
+| `marketPricingService.ts` | 462 | `server/services/` |
+
+### New Standalone Module (4 files, ~1,450 lines total)
+
+| File | Lines | Purpose |
+|------|-------|---------|
+| `PanelProfitsPricingEngine.ts` | 1,159 | Complete pricing engine |
+| `PRICING_CHEAT_SHEET.md` | 284 | Quick reference guide |
+| `index.ts` | 37 | Entry point |
+| `README.md` | 90 | Usage documentation |
+
+---
+
+## DETAILED COMPARISON
+
+### SECTION 1: ERA CONFIGURATIONS
+
+#### November 16th Version (unifiedPricingEngine.ts)
+```typescript
+private readonly eraConfigs: Record<Era, EraConfig> = {
+  golden: {
+    baseMarketValue: 1050000000,
+    totalSupply: 3000,
+    sharesPerCopy: 100,
+    yearRange: [1938, 1955]
+  },
+  silver: {
+    baseMarketValue: 800000000,
+    totalSupply: 8000,
+    sharesPerCopy: 100,
+    yearRange: [1956, 1970]
+  },
+  bronze: {
+    baseMarketValue: 750000000,
+    totalSupply: 15000,
+    sharesPerCopy: 100,
+    yearRange: [1971, 1985]
+  },
+  modern: {
+    baseMarketValue: 300000000,
+    totalSupply: 20000,
+    sharesPerCopy: 100,
+    yearRange: [1986, 2025]
+  },
+  // Manga eras
+  tezuka: { baseMarketValue: 850000000, totalSupply: 10000, sharesPerCopy: 100, yearRange: [1945, 1970] },
+  shonen: { baseMarketValue: 500000000, totalSupply: 12000, sharesPerCopy: 100, yearRange: [1970, 1999] },
+  digital: { baseMarketValue: 250000000, totalSupply: 18000, sharesPerCopy: 100, yearRange: [2000, 2025] }
+};
+```
+
+#### NEW Standalone Version (PanelProfitsPricingEngine.ts)
+```typescript
+export const ERA_CONFIGS: Record<ComicEra, {
+  baseMarketValue: number;
+  totalSupply: number;
+  sharesPerCopy: number;
+  yearStart: number;
+  yearEnd: number;
+  confidenceMin: number;    // NEW: Confidence range
+  confidenceMax: number;    // NEW: Confidence range
+  survivalRateMin: number;  // NEW: Survival rate range
+  survivalRateMax: number;  // NEW: Survival rate range
+}> = {
+  golden: {
+    baseMarketValue: 1_050_000_000,
+    totalSupply: 3_000,
+    sharesPerCopy: 100,
+    yearStart: 1938,
+    yearEnd: 1955,
+    confidenceMin: 0.10,    // NEW
+    confidenceMax: 0.25,    // NEW
+    survivalRateMin: 0.05,  // NEW
+    survivalRateMax: 0.15   // NEW
+  },
+  // ... same pattern for other eras with confidence/survival additions
+};
+```
+
+**DIFFERENCE:** New version adds `confidenceMin`, `confidenceMax`, `survivalRateMin`, `survivalRateMax` per era for float mechanics.
+
+---
+
+### SECTION 2: GRADING COMPANY MODIFIERS
+
+#### November 16th Version
+**NOT PRESENT** - No grading company support
+
+#### NEW Standalone Version
+```typescript
+export const GRADING_COMPANY_MODIFIERS: Record<GradingCompany, number> = {
+  CGC: 1.0,    // Industry standard (baseline)
+  CBCS: 0.90,  // 90% of CGC value
+  PGX: 0.75    // 75% of CGC value
+};
+```
+
+**DIFFERENCE:** Completely new feature for slabbed comic pricing.
+
+---
+
+### SECTION 3: LABEL TYPE MODIFIERS
+
+#### November 16th Version
+**NOT PRESENT** - No label type support
+
+#### NEW Standalone Version
+```typescript
+export const LABEL_TYPE_MODIFIERS: Record<LabelType, number> = {
+  'Universal': 1.0,           // Blue label - baseline
+  'Signature Series': 1.30,   // Yellow label - 30% premium
+  'Restored': 0.60,           // Purple label - 40% discount
+  'Qualified': 0.85           // Green label - 15% discount
+};
+```
+
+**DIFFERENCE:** Completely new feature for authenticated signature and restoration handling.
+
+---
+
+### SECTION 4: GRADE PRICE MULTIPLIERS
+
+#### November 16th Version
+**NOT PRESENT** - No numeric grade multipliers
+
+#### NEW Standalone Version
+```typescript
+export const GRADE_MULTIPLIERS: Record<string, number> = {
+  '10.0': 20.0,
+  '9.9': 17.0,
+  '9.8': 15.0,
+  '9.6': 10.0,
+  '9.4': 7.0,
+  '9.2': 5.0,
+  '9.0': 4.0,
+  '8.5': 3.0,
+  '8.0': 2.5,
+  '7.5': 2.2,
+  '7.0': 2.0,
+  '6.5': 1.7,
+  '6.0': 1.5,
+  '5.5': 1.3,
+  '5.0': 1.2,
+  '4.5': 1.1,
+  '4.0': 1.0,  // Base grade
+  '3.5': 0.9,
+  '3.0': 0.8,
+  '2.5': 0.7,
+  '2.0': 0.6,
+  '1.5': 0.5,
+  '1.0': 0.4,
+  '0.5': 0.3
+};
+```
+
+**DIFFERENCE:** 24 grade levels with multipliers from 0.3x to 20.0x.
+
+---
+
+### SECTION 5: FRANCHISE TIER WEIGHTS
+
+#### November 16th Version (unifiedPricingEngine.ts)
+```typescript
+private readonly franchiseTiers: Record<number, FranchiseTier> = {
+  1: { weight: 0.35, description: 'Flagship Heroes (Superman, Spider-Man, Batman)' },
+  2: { weight: 0.15, description: 'Variants & Second-Gen (Miles Morales, All-Star)' },
+  3: { weight: -0.10, description: 'Sidekicks (Robin, Bucky, Kid Flash)' },
+  4: { weight: -0.25, description: 'Henchmen & Minor Villains' }
+};
+```
+
+#### NEW Standalone Version
+```typescript
+export const FRANCHISE_TIERS: Record<1 | 2 | 3 | 4, {
+  weight: number;
+  description: string;
+  examples: string[];  // NEW: Added examples
+}> = {
+  1: {
+    weight: 1.35,  // CHANGED from 0.35 additive to 1.35 multiplicative
+    description: 'Top-tier iconic characters with massive media presence',
+    examples: ['Superman', 'Batman', 'Spider-Man', 'Wonder Woman', 'Iron Man', 'Captain America']
+  },
+  2: {
+    weight: 1.15,  // CHANGED from 0.15 additive to 1.15 multiplicative
+    description: 'Popular characters with significant media adaptations',
+    examples: ['Miles Morales', 'Aquaman', 'Flash', 'Black Panther', 'Wolverine', 'Deadpool']
+  },
+  3: {
+    weight: 0.90,  // CHANGED from -0.10 additive to 0.90 multiplicative
+    description: 'Supporting characters and legacy heroes',
+    examples: ['Robin', 'Bucky', 'Kid Flash', 'War Machine', 'Batgirl', 'She-Hulk']
+  },
+  4: {
+    weight: 0.75,  // CHANGED from -0.25 additive to 0.75 multiplicative
+    description: 'Minor characters, henchmen, and deep-cut heroes',
+    examples: ['Henchmen', 'Minor villains', 'One-shot characters', 'Regional heroes']
+  }
+};
+```
+
+**DIFFERENCE:** 
+- Changed from additive weights (0.35, 0.15, -0.10, -0.25) to multiplicative weights (1.35, 1.15, 0.90, 0.75)
+- Added character examples array
+- Expanded descriptions
+
+---
+
+### SECTION 6: CREATOR TIER WEIGHTS
+
+#### November 16th Version (unifiedPricingEngine.ts)
+```typescript
+private readonly creatorTiers: Record<number, FranchiseTier> = {
+  1: { weight: 0.40, description: 'Legends (Stan Lee, Kirby, Kane, Finger)' },
+  2: { weight: 0.22, description: 'Superstars (Claremont, Dell\'Otto, Miller)' },
+  3: { weight: 0.10, description: 'Top Artists (Adam Hughes, Alex Ross)' },
+  4: { weight: -0.20, description: 'Unknowns & New Creators' }
+};
+```
+
+#### NEW Standalone Version
+```typescript
+export const CREATOR_TIERS: Record<1 | 2 | 3 | 4, {
+  weight: number;
+  description: string;
+  examples: string[];  // NEW: Added examples
+}> = {
+  1: {
+    weight: 1.40,  // CHANGED from 0.40 additive to 1.40 multiplicative
+    description: 'Legendary creators who defined the medium',
+    examples: ['Stan Lee', 'Jack Kirby', 'Bob Kane', 'Bill Finger', 'Jerry Siegel', 'Joe Shuster']
+  },
+  2: {
+    weight: 1.22,  // CHANGED from 0.22 additive to 1.22 multiplicative
+    description: 'Highly influential modern masters',
+    examples: ['Chris Claremont', 'Frank Miller', 'Todd McFarlane', 'Jim Lee', "Gabriele Dell'Otto"]
+  },
+  3: {
+    weight: 1.10,  // CHANGED from 0.10 additive to 1.10 multiplicative
+    description: 'Established professionals with strong followings',
+    examples: ['Adam Hughes', 'Alex Ross', 'Fiona Staples', 'Scott Snyder', 'Brian Azzarello']
+  },
+  4: {
+    weight: 0.80,  // CHANGED from -0.20 additive to 0.80 multiplicative
+    description: 'Emerging or lesser-known creators',
+    examples: ['New artists', 'Indie creators', 'Unknown writers']
+  }
+};
+```
+
+**DIFFERENCE:** Same pattern as franchise tiers - multiplicative weights with examples.
+
+---
+
+### SECTION 7: FLOAT MECHANICS
+
+#### November 16th Version
+**NOT PRESENT** - No float calculation
+
+#### NEW Standalone Version
+```typescript
+/**
+ * FLOAT CALCULATION
+ * Master Formula: floatEstimate = printRun × survivalRate × (1 + (1 - confidenceLevel))
+ */
+export function calculateFloat(params: {
+  printRun: number;
+  year: number;
+  era?: ComicEra;
+  customSurvivalRate?: number;
+  customConfidence?: number;
+}): FloatCalculation {
+  const { printRun, year, customSurvivalRate, customConfidence } = params;
+  
+  const era = params.era || determineEra(year);
+  const eraConfig = ERA_CONFIGS[era];
+  
+  const survivalRate = customSurvivalRate ?? 
+    (eraConfig.survivalRateMin + eraConfig.survivalRateMax) / 2;
+  
+  const confidenceLevel = customConfidence ?? 
+    (eraConfig.confidenceMin + eraConfig.confidenceMax) / 2;
+  
+  const floatEstimate = Math.floor(
+    printRun * survivalRate * (1 + (1 - confidenceLevel))
+  );
+  
+  return {
+    floatEstimate,
+    printRun,
+    survivalRate,
+    confidenceLevel,
+    era
+  };
+}
+```
+
+**DIFFERENCE:** Completely new feature for estimating surviving, tradable copies.
+
+---
+
+### SECTION 8: PPIX 100 SCORING FORMULAS
+
+#### November 16th Version
+**NOT PRESENT** - No scoring formulas
+
+#### NEW Standalone Version
+
+**Total Comic Score (TCS):**
+```typescript
+// TCS = (S × 0.30) + (CI × 0.25) + (II × 0.20) + (FP × 0.15) + (SI × 0.10)
+export function calculateTotalComicScore(params: {
+  scarcity: number;           // S: 0-100
+  culturalImpact: number;     // CI: 0-100
+  industryInnovation: number; // II: 0-100
+  financialPerformance: number; // FP: 0-100
+  secondaryInfluencers: number; // SI: 0-100
+}): number;
+```
+
+**Character Score (CS):**
+```typescript
+// CS = (CR × 0.4) + (NI × 0.3) + (MAI × 0.3)
+export function calculateCharacterScore(params: {
+  culturalRelevance: number;  // CR: 0-100
+  narrativeImportance: number; // NI: 0-100
+  mediaAdaptationImpact: number; // MAI: 0-100
+}): number;
+```
+
+**Creator Bond Score (CRE):**
+```typescript
+// CRE = (L × 0.4) + (O × 0.3) + (P × 0.3)
+export function calculateCreatorBondScore(params: {
+  legacy: number;      // L: 0-100
+  output: number;      // O: 0-100
+  popularity: number;  // P: 0-100
+}): number;
+```
+
+**Panel Profit Score (PPS):**
+```typescript
+// PPS = (VN × 0.4) + (RC × 0.2) + (MI × 0.2) + (RA × 0.1) + (N × 0.1)
+export function calculatePanelProfitScore(params: {
+  visualNotoriety: number;   // VN: 0-100
+  repeatCitation: number;    // RC: 0-100
+  mediaInfluence: number;    // MI: 0-100
+  rarity: number;            // RA: 0-100
+  newsRelevance: number;     // N: 0-100
+}): number;
+```
+
+**Variant Modifier (VM):**
+```typescript
+// VM = (ArtistPopularity × 0.3) + (PrintRatioScarcity × 0.5) + (MediaBoost × 0.2)
+export function calculateVariantModifier(params: {
+  artistPopularity: number;    // 0-100
+  printRatioScarcity: number;  // 0-100
+  mediaBoost: number;          // 0-100
+}): number;
+```
+
+**DIFFERENCE:** 5 new scoring formulas for comprehensive asset valuation.
+
+---
+
+### SECTION 9: TICKER GENERATION
+
+#### November 16th Version (marketPricingService.ts)
+```typescript
+private generateSymbol(name: string, prefix?: string): string {
+  const cleanName = name.replace(/[^a-zA-Z\s]/g, '').trim();
+  const words = cleanName.split(' ');
+  
+  let symbol = '';
+  if (words.length === 1) {
+    symbol = words[0].substring(0, 4).toUpperCase();
+  } else if (words.length === 2) {
+    symbol = (words[0].substring(0, 2) + words[1].substring(0, 2)).toUpperCase();
+  } else {
+    symbol = words.map(word => word.charAt(0)).join('').substring(0, 4).toUpperCase();
+  }
+  
+  return prefix ? `${symbol}-${prefix}` : symbol;
+}
+```
+
+#### NEW Standalone Version
+```typescript
+// 15+ ticker generators for all asset classes
+
+export function generateBaseTicker(name: string, targetLength: number = 4): string;
+export function generateHierarchicalTicker(params: { series, year, category, index }): string;
+export function generateGradedSymbol(params: { title, issue, grader, grade, labelType }): string;
+export function generateOptionTicker(params: { baseTicker, month, year, strikePrice, type, isLEAP }): string;
+export function generateBondTicker(params: { baseTicker, month, year, couponRate }): string;
+export function generateETFTicker(seriesCode: string): string;
+export function generateFuturesTicker(params: { baseTicker, month, year }): string;
+export function generateWarrantTicker(params: { baseTicker, year }): string;
+export function generateNFTTicker(baseTicker: string): string;
+export function generateTokenizedTicker(baseTicker: string): string;
+export function generateFractionalTicker(baseTicker: string): string;
+
+// Example outputs:
+// Graded Comic: "ASM.#129.CGC.9.8.SS"
+// Call Option: "BATM.MAR.2025.100.C"
+// LEAP: "BATM.JAN.2027.200.C.LEAP"
+// Bond: "MRV.DEC.2030.5.0"
+// ETF: "MRV.ETF"
+// NFT: "BATM.NFT"
+```
+
+**DIFFERENCE:** Expanded from 1 basic function to 11 specialized ticker generators.
+
+---
+
+### SECTION 10: BOND PRICING
+
+#### November 16th Version (unifiedPricingEngine.ts)
+```typescript
+private calculateBondPrice(input: PricingInput): PricingResult {
+  const par = 1000;
+  const couponRate = input.couponRate || 0.05;
+  const yearsToMaturity = input.yearsToMaturity || 10;
+  const creditRating = input.creditRating || 'minor';
+  
+  const creditSpreads = {
+    major: 0.02,
+    minor: 0.04,
+    indie: 0.06
+  };
+  
+  // Simplified calculation
+  const baseRiskFree = 0.03;
+  const bondYield = baseRiskFree + creditSpreads[creditRating];
+  const coupon = couponRate * par;
+  const bondValue = (coupon * yearsToMaturity + par) / Math.pow(1 + bondYield, yearsToMaturity);
+  // ...
+}
+```
+
+#### NEW Standalone Version
+```typescript
+export type CreditRating = 'AAA' | 'AA+' | 'AA' | 'AA-' | 'A+' | 'A' | 'A-' | 
+                           'BBB+' | 'BBB' | 'BBB-' | 'BB+' | 'BB' | 'B' | 'CCC' | 'D';
+
+function getCreditSpread(rating: CreditRating): number {
+  const spreads: Record<CreditRating, number> = {
+    'AAA': 0.005,   // 0.50%
+    'AA+': 0.008,   // 0.80%
+    'AA': 0.010,    // 1.00%
+    'AA-': 0.012,   // 1.20%
+    'A+': 0.015,    // 1.50%
+    'A': 0.018,     // 1.80%
+    'A-': 0.022,    // 2.20%
+    'BBB+': 0.028,  // 2.80%
+    'BBB': 0.035,   // 3.50%
+    'BBB-': 0.045,  // 4.50%
+    'BB+': 0.060,   // 6.00%
+    'BB': 0.080,    // 8.00%
+    'B': 0.120,     // 12.00%
+    'CCC': 0.180,   // 18.00%
+    'D': 0.500      // 50.00%
+  };
+  return spreads[rating] ?? 0.05;
+}
+
+export function calculateBondPrice(params: BondParams): number {
+  // Full present value of cash flows calculation
+  // Supports annual, semi-annual, quarterly payments
+  // Uses proper credit spread adjustments
+}
+```
+
+**DIFFERENCE:** 
+- 3 credit ratings → 15 credit ratings
+- Simple formula → Full present value cash flow calculation
+- Added payment frequency support
+
+---
+
+### SECTION 11: OPTIONS PRICING
+
+#### November 16th Version
+**NOT PRESENT** - No options pricing
+
+#### NEW Standalone Version
+```typescript
+export interface OptionParams {
+  underlyingPrice: number;
+  strikePrice: number;
+  timeToExpiry: number; // In years
+  riskFreeRate: number;
+  volatility: number;
+  optionType: OptionType; // 'C' or 'P'
+}
+
+export function calculateOptionPrice(params: OptionParams): number {
+  const { underlyingPrice, strikePrice, timeToExpiry, riskFreeRate, volatility, optionType } = params;
+  
+  const intrinsicValue = optionType === 'C' 
+    ? Math.max(0, underlyingPrice - strikePrice)
+    : Math.max(0, strikePrice - underlyingPrice);
+  
+  const timeValue = underlyingPrice * volatility * Math.sqrt(timeToExpiry) * 0.4;
+  
+  let optionPrice = intrinsicValue + timeValue;
+  
+  const discountFactor = Math.exp(-riskFreeRate * timeToExpiry);
+  optionPrice *= discountFactor;
+  
+  return Math.max(0.01, Math.round(optionPrice * 100) / 100);
+}
+```
+
+**DIFFERENCE:** Completely new feature for pricing call/put options.
+
+---
+
+### SECTION 12: ETF PRICING
+
+#### November 16th Version
+**NOT PRESENT** - No ETF NAV calculation
+
+#### NEW Standalone Version
+```typescript
+export interface ETFComponent {
+  symbol: string;
+  price: number;
+  weight: number;
+}
+
+export function calculateETFNav(params: {
+  components: ETFComponent[];
+  expenseRatio: number;
+  shareOutstanding: number;
+}): number {
+  const { components, expenseRatio, shareOutstanding } = params;
+  
+  const totalAssetValue = components.reduce((sum, comp) => sum + (comp.price * comp.weight), 0);
+  const navBeforeExpenses = totalAssetValue / shareOutstanding;
+  const dailyExpense = expenseRatio / 365;
+  
+  return Math.round(navBeforeExpenses * (1 - dailyExpense) * 100) / 100;
+}
+```
+
+**DIFFERENCE:** Completely new feature for calculating ETF net asset value.
+
+---
+
+### SECTION 13: DATABASE DEPENDENCIES
+
+#### November 16th Version (marketPricingService.ts)
+```typescript
+import { comicDataService } from './comicDataService.js';
+
+// Uses external Marvel API
+const characters = await comicDataService.fetchMarvelCharacters(50, offset);
+const superHeroData = await comicDataService.fetchSuperHero(character.name);
+const comics = await comicDataService.fetchMarvelComics(100, 0);
+```
+
+#### NEW Standalone Version
+```typescript
+// NO IMPORTS
+// NO DATABASE DEPENDENCIES
+// NO API CALLS
+// Pure calculation functions only
+```
+
+**DIFFERENCE:** Standalone module has ZERO external dependencies.
+
+---
+
+### SECTION 14: RANDOMNESS/VOLATILITY
+
+#### November 16th Version (marketPricingService.ts)
+```typescript
+// Add market volatility
+const volatilityFactor = 0.85 + (Math.random() * 0.3); // 0.85 to 1.15
+return Math.floor(basePrice * volatilityFactor);
+
+// Random volume
+const baseVolume = Math.max(1000, Math.floor(avgPrice * 20));
+const volume = baseVolume + Math.floor(Math.random() * baseVolume);
+```
+
+#### NEW Standalone Version
+```typescript
+// NO RANDOMNESS
+// All calculations are deterministic
+// Same inputs always produce same outputs
+```
+
+**DIFFERENCE:** Standalone module is fully deterministic for consistent pricing.
+
+---
+
+## SUMMARY TABLE
+
+| Feature | Nov 16 Server | New Standalone |
+|---------|---------------|----------------|
+| Era Configs | ✅ Basic | ✅ + Survival/Confidence |
+| Grading Companies | ❌ | ✅ CGC/CBCS/PGX |
+| Label Types | ❌ | ✅ Universal/SS/Restored/Qualified |
+| Grade Multipliers | ❌ | ✅ 24 levels (0.5-10.0) |
+| Franchise Tiers | ✅ Additive | ✅ Multiplicative |
+| Creator Tiers | ✅ Additive | ✅ Multiplicative |
+| Float Mechanics | ❌ | ✅ Full formula |
+| PPIX Scoring | ❌ | ✅ 5 formulas |
+| Ticker Generation | ✅ Basic (1) | ✅ Full (11 generators) |
+| Bond Pricing | ✅ Simple | ✅ Full PV calculation |
+| Options Pricing | ❌ | ✅ Black-Scholes simplified |
+| ETF NAV | ❌ | ✅ Component-weighted |
+| Database Required | ✅ Yes | ❌ No |
+| Randomness | ✅ Yes | ❌ No (deterministic) |
+| Portable | ❌ Server-bound | ✅ Any backend |
+
+---
+
+## MIGRATION NOTES
+
+When migrating from November 16th server files to the standalone module:
+
+1. **Replace class instance** with function imports:
+   ```typescript
+   // OLD
+   import { unifiedPricingEngine } from './services/unifiedPricingEngine';
+   const result = unifiedPricingEngine.calculatePrice(input);
+   
+   // NEW
+   import PricingEngine from './standalone_pricing_module';
+   const result = PricingEngine.calculateAssetPrice(input);
+   ```
+
+2. **Update tier weight handling** - weights are now multiplicative, not additive
+
+3. **Add grading parameters** for slabbed comics:
+   ```typescript
+   // NEW parameters available
+   grade: '9.8',
+   grader: 'CGC',
+   labelType: 'Signature Series'
+   ```
+
+4. **Remove randomness handling** - prices are now deterministic
+
+5. **Add float calculations** for supply estimates:
+   ```typescript
+   const float = PricingEngine.calculateFloat({
+     printRun: 100000,
+     year: 1974,
+     era: 'bronze'
+   });
+   ```
+
+---
+
+*Generated for Panel Profits - October 9-10, 2025 Standalone Module*
+*For Linode Backend Integration*
+
+================================================================================
+                         END OF COMPLETE PACKAGE
+================================================================================
+Total: 12 files
+- Nov 16th Stubs: 2 files
+- Standalone Module: 4 files  
+- UI Components: 5 files
+- Documentation: 1 file
+================================================================================

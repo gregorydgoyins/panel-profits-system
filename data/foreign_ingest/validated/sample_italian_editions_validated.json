@@ -1,0 +1,62 @@
+[
+  {
+    "series_title": "Batman",
+    "issue_number": "1",
+    "publication_year": 1966,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Batman",
+    "reprint_of": "dc_batman_1_us_1940",
+    "variant_key": "direct",
+    "publisher_slug": "editoriale_corno",
+    "series_slug": "batman",
+    "foreign_canonical_key": "editoriale_corno_batman_1_IT_1966"
+  },
+  {
+    "series_title": "L'Uomo Ragno",
+    "issue_number": "1",
+    "publication_year": 1970,
+    "publisher": "Editoriale Corno",
+    "country": "IT",
+    "language": "Italian",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editoriale_corno",
+    "series_slug": "l_uomo_ragno",
+    "foreign_canonical_key": "editoriale_corno_l_uomo_ragno_1_IT_1970"
+  },
+  {
+    "series_title": "Tintin",
+    "issue_number": null,
+    "publication_year": 1954,
+    "publisher": "Casterman",
+    "country": "FR",
+    "language": "French",
+    "format": "album",
+    "original_series": null,
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "casterman",
+    "series_slug": "tintin",
+    "foreign_canonical_key": "casterman_tintin_album_FR_1954"
+  },
+  {
+    "series_title": "El Asombroso Spider-Man",
+    "issue_number": "1",
+    "publication_year": 1977,
+    "publisher": "Editorial Novaro",
+    "country": "MX",
+    "language": "Spanish",
+    "format": "single_issue",
+    "original_series": "Amazing Spider-Man",
+    "reprint_of": null,
+    "variant_key": "direct",
+    "publisher_slug": "editorial_novaro",
+    "series_slug": "el_asombroso_spider_man",
+    "foreign_canonical_key": "editorial_novaro_el_asombroso_spider_man_1_MX_1977"
+  }
+]

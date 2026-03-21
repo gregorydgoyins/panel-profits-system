@@ -1,0 +1,1 @@
+const express=require('express');const r=express.Router();const fs=require('fs');const p=require('path');const bots=p.join(__dirname,'..','bots');fs.readdirSync(bots).forEach(f=>{const b=require(p.join(bots,f));r.get('/'+f.replace('.js',''),(req,res)=>res.json(b.run()));});module.exports=r;

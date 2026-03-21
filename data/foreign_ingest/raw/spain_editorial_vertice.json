@@ -1,0 +1,52 @@
+[
+  {
+    "series_title": "Spiderman",
+    "issue_number": "1",
+    "publication_year": 1969,
+    "publisher": "Editorial Vertice",
+    "country": "ES",
+    "language": "Spanish",
+    "format": "digest",
+    "original_series": "Amazing Spider-Man"
+  },
+  {
+    "series_title": "Capitan America",
+    "issue_number": "1",
+    "publication_year": 1969,
+    "publisher": "Editorial Vertice",
+    "country": "ES",
+    "language": "Spanish",
+    "format": "digest",
+    "original_series": "Captain America"
+  },
+  {
+    "series_title": "La Masa",
+    "issue_number": "1",
+    "publication_year": 1970,
+    "publisher": "Editorial Vertice",
+    "country": "ES",
+    "language": "Spanish",
+    "format": "digest",
+    "original_series": "Incredible Hulk"
+  },
+  {
+    "series_title": "Patrulla-X",
+    "issue_number": "1",
+    "publication_year": 1969,
+    "publisher": "Editorial Vertice",
+    "country": "ES",
+    "language": "Spanish",
+    "format": "digest",
+    "original_series": "X-Men"
+  },
+  {
+    "series_title": "Los Vengadores",
+    "issue_number": "1",
+    "publication_year": 1969,
+    "publisher": "Editorial Vertice",
+    "country": "ES",
+    "language": "Spanish",
+    "format": "digest",
+    "original_series": "Avengers"
+  }
+]

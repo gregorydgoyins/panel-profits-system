@@ -1,0 +1,50 @@
+{
+  "source": "video",
+  "file_hash": "d8b855370c842d17",
+  "duration_seconds": 150,
+  "segments": [
+    {
+      "t_start": 0,
+      "t_end": 15,
+      "text": "Host: Welcome to the show",
+      "confidence": 0.9082941330511027,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 15,
+      "t_end": 30,
+      "text": "Guest: Thanks for having me",
+      "confidence": 0.7682601519605968,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 30,
+      "t_end": 60,
+      "text": "Let's talk about the market trends",
+      "confidence": 0.8102670990255212,
+      "sentiment_raw": 0
+    },
+    {
+      "t_start": 60,
+      "t_end": 90,
+      "text": "The industry is seeing major growth",
+      "confidence": 0.7290383743922579,
+      "sentiment_raw": 0.1
+    },
+    {
+      "t_start": 90,
+      "t_end": 120,
+      "text": "This is a bullish signal for collectors",
+      "confidence": 0.8710337626821725,
+      "sentiment_raw": 0.1
+    },
+    {
+      "t_start": 120,
+      "t_end": 150,
+      "text": "We expect continued success",
+      "confidence": 0.7493067354993493,
+      "sentiment_raw": 0.1
+    }
+  ],
+  "extracted_at": "2026-01-15T20:42:04.497Z"
+}

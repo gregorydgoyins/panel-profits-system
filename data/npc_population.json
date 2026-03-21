@@ -1,0 +1,28 @@
+{
+  "totalClients": 150000,
+  "distribution": {
+    "H1": { "count": 18500, "percentage": 12.33, "tier": "I", "avgPortfolioSize": 2500000 },
+    "H2": { "count": 12200, "percentage": 8.13, "tier": "II", "avgPortfolioSize": 850000 },
+    "H3": { "count": 16800, "percentage": 11.20, "tier": "I", "avgPortfolioSize": 2200000 },
+    "H4": { "count": 14500, "percentage": 9.67, "tier": "II", "avgPortfolioSize": 1100000 },
+    "H5": { "count": 15200, "percentage": 10.13, "tier": "II", "avgPortfolioSize": 1450000 },
+    "H6": { "count": 13800, "percentage": 9.20, "tier": "II", "avgPortfolioSize": 1250000 },
+    "H7": { "count": 11500, "percentage": 7.67, "tier": "II", "avgPortfolioSize": 680000 },
+    "H8": { "count": 10800, "percentage": 7.20, "tier": "II", "avgPortfolioSize": 520000 },
+    "H9": { "count": 17200, "percentage": 11.47, "tier": "I", "avgPortfolioSize": 3200000 },
+    "H10": { "count": 9500, "percentage": 6.33, "tier": "II", "avgPortfolioSize": 450000 },
+    "H11": { "count": 8200, "percentage": 5.47, "tier": "III", "avgPortfolioSize": 1800000, "unlocked": false },
+    "H12": { "count": 6500, "percentage": 4.33, "tier": "III", "avgPortfolioSize": 2100000, "unlocked": false },
+    "H13": { "count": 5800, "percentage": 3.87, "tier": "III", "avgPortfolioSize": 2800000, "unlocked": false }
+  },
+  "tierSummary": {
+    "I": { "houses": ["H1", "H3", "H9"], "totalClients": 52500, "totalAUM": 135000000000 },
+    "II": { "houses": ["H2", "H4", "H5", "H6", "H7", "H8", "H10"], "totalClients": 77000, "totalAUM": 68000000000 },
+    "III": { "houses": ["H11", "H12", "H13"], "totalClients": 20500, "totalAUM": 42000000000, "activeClients": 0 }
+  },
+  "aggregateStats": {
+    "totalAUM": 245000000000,
+    "avgTradesPerDay": 850000,
+    "marketLiquidityContribution": 0.78
+  }
+}
